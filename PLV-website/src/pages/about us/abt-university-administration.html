@@ -1,0 +1,4630 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="icon" type="image/svg+xml" href="/src/assets/plv_logo.png"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Akatab:wght@400;500;600;700;800;900&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap" rel="stylesheet">
+    <title>About Us — University Administration</title>
+    <style>
+  
+   /*Global styles*/
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html,
+    body {
+      width: 100%;
+      min-height: 100%;
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+      border: none;
+      color: #0f172a;
+      font-family: "Akatab", sans-serif;
+      font-weight: 400;
+      font-style: normal;
+      overflow-x: hidden;
+      place-items: center;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    h1 {
+      font-family: "Radley", serif;
+      font-optical-sizing: auto;
+      font-style: normal;
+      font-weight: normal;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #0C2659;
+    }
+    h2,h3,h4{
+      color: #0C2659;
+    }
+
+    a,
+    i,
+    button {
+      cursor: pointer;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    body::-webkit-scrollbar {
+      display: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+  /* =========================================================
+         NAVBAR
+      ========================================================= */
+      .homepage-navbar {
+        position: relative;
+        top: 0;
+        left: 0;
+        z-index: 200;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 100%;
+
+        color: #0c2659;
+      }
+
+      .homepage-navbar-contents {
+        position: relative;
+
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+
+        width: 100%;
+        max-width: 1720px;
+
+        padding: 16px 32px;
+
+        gap: 32px;
+
+        color: #0c2659;
+        text-decoration: none;
+      }
+
+      .homepage-navbar-logo-container {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+
+        gap: 8px;
+
+        flex-shrink: 0;
+
+        color: #0c2659;
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 1.15;
+        text-decoration: none;
+      }
+
+      .homepage-navbar-logo {
+        width: 44px;
+        height: 44px;
+
+        flex-shrink: 0;
+
+        border-radius: 50%;
+
+        background-color: #ffffff;
+        background-image: url("/src/assets/plv_logo.png");
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+
+        overflow: hidden;
+      }
+
+      .homepage-navbar-logo-name {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+
+        white-space: nowrap;
+      }
+
+      .homepage-navbar-links {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+
+        gap: 28px;
+
+        margin-left: auto;
+      }
+
+      .homepage-navbar-item {
+        position: relative;
+
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+
+        min-height: 32px;
+
+        color: #0c2659;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+
+        white-space: nowrap;
+        text-decoration: none;
+
+        text-shadow: 0 0 0 currentColor;
+
+        transition:
+          color 0.25s ease,
+          text-shadow 0.25s ease;
+      }
+
+      .homepage-navbar-item:hover {
+        color: #0c2659;
+
+        text-shadow:
+          0 0 0.65px #ffffff,
+          0 0 0.65px #ffffff;
+      }
+
+      .homepage-navbar-dropdown-parent {
+        position: relative;
+      }
+
+      .homepage-navbar-dropdown {
+        position: absolute;
+
+        top: calc(100% + 2px);
+        left: -16px;
+
+        z-index: 250;
+
+        display: none;
+        flex-direction: column;
+
+        min-width: 260px;
+
+        padding: 18px 16px;
+
+        gap: 14px;
+
+        border-radius: 6px;
+
+        background: rgba(255, 255, 255, 0.98);
+        color: #0c2659;
+
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+
+        text-decoration: none;
+      }
+
+      .homepage-navbar-dropdown-parent:hover
+        .homepage-navbar-dropdown {
+        display: flex;
+      }
+
+      .homepage-navbar-dropdown-item {
+        display: block;
+
+        color: #0c2659;
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 1.4;
+
+        text-shadow: none;
+        text-decoration: none;
+
+        transition:
+          color 0.2s ease,
+          padding-left 0.2s ease;
+      }
+
+      .homepage-navbar-dropdown-item:hover {
+        color: #183a7a;
+        padding-left: 4px;
+      }
+
+      .homepage-navbar-actions {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+
+        gap: 22px;
+
+        flex-shrink: 0;
+
+        margin-left: 8px;
+      }
+
+      .homepage-navbar-student-portal {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        padding: 7px 14px;
+
+        border: 1px solid #183a7a;
+        border-radius: 3px;
+
+        background: #183a7a;
+        color: #ffffff;
+
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+
+        white-space: nowrap;
+
+        opacity: 90%;
+
+        text-decoration: none;
+
+        transition:
+          background 0.2s ease,
+          color 0.2s ease;
+      }
+
+      .homepage-navbar-student-portal:hover {
+        background: transparent;
+        color: #183a7a;
+        opacity: 100%;
+      }
+
+      .homepage-navbar-search {
+        border: none;
+        outline: none;
+
+        background: transparent;
+        color: #183a7a;
+
+        font-size: 18px;
+        line-height: 1;
+      }
+
+      .homepage-navbar-search:hover {
+        color: #f5c518;
+      }
+
+      .homepage-navbar-burger {
+        display: none;
+        align-items: center;
+        justify-content: center;
+
+        width: 38px;
+        height: 38px;
+
+        padding: 0;
+
+        border: none;
+
+        background: transparent;
+        color: #183a7a;
+
+        font-size: 26px;
+        line-height: 1;
+      }
+
+      /* =========================================================
+         MOBILE NAVIGATION
+      ========================================================= */
+
+      .homepage-mobile-navigation {
+        position: absolute;
+
+        top: 100%;
+        left: 0;
+
+        z-index: 190;
+
+        display: none;
+
+        width: 100%;
+
+        max-height: calc(100vh - 70px);
+        overflow-y: auto;
+
+        background: #ffffff;
+
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+      }
+
+      .homepage-mobile-navigation.open {
+        display: block;
+      }
+
+      .homepage-mobile-navigation-items {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .homepage-mobile-navigation-item {
+        display: block;
+
+        width: 100%;
+
+        padding: 14px 24px;
+
+        border: none;
+
+        background: transparent;
+
+        color: #183a7a;
+
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.03em;
+
+        text-decoration: none;
+
+        transition: background 0.2s ease;
+      }
+
+      .homepage-mobile-navigation-item:hover {
+        background: #f4f6fa;
+      }
+
+      .homepage-mobile-navigation-subitem {
+        padding-left: 42px;
+
+        background: #fafafa;
+
+        font-size: 12px;
+        font-weight: 500;
+      }
+    /* =========================================================
+       MOBILE NAVIGATION
+    ========================================================= */
+
+    .homepage-mobile-navigation {
+      position: absolute;
+
+      top: 100%;
+      left: 0px;
+
+      z-index: 190;
+
+      display: none;
+
+      width: 100%;
+
+      background: #ffffff;
+
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+    }
+
+    .homepage-mobile-navigation.open {
+      display: block;
+    }
+
+    .homepage-mobile-navigation-items {
+      display: flex;
+      flex-direction: column;
+
+      width: 100%;
+    }
+
+    .homepage-mobile-navigation-item {
+      display: block;
+
+      width: 100%;
+
+      padding: 14px 24px;
+
+      color: #183a7a;
+
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+
+      text-decoration: none;
+    }
+
+    .homepage-mobile-navigation-item:hover {
+      background: #f4f6fa;
+    }
+
+    .homepage-mobile-navigation-subitem {
+      padding-left: 42px;
+
+      background: #fafafa;
+
+      font-size: 12px;
+      font-weight: 500;
+    }
+      .search-panel {
+        position: absolute;
+        right: 24px;
+        top: -10px;
+        bottom: 0px;
+        z-index: 500;
+        display: none;
+        padding: 86px 18px 18px;
+      }
+      .search-panel.open {
+        display: block;
+      }
+     .search-dialog {
+        width: 254px;
+        min-height: 310px;
+        margin: 0 auto;
+        padding: 20px;
+        border-radius: 4px;
+        background: #fff;
+        box-shadow: 0 10px 35px #0c26591a;
+      }
+      .search-field {
+        display: flex;
+        align-items: center;
+        border: 1px solid #9ca3af;
+        border-radius: 3px;
+      }
+      .search-field input {
+        width: 100%;
+        padding: 10px;
+        border: 0;
+        outline: 0;
+        font: inherit;
+      }
+      .search-field button {
+        width: 42px;
+        border: 0;
+        background: transparent;
+        color: #0c2659;
+      }
+      .search-caption {
+        margin: 10px 2px 6px;
+        color: #8a8f98;
+        font-size: 10px;
+      }
+      .search-results {
+        list-style: none;
+      }
+      .search-result {
+        display: block;
+        width: 100%;
+        padding: 5px 2px;
+        border: 0;
+        background: transparent;
+        color: #20242b;
+        text-align: left;
+      }
+      .search-result:hover,
+      .search-result:focus-visible {
+        color: #0c2659;
+        text-decoration: underline;
+      }
+    /* =========================================================
+       UNIVERSITY ADMINISTRATION
+    ========================================================= */
+    .university-administration {
+       display: flex;
+       flex-direction: row;
+       align-items: stretch;
+       justify-content: center;
+       width: 100%;
+       max-width: 1720px;
+    }
+    .uni-ad-content {
+       display: flex;
+       flex-direction: row;
+       width: 100%;
+    }
+    /* =========================================================
+       SIDEBAR
+    ========================================================= */
+
+    .side-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width:16%;
+      min-width: 160px;
+      min-height: 100vh;
+      padding: 40px 24px;
+      border-right: 1px solid rgba(99, 89, 137, 0.19);
+    }
+
+    .side-bar-item {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 100%;
+      padding: 0;
+      margin: 0;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: #0c2659;
+      font-family: "Akatab", sans-serif;
+      font-size: small;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      opacity: 50%;
+      transition:
+        all 0.2s ease
+    }
+
+    .side-bar-item:hover {
+      opacity: 100%;
+    }
+
+    .side-bar-item.active {
+      opacity: 100%;
+      color: #183a7a;
+      font-weight: 800;
+      scale: 1.05;
+    }
+
+
+    /* =========================================================
+       MAIN CONTENT
+    ========================================================= */
+
+    .main-content {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 0 24px;
+    }
+
+    .uni-ad-title {
+      width: 100%;
+      margin-top: 24px;
+      margin-bottom: 40px;
+      text-align: center;
+      font-size: 92px;
+    }
+
+
+    /* =========================================================
+       CONTENT TABS
+    ========================================================= */
+
+    .content-section {
+      display: none;
+
+      width: 100%;
+
+      box-sizing: border-box;
+    }
+
+    .content-section.active-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    /* =========================================================
+       EXISTING ADMINISTRATION CHART
+    ========================================================= */
+
+    .chart-container {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding-top: 0;
+      padding-bottom: 32px;
+    }
+
+    .top-node-container {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    .top-node {
+      height: 308px;
+      width: 240px;
+      background-color: rgba(130, 127, 142, 0.215);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .top-pic {
+      height: 100%;
+      width: 100%;
+
+      object-fit: cover;
+    }
+
+    .top-node-info {
+      text-align: left;
+    }
+
+    .level-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+
+      width: 100%;
+
+      margin-top: 80px;
+
+      gap: 32px;
+    }
+
+    .sub-level-container {
+      display: flex;
+      flex-direction: column;
+
+      align-items: center;
+      justify-content: center;
+
+      width: 100%;
+
+      gap: 32px;
+    }
+
+    .node-container {
+      display: grid;
+
+      grid-template-columns:
+        repeat(4, 240px);
+
+      gap: 24px;
+
+      width: 100%;
+
+      place-items: center;
+      place-content: center;
+
+      align-items: center;
+      justify-content: center;
+    }
+
+    .node {
+      position: relative;
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+
+      width: 240px;
+      height: 308px;
+
+      margin: auto;
+
+      background-color:
+        rgba(128, 128, 128, 0.192);
+
+      border-radius: 8px;
+
+      box-shadow:
+        0px 5px 8px
+        rgba(128, 128, 128, 0.496);
+
+      transition: all 0.2s;
+    }
+
+    .node:hover {
+      box-shadow:
+        0px 3px 5px
+        rgba(128, 128, 128, 0.544);
+
+      background-color: rgb(212, 228, 239);
+    }
+
+    .pic {
+      position:absolute;
+      top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 24px;
+      width: 140px;
+      height: 140px;
+      border-radius: 100%;
+      border: solid rgba(128, 128, 128, 0.233);
+    }
+
+    .info {
+      margin-top: 164px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+
+      padding: 0 16px;
+
+      text-align: center;
+    }
+
+    .name {
+      font-size: medium;
+    }
+
+    .position {
+      margin-top: 16px;
+      font-size: small;
+    }
+
+
+    /* =========================================================
+       BOARD OF TRUSTEES
+    ========================================================= */
+
+    .placeholder-chart {
+      width: 100%;
+      min-height: 600px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      transition: opacity 0.3s ease-in-out;
+    }
+
+    .placeholder-level {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .trustee-level {
+      display: grid;
+      grid-template-columns:
+      repeat(4, 220px);
+      justify-content: center;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .placeholder-node {
+      width: 220px;
+      min-height: 180px;
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+
+      padding: 24px;
+
+      background-color:
+        rgba(128, 128, 128, 0.10);
+
+      border:
+        1px dashed
+        rgba(12, 38, 89, 0.35);
+
+      border-radius: 12px;
+
+      text-align: center;
+
+      transition:
+        background-color 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    .placeholder-node:hover {
+      background-color:
+        rgba(212, 228, 239, 0.7);
+
+      box-shadow:
+        0 5px 12px
+        rgba(128, 128, 128, 0.25);
+    }
+
+    .main-placeholder {
+      width: 250px;
+      min-height: 200px;
+      transition: opacity 0.3s ease-in-out;
+    }
+
+    .placeholder-node h3 {
+      margin: 12px 0 4px;
+
+      color: #0c2659;
+    }
+
+    .placeholder-node p {
+      margin: 0;
+
+      color: #666;
+
+      font-size: 13px;
+    }
+
+    .placeholder-icon {
+      width: 64px;
+      height: 64px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      border-radius: 50%;
+
+      background-color: #e8edf5;
+      color: #183a7a;
+
+      font-size: 30px;
+    }
+
+    /* =========================================================
+       PRESIDENT 
+    ========================================================= */
+
+    .president-placeholder {
+      width: 100%;
+      min-height: 600px;
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+
+      gap: 40px;
+
+      padding: 40px 20px;
+    }
+
+    .president-placeholder-node {
+      width: 280px;
+      min-height: 300px;
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+
+      padding: 32px;
+
+      background-color:
+        rgba(128, 128, 128, 0.10);
+
+      border:
+        1px dashed
+        rgba(12, 38, 89, 0.35);
+
+      border-radius: 12px;
+
+      text-align: center;
+
+      box-shadow:
+        0 5px 10px
+        rgba(128, 128, 128, 0.15);
+    }
+
+    .placeholder-icon.large {
+      width: 120px;
+      height: 120px;
+
+      font-size: 54px;
+    }
+
+    .placeholder-info h2 {
+      margin-bottom: 4px;
+    }
+
+    .placeholder-info p {
+      margin-top: 0;
+
+      color: #666;
+    }
+
+    .president-message-placeholder {
+      width: min(700px, 90%);
+      min-height: 180px;
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+
+      padding: 32px;
+
+      background-color:
+        rgba(128, 128, 128, 0.06);
+
+      border:
+        1px dashed
+        rgba(12, 38, 89, 0.25);
+
+      border-radius: 12px;
+
+      text-align: center;
+    }
+
+    .president-message-placeholder h2 {
+      margin: 12px 0 8px;
+    }
+
+    .msg-node{
+      background-color: rgba(128, 128, 128, 0.114);
+      border-radius: 8px;
+      width: 92%;
+      margin-top: 40px;
+    }
+    .msg{
+      margin:32px 24px;
+      text-align: justify;
+      text-indent: 24px;
+    }
+   
+
+    /* Small Devices*/
+
+    @media only screen and (min-width: 600px) {
+
+      .homepage-navbar {
+        background: transparent;
+      }
+
+      .homepage-navbar-contents {
+        padding: 16px 28px;
+      }
+
+      .homepage-navbar-links {
+        display: none;
+      }
+
+      .homepage-navbar-burger {
+        display: flex;
+      }
+
+      .homepage-navbar-actions {
+        margin-left: 4px;
+
+        position: absolute;
+        right: 24px;
+      }
+
+      .uni-ad-title {
+        font-size: 48px;
+      }
+
+      .side-bar {
+        width: 160px;
+        min-width: 160px;
+        min-height: 100vh;
+      }
+
+      .node-container {
+        grid-template-columns:
+          repeat(2, 240px);
+      }
+
+      .trustee-level {
+        grid-template-columns:
+          repeat(2, 220px);
+      }
+  /*FOOTER*/
+                footer{
+                    display:flex;
+                    width: 100%;
+                    position: relative;
+                    padding-top: 24px;
+                    padding-bottom: 8px;
+                    padding-top:16px;
+                    background-color: #0C2659;
+                    color:#fafafa;
+                    font-size: 14px;
+                }
+                .footer-content{
+                    position: relative;
+                    display: flex;
+                    flex-direction: column;
+                    width:600px;
+                }
+                .footer-sections{
+                    display: flex;
+                    flex-direction: column;
+                    align-items: normal;
+                    justify-content: normal;
+                    gap: 72px;
+                    margin: 32px;
+                    width:100%;
+                }
+                .ftr-header{
+                    font-weight: bolder;
+                }
+                .ftr-plv{
+                    display: flex;
+                    flex-direction: column;
+                    width:80%;
+                    text-align: justify;
+                }
+                .ftr-plv-desc{
+                    display:flex;
+                    flex-direction: column;
+                    gap:8px;
+                    margin-top: 8px;
+                    opacity:90%;
+                }
+                .ftr-ql{
+                    display: flex;
+                    flex-direction: column;
+                    text-align: left;
+                }
+                .ftr-ofcs{
+                    display: flex;
+                    flex-direction: column;
+                    text-align: left;
+                    
+                } .ftr-cnct{
+                    display: flex;
+                    flex-direction: column;
+                    text-align: left;
+                }
+                .footer-links{
+                    display:flex;
+                    flex-direction: column;
+                    gap:8px;
+                    margin-top: 8px;
+                }
+                .footer-link{
+                    opacity:80%;
+                    text-decoration: none;
+                    color: #fafafa;
+                }
+                .footer-link:hover{
+                    text-decoration: underline;
+                    text-underline-offset: 4px;
+                    transition: all;
+                    transition-duration: 0.1s;
+                    opacity:100%;
+                }
+                .bi-facebook{
+                    opacity:75%;
+                }
+                .bi-facebook:hover{
+                    opacity:100%;
+                }
+                .ftr-copyright-wcag{
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    flex-direction: column;
+                    gap:540px;
+                    margin: 32px;
+                    width:100%;
+                    opacity: 75%;
+                    font-size: 14px;
+                    text-align: center;
+                }
+                .ftr-wcag{
+                    position:absolute;
+                    bottom:0px;
+                }
+      }
+
+
+    /* MEDIUM*/
+
+    @media only screen and (min-width: 768px) {
+
+      .homepage-navbar-contents {
+        padding: 16px 28px;
+      }
+
+      .uni-ad-title {
+        font-size: 48px;
+      }
+
+      .node-container {
+        grid-template-columns:
+          repeat(2, 240px);
+      }
+
+      .trustee-level {
+        grid-template-columns:
+          repeat(2, 220px);
+      }
+
+        /*FOOTER*/
+        footer{
+            display:flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            position: relative;
+            padding-top: 24px;
+            padding-bottom: 8px;
+            padding-top:16px;
+            background-color: #0C2659;
+            color:#fafafa;
+            font-size: 12px;
+        }
+        .footer-content{
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            width:1720px;
+        }
+        .footer-sections{
+            display: flex;
+            flex-direction: row;
+            align-items: normal;
+            justify-content: normal;
+            gap: 40px;
+            margin: 32px;
+            width:100%;
+        }
+        .ftr-header{
+            font-weight: bolder;
+        }
+        .ftr-plv{
+            display: flex;
+            flex-direction: column;
+            width:32%;
+            text-align: justify;
+        }
+        .ftr-plv-desc{
+            display:flex;
+            flex-direction: column;
+            gap:8px;
+            margin-top: 8px;
+            opacity:75%;
+        }
+        .ftr-ql{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+        .ftr-ofcs{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+            
+        } .ftr-cnct{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+        .footer-links{
+            display:flex;
+            flex-direction: column;
+            gap:8px;
+            margin-top: 8px;
+        }
+        .footer-link{
+            opacity:75%;
+            text-decoration: none;
+            color: #fafafa;
+        }
+        .footer-link:hover{
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            transition: all;
+            transition-duration: 0.1s;
+            opacity:100%;
+        }
+        .bi-facebook{
+            opacity:75%;
+        }
+        .bi-facebook:hover{
+            opacity:100%;
+        }
+        .ftr-copyright-wcag{
+            display: flex;
+            flex-direction: row;
+            align-items: normal;
+            justify-content: normal;
+            gap:540px;
+            margin: 32px;
+            width:100%;
+            opacity: 75%;
+            font-size:12px;
+            text-align: center;
+            
+        }
+        .ftr-wcag{
+            position:absolute;
+            bottom:32px;
+            right:32px;
+        }
+    }
+
+
+    /* =========================================================
+        large devices
+    ========================================================= */
+
+    @media only screen and (min-width: 992px) {
+
+      .uni-ad-title {
+        font-size: 72px;
+      }
+
+      .node-container {
+        grid-template-columns:
+          repeat(4, 240px);
+      }
+
+      .trustee-level {
+        grid-template-columns:
+          repeat(4, 220px);
+      }
+   /*FOOTER*/
+        footer{
+            display:flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            position: relative;
+            padding-top: 24px;
+            padding-bottom: 8px;
+            padding-top:16px;
+            background-color: #0C2659;
+            color:#fafafa;
+            font-size: 12px;
+        }
+        .footer-content{
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            width:1720px;
+        }
+        .footer-sections{
+            display: flex;
+            flex-direction: row;
+            align-items: normal;
+            justify-content: normal;
+            gap: 72px;
+            margin: 32px;
+            width:100%;
+        }
+        .ftr-header{
+            font-weight: bolder;
+        }
+        .ftr-plv{
+            display: flex;
+            flex-direction: column;
+            width:32%;
+            text-align: justify;
+        }
+        .ftr-plv-desc{
+            display:flex;
+            flex-direction: column;
+            gap:8px;
+            margin-top: 8px;
+            opacity:75%;
+        }
+        .ftr-ql{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+          .ftr-ofcs{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+            
+        } .ftr-cnct{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+        .footer-links{
+            display:flex;
+            flex-direction: column;
+            gap:8px;
+            margin-top: 8px;
+        }
+        .footer-link{
+            opacity:75%;
+            text-decoration: none;
+            color: #fafafa;
+        }
+        .footer-link:hover{
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            transition: all;
+            transition-duration: 0.1s;
+            opacity:100%;
+        }
+        .bi-facebook{
+            opacity:75%;
+        }
+        .bi-facebook:hover{
+            opacity:100%;
+        }
+        .ftr-copyright-wcag{
+            display: flex;
+            flex-direction: row;
+            gap:540px;
+            margin: 32px;
+            width:100%;
+            opacity: 75%;
+            font-size: 12px;
+            text-align: center;
+            
+        }
+        .ftr-wcag{
+            position:absolute;
+            bottom:32px;
+            right:32px;
+            
+        }
+
+    }
+
+
+    /* =========================================================
+       extra large
+    ========================================================= */
+
+    @media only screen and (min-width: 1200px) {
+
+      .homepage-navbar {
+        display: flex;
+      }
+
+      .homepage-navbar-contents {
+        width: 1720px;
+
+        padding: 16px 32px;
+
+        gap: 70px;
+      }
+
+      .homepage-navbar-links {
+        display: flex;
+
+        gap: 28px;
+
+        margin-left: auto;
+      }
+
+      .homepage-navbar-actions {
+        position: initial;
+
+        gap: 22px;
+      }
+
+      .homepage-navbar-burger {
+        display: none;
+      }
+
+      .uni-ad-title {
+        font-size: 92px;
+      }
+
+      .main-content {
+        padding: 0 24px;
+        transition: opacity 0.3s ease-in-out;
+      }
+
+      .node-container {
+        grid-template-columns:
+          repeat(4, 240px);
+      }
+
+      .trustee-level {
+        grid-template-columns:
+          repeat(4, 220px);
+      }
+  /*FOOTER*/
+        footer{
+            display:flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            position: relative;
+            padding-top: 24px;
+            padding-bottom: 8px;
+            padding-top:16px;
+            background-color: #0C2659;
+            color:#fafafa;
+            
+        }
+        .footer-content{
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            width:1720px;
+        }
+        .footer-sections{
+            display: flex;
+            flex-direction: row;
+            align-items: normal;
+            justify-content: normal;
+            gap: 108px !important;
+            margin: 32px;
+            width:100%;
+            font-size: 12px;
+        }
+        .ftr-header{
+            font-weight: bolder;
+        }
+        .ftr-plv{
+            display: flex;
+            flex-direction: column;
+            width:32%;
+            text-align: justify;
+        }
+        .ftr-plv-desc{
+            display:flex;
+            flex-direction: column;
+            gap:8px;
+            margin-top: 8px;
+            opacity:75%;
+        }
+        .ftr-ql{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+          .ftr-ofcs{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        } .ftr-cnct{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+        .footer-links{
+            display:flex;
+            flex-direction: column;
+            gap:8px;
+            margin-top: 8px;
+        }
+        .footer-link{
+            opacity:80%;
+            text-decoration: none;
+            color: #fafafa;
+        }
+        .footer-link:hover{
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            transition: all;
+            transition-duration: 0.1s;
+            opacity:100%;
+        }
+        .bi-facebook{
+            opacity:75%;
+        }
+        .bi-facebook:hover{
+            opacity:100%;
+        }
+        .ftr-copyright-wcag{
+            display: flex;
+            flex-direction: row;
+            gap:540px;
+            margin: 32px;
+            width:100%;
+            opacity: 75%;
+            font-size: 12px;
+            text-align: center;
+            
+        }
+        .ftr-wcag{
+            position:absolute;
+            bottom:32px;
+            right:32px;
+        }
+    }
+
+
+    /* =========================================================
+       extra small
+    ========================================================= */
+
+    @media only screen and (max-width: 599px) {
+
+      .homepage-navbar {
+        background: #edecf515;
+
+        backdrop-filter: blur(5px);
+        -webkit-backdrop-filter: blur(5px);
+      }
+
+      .homepage-navbar-contents {
+        justify-content: space-between;
+
+        padding: 12px 16px;
+      }
+
+      .homepage-navbar-logo-container {
+        gap: 8px;
+
+        font-size: 13px;
+      }
+
+      .homepage-navbar-logo {
+        width: 38px;
+        height: 38px;
+      }
+
+      .homepage-navbar-logo-name {
+        display: none;
+      }
+
+      .homepage-navbar-links {
+        display: none;
+      }
+
+      .homepage-navbar-actions {
+        position: absolute;
+
+        right: 24px;
+
+        margin-left: auto;
+
+        gap: 14px;
+      }
+
+      .homepage-navbar-student-portal {
+        display: none;
+      }
+
+      .homepage-navbar-search {
+        font-size: 17px;
+      }
+
+      .homepage-navbar-burger {
+        display: flex;
+      }
+
+
+      /* ADMINISTRATION MOBILE */
+
+      .uni-ad-content {
+        flex-direction: column;
+      }
+
+      .side-bar {
+        width: 100%;
+        min-width: 0;
+        min-height: 100%;
+        padding: 24px;
+        border-right: none;
+        border-bottom: 1px solid rgba(99, 89, 137, 0.19);
+      }
+
+      .main-content {
+        width: 100%;
+
+        padding: 0;
+      }
+
+      .uni-ad-title {
+        width: 100%;
+
+        margin: 30px 16px;
+
+        font-size: 40px;
+      }
+
+      .content-section {
+        width: 100%;
+      }
+
+      .chart-container {
+        width: 100%;
+      }
+
+      .top-node-container {
+        flex-direction: column;
+      }
+
+      .level-container {
+        margin-top: 50px;
+      }
+
+      .node-container {
+        grid-template-columns: 1fr;
+        width: 100%;
+        gap: 24px;
+      }
+
+      .node {
+        width: 240px;
+        
+      }
+
+      /* TRUSTEES MOBILE */
+
+      .placeholder-chart {
+        min-height: 500px;
+        transition: opacity 0.3s ease-in-out;
+        padding: 30px 12px;
+      }
+
+      .trustee-level {
+        display: grid;
+
+        grid-template-columns: 1fr;
+
+        width: 100%;
+
+        justify-items: center;
+      }
+
+      .placeholder-node,
+      .main-placeholder {
+        width: min(220px, 90%);
+      }
+
+
+      /* PRESIDENT MOBILE */
+
+      .president-placeholder {
+        min-height: 500px;
+        transition: opacity 0.3s ease-in-out;
+        padding: 30px 12px;
+      }
+
+      .president-placeholder-node {
+        width: min(280px, 90%);
+      }
+
+ /*FOOTER*/
+                footer{
+                    display:flex;
+                    align-items: center;
+                    justify-content: center;
+                    width: 100%;
+                    position: relative;
+                    background-color: #0C2659;
+                    color:#fafafa;
+                    font-size: 14px;
+                }
+                .footer-content{
+                    position: relative;
+                    padding: 24px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    flex-direction: column;
+                    width:100%;
+                }
+                .footer-sections{
+                    display: flex;
+                    align-items: normal;
+                    justify-content: normal;
+                    flex-direction: column;
+                    gap: 72px;
+                    margin: 32px;
+                    width:100%;
+                }
+                .ftr-header{
+                    font-weight: bolder;
+                }
+                .ftr-plv{
+                    display: flex;
+                    flex-direction: column;
+                    width:100%;
+                    text-align: justify;
+                }
+                .ftr-plv-desc{
+                    display:flex;
+                    flex-direction: column;
+                    gap:8px;
+                    margin-top: 8px;
+                    opacity:90%;
+                }
+                .ftr-ql{
+                    display: flex;
+                    flex-direction: column;
+                    text-align: left;
+                }
+                .ftr-ofcs{
+                    display: flex;
+                    flex-direction: column;
+                    text-align: left; 
+                } 
+                .ftr-cnct{
+                    display: flex;
+                    flex-direction: column;
+                    text-align: left;
+                }
+                .footer-links{
+                    display:flex;
+                    flex-direction: column;
+                    gap:8px;
+                    margin-top: 8px;
+                }
+                .footer-link{
+                    opacity:80%;
+                    text-decoration: none;
+                    color: #fafafa;
+                }
+                .footer-link:hover{
+                    text-decoration: underline;
+                    text-underline-offset: 4px;
+                    transition: all;
+                    transition-duration: 0.1s;
+                    opacity:100%;
+                }
+                .bi-facebook{
+                    opacity:75%;
+                }
+                .bi-facebook:hover{
+                    opacity:100%;
+                }
+                .ftr-copyright-wcag{
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    flex-direction: column;
+                    gap:0px;
+                    margin: 32px;
+                    width:100%;
+                    opacity: 75%;
+                    font-size: 14px;
+                    text-align: center;
+                }
+                .ftr-wcag{
+                    position:absolute;
+                    bottom:24px;
+                }
+
+    }
+  </style>
+</head>
+
+
+<body>
+
+  <!-- =======================================================
+       NAVBAR
+  ======================================================== -->
+
+  <header class="homepage-navbar">
+
+    <div class="homepage-navbar-contents">
+
+      <a
+        href="/src/pages/index.html"
+        class="homepage-navbar-logo-container"
+        aria-label="Pamantasan ng Lungsod ng Valenzuela"
+      >
+
+        <div class="homepage-navbar-logo"></div>
+
+        <div class="homepage-navbar-logo-name">
+          <span>Pamantasan ng Lungsod</span>
+          <span>ng Valenzuela</span>
+        </div>
+
+      </a>
+
+
+      <nav
+        class="homepage-navbar-links"
+        aria-label="Main navigation"
+      >
+
+        <!-- ABOUT -->
+
+        <div
+          class="homepage-navbar-item homepage-navbar-dropdown-parent"
+        >
+
+          <span>
+            About
+            <i class="bi bi-chevron-down"></i>
+          </span>
+
+          <div class="homepage-navbar-dropdown">
+
+            <a
+              href="/src/pages/about us/abt-university-history.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              University History
+            </a>
+
+            <a
+              href="/src/pages/about us/abt-mission-vision-corevalues.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              Vision, Mission, and Core Values
+            </a>
+
+            <a
+              href="/src/pages/about us/abt-university-administration.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              University Administration
+            </a>
+
+            <a
+              href="/src/pages/about us/abt-campus-facilities.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              Campus Facilities
+            </a>
+
+            <a
+              href="/src/pages/about us/abt-accreditation-and-recognition.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              Accreditations and Recognitions
+            </a>
+
+          </div>
+
+        </div>
+
+
+        <!-- ACADEMICS -->
+
+        <div
+          class="homepage-navbar-item homepage-navbar-dropdown-parent"
+        >
+
+          <span>
+            Academics
+            <i class="bi bi-chevron-down"></i>
+          </span>
+
+          <div class="homepage-navbar-dropdown">
+
+            <a
+              href="/src/pages/academics/academics-colleges.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              Colleges
+            </a>
+
+            <a
+              href="/src/pages/academics/academics-faculty-directory.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              Faculty Directory
+            </a>
+
+            <a
+              href="/src/pages/academics/academics-academic-calendar.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              Academic Calendar
+            </a>
+
+            <a
+              href="/src/pages/academics/academics-libraries-resources.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              Libraries &amp; Resources
+            </a>
+
+          </div>
+
+        </div>
+
+
+        <a href="/src/pages/admissions/admissions.html" class="homepage-navbar-item">
+          Admissions
+        </a>
+
+        <a href="/src/pages/studentservices/student-services.html" class="homepage-navbar-item">
+          Student Services
+        </a>
+
+        <a href="/src/pages/research/research.html" class="homepage-navbar-item">
+          Research
+        </a>
+
+        <a href="/src/pages/contact/contact.html" class="homepage-navbar-item">
+          Contact
+        </a>
+
+        <a href="/src/pages/newsandevents/news-and-events.html" class="homepage-navbar-item">
+          News &amp; Events
+        </a>
+
+      </nav>
+
+
+      <!-- NAVBAR ACTIONS -->
+
+      <div class="homepage-navbar-actions">
+
+        <a
+          href="#"
+          class="homepage-navbar-student-portal"
+        >
+          STUDENT PORTAL
+        </a>
+
+        <button
+          class="homepage-navbar-search"
+          type="button"
+          aria-label="Search"
+        >
+          <i class="bi bi-search search-icon"></i>
+        </button>
+
+        <section class="search-panel" id="searchPanel" aria-hidden="true">
+          <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Site search">
+            <div class="search-field">
+              <input id="siteSearchInput" type="search" placeholder="Type to search..." autocomplete="off" />
+              <button id="searchAction" type="button" aria-label="Search">
+                <i class="bi bi-search search-icon"></i>
+              </button>
+            </div>
+            <p class="search-caption" id="searchCaption">Frequently Searched for</p>
+            <ul class="search-results" id="searchResults"></ul>
+          </div>
+        </section>
+
+        <button
+          class="homepage-navbar-burger"
+          type="button"
+          onclick="toggleHomepageMobileNavigation()"
+          aria-label="Open navigation menu"
+          aria-controls="homepageMobileNavigation"
+          aria-expanded="false"
+        >
+          <i class="bi bi-list"></i>
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- MOBILE NAVIGATION -->
+
+    <nav
+      id="homepageMobileNavigation"
+      class="homepage-mobile-navigation"
+      aria-label="Mobile navigation"
+    >
+
+      <div class="homepage-mobile-navigation-items">
+
+        <a
+          href="#"
+          class="homepage-mobile-navigation-item"
+        >
+          About
+        </a>
+
+        <a
+          href="/src/pages/about us/abt-university-history.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          University History
+        </a>
+
+        <a
+          href="/src/pages/about us/abt-mission-vision-corevalues.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          Vision, Mission, and Core Values
+        </a>
+
+        <a
+          href="/src/pages/about us/abt-campus-facilities.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          Campus Facilities
+        </a>
+
+        <a
+          href="/src/pages/about us/abt-accreditation-and-recognition.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          Accreditations and Recognitions
+        </a>
+
+        <a
+          href="#"
+          class="homepage-mobile-navigation-item"
+        >
+          Academics
+        </a>
+
+        <a
+          href="/src/pages/academics/academics-colleges.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          Colleges
+        </a>
+
+        <a
+          href="/src/pages/academics/academics-faculty-directory.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          Faculty Directory
+        </a>
+
+        <a
+          href="/src/pages/academics/academics-academic-calendar.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          Academic Calendar
+        </a>
+
+        <a
+          href="/src/pages/academics/academics-libraries-resources.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          Libraries &amp; Resources
+        </a>
+
+        <a
+          href="/src/pages/admissions/admissions.html"
+          class="homepage-mobile-navigation-item"
+        >
+          Admissions
+        </a>
+
+        <a
+          href="/src/pages/studentservices/student-services.html"
+          class="homepage-mobile-navigation-item"
+        >
+          Student Services
+        </a>
+
+        <!--STUDENT PORTAL LINK NEEDED-->
+        <a
+          href="#"
+          class="homepage-mobile-navigation-item"
+        >
+          Student Portal
+        </a>
+
+        <a
+          href="/src/pages/research/research.html"
+          class="homepage-mobile-navigation-item"
+        >
+          Research
+        </a>
+
+        <a
+          href="/src/pages/contact/contact.html"
+          class="homepage-mobile-navigation-item"
+        >
+          Contact
+        </a>
+
+        <a
+          href="/src/pages/newsandevents/news-and-events.html"
+          class="homepage-mobile-navigation-item"
+        >
+          News
+        </a>
+
+      </div>
+
+    </nav>
+
+  </header>
+
+
+
+  <!-- =======================================================
+       UNIVERSITY ADMINISTRATION
+  ======================================================== -->
+
+  <section class="university-administration">
+
+    <div class="uni-ad-content">
+
+
+      <!-- =====================================================
+           SIDEBAR
+      ====================================================== -->
+
+      <div class="side-bar">
+        <button
+          type="button"
+          class="side-bar-item active"
+          data-section="administration"
+        >
+          University Administration
+        </button>
+
+        <button
+          type="button"
+          class="side-bar-item"
+          data-section="trustees"
+        >
+          Board of Trustees
+        </button>
+
+         <button
+          type="button"
+          class="side-bar-item"
+          data-section="president"
+        >
+          President
+        </button>
+
+     
+
+      </div>
+
+      <div class="main-content">
+        <div id="administration" class="content-section active-section">
+
+          <h1 class="uni-ad-title">
+            University Administration
+          </h1>
+
+
+          <div class="chart-container">
+
+            <div class="top-node-container">
+              <div class="top-node">
+                <!--PERSON'S PIC HERE-->
+                <img
+                  src="https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                  alt="President"
+                  class="top-pic"
+                />
+              </div>
+
+              <div class="top-node-info">
+                <h2>
+                  First Name, Last Name
+                </h2>
+                <p>
+                  University President
+                </p>
+              </div>
+            </div>
+
+            <!-- VICE PRESIDENTS -->
+            <div class="level-container">
+              <div class="node-container">
+                <div class="node">
+                  <!--PERSON'S PIC HERE-->
+                  <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                  <div class="info">
+                    <h4 class="name">
+                      Dr. Nelda Gene C. Mariano
+                    </h4>
+                    <p class="position">
+                      Vice President for Academic Affairs
+                      OIC-Dean, College of Education
+                    </p>
+                  </div>
+                </div>
+
+
+                <div class="node">
+                  <!--PERSON'S PIC HERE-->
+                   <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                  <div class="info">
+                    <h4 class="name">
+                      Mr. John A. Cabaddu, Ph. D.
+                    </h4>
+                    <p class="position">
+                      Vice President for Administration/Planning
+                      and Finance
+                      Program Head, Professional Education
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+
+            <!-- DEANS -->
+
+            <div class="level-container">
+
+              <div class="node-container">
+
+                <div class="node">
+                  <!--PERSON'S PIC HERE-->
+                   <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                  <div class="info">
+                    <h4 class="name">
+                      Dr. Ryan C. Dela Pena
+                    </h4>
+
+                    <p class="position">
+                      Dean, College of Business Administration
+                      and Accountancy
+                      OIC-Dean, College of Education
+                    </p>
+                  </div>
+                </div>
+
+
+                <div class="node">
+                  <!--PERSON'S PIC HERE-->
+                   <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                  <div class="info">
+                    <h4 class="name">
+                      Engr. Jordan N. Velasco
+                    </h4>
+
+                    <p class="position">
+                      OIC-Dean - College of Engineering and
+                      Information Technology
+                      Building Administrator
+                    </p>
+                  </div>
+                </div>
+
+
+                <div class="node">
+                  <!--PERSON'S PIC HERE-->
+                   <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                  <div class="info">
+                    <h4 class="name">
+                      Michville A. Rivera, Ph. D.
+                    </h4>
+
+                    <p class="position">
+                      OIC-Dean, College of Public Administration
+                      Director, University Relations and Linkages
+                    </p>
+                  </div>
+                </div>
+
+
+                <div class="node">
+                  <!--PERSON'S PIC HERE-->
+                   <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                  <div class="info">
+                    <h4 class="name">
+                      Dr. Ma. Rolena R. Calinisan
+                    </h4>
+
+                    <p class="position">
+                      OIC-Dean, College of Arts and Sciences
+                      OIC-Dean, Office of Student Affairs
+                    </p>
+                  </div>
+                </div>
+
+
+                <div class="node">
+                  <!--PERSON'S PIC HERE-->
+                   <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                  <div class="info">
+                    <h4 class="name">
+                      Julai L. Santos
+                    </h4>
+
+                    <p class="position">
+                      Director, Accreditation and Quality Assurance
+                      Program Head, Professional Education
+                    </p>
+                  </div>
+                </div>
+
+
+                <div class="node">
+                  <!--PERSON'S PIC HERE-->
+                   <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                  <div class="info">
+                    <h4 class="name">
+                      Dr. Tony G. Zamora
+                    </h4>
+
+                    <p class="position">
+                      OIC-Dean, Graduate Studies
+                      Coordinator, Certificate in Teaching Program
+                    </p>
+                  </div>
+                </div>
+
+
+                <div class="node">
+                  <!--PERSON'S PIC HERE-->
+                   <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                  <div class="info">
+                    <h4 class="name">
+                      Mrs. Mary Anne H. Trinidad, MEng.
+                    </h4>
+
+                    <p class="position">
+                      University Registrar
+                    </p>
+                  </div>
+                </div>
+
+
+                <div class="node">
+                  <!--PERSON'S PIC HERE-->
+                   <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                  <div class="info">
+                    <h4 class="name">
+                      Ms. Michelle S. Tongco
+                    </h4>
+
+                    <p class="position">
+                      Scholarship Coordinator
+                    </p>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <!-- ADMINISTRATIVE PERSONNEL -->
+
+            <div class="level-container">
+
+              <h2 class="level-title">
+                Administrative Personnel
+              </h2>
+
+
+              <!-- ICS -->
+
+              <div class="sub-level-container">
+
+                <h3 class="level-sub-title">
+                  Incident Command System (ICS)
+                </h3>
+
+                <div class="node-container">
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Ronhel S. Patricio
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Romulo T. Romo
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Renante P. Revilla
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Kleimer Dave R. Velez
+                      </h4>
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <!-- NURSE'S OFFICE -->
+
+              <div class="sub-level-container">
+
+                <h3 class="level-sub-title">
+                  Nurse's Office
+                </h3>
+
+                <div class="node-container">
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Redentor D. Cortez
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Rona Jean Carmen
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Abigail Magtalas
+                      </h4>
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <!-- GUIDANCE -->
+
+              <div class="sub-level-container">
+
+                <h3 class="level-sub-title">
+                  Guidance Office
+                </h3>
+
+                <div class="node-container">
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Mark Anthony L. Adaoag
+                      </h4>
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <!-- REGISTRAR -->
+
+              <div class="sub-level-container">
+
+                <h3 class="level-sub-title">
+                  Registrar's Office
+                </h3>
+
+                <div class="node-container">
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Skylark M. Dela Cruz
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Christian Y. Dorado
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Raymond C. Mariano
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Michael P. Osal
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Robymel C. Padrinao
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Jose D. Pasamonte, Jr.
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Joel M. Tuazon
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                    <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Guilliane Rowee M. Valdellon
+                      </h4>
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <!-- SCHOLARSHIP -->
+
+              <div class="sub-level-container">
+
+                <h3 class="level-sub-title">
+                  Scholarship Office
+                </h3>
+
+                <div class="node-container">
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Mark Anthony L. Adaoag
+                      </h4>
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <!-- OFFICE OF PRESIDENT -->
+
+              <div class="sub-level-container">
+
+                <h3 class="level-sub-title">
+                  Office of the President
+                </h3>
+
+                <div class="node-container">
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Girly D. Daroy
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Michael Angelo D. Salmos
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Jasmin G. Soledad
+                      </h4>
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <!-- VP ACADEMIC -->
+
+              <div class="sub-level-container">
+
+                <h3 class="level-sub-title">
+                  Vice President for Academic Office
+                </h3>
+
+                <div class="node-container">
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Floraida S. Castañar-Alano
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Marina C. Bierneza
+                      </h4>
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <!-- ACCOUNTING -->
+
+              <div class="sub-level-container">
+
+                <h3 class="level-sub-title">
+                  Accounting Office
+                </h3>
+
+                <div class="node-container">
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Jessica F. Flegueras
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Jayron M. Garcia
+                      </h4>
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <!-- ADMINISTRATION OFFICE -->
+
+              <div class="sub-level-container">
+
+                <h3 class="level-sub-title">
+                  Administration Office
+                </h3>
+
+                <div class="node-container">
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Kenneth L. Antonio
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Cesario Jr. P. Dacpano
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Mary Jane C. Frades
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Elgina A. Gaviola
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Lani C. Villar
+                      </h4>
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <!-- GENERAL SERVICES -->
+
+              <div class="sub-level-container">
+
+                <h3 class="level-sub-title">
+                  General Services Office
+                </h3>
+
+                <div class="node-container">
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Noraiza R. Caunda
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Engr. Psalms June H. Tan
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Engr. Jonnathan T. Santiago
+                      </h4>
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <!-- CASHIER -->
+
+              <div class="sub-level-container">
+
+                <h3 class="level-sub-title">
+                  Cashier
+                </h3>
+
+                <div class="node-container">
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Sharlane C. Sy
+                      </h4>
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <!-- LIBRARY -->
+
+              <div class="sub-level-container">
+
+                <h3 class="level-sub-title">
+                  Library
+                </h3>
+
+                <div class="node-container">
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Dennis C. Abainza
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Marlon A. Bautista
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Karlo Jae N. Cacayuran
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                    <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Emerie A. De Jose
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Terrence M. Luchana
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Rennie Lyn C. Pagulayan
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                    <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Mary Ann J. Roldan
+                      </h4>
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <!-- MAYSAN / IT -->
+
+              <div class="sub-level-container">
+
+                <h3 class="level-sub-title">
+                  Maysan Campus - College of Engineering and
+                  Information Technology Building
+                </h3>
+
+                <h3 class="level-sub-title">
+                  IT Office
+                </h3>
+
+                <div class="node-container">
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Diomil T. Agbayani
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Jefferson L. De Guia
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        John Christian C. De Castro
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                    <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Mike Angelo G. Navales
+                      </h4>
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <!-- DEPARTMENT CHAIRPERSONS -->
+
+              <div class="sub-level-container">
+
+                <h3 class="level-sub-title">
+                  Department Chairpersons
+                </h3>
+
+                <div class="node-container">
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Mr. Joemar S. Torres
+                      </h4>
+                      <p class="position">
+                        Accountancy
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Ms. Jennifer B. Zabala, MBA
+                      </h4>
+                      <p class="position">
+                        Marketing Management
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Ms. Angeleca SJ. Villena, DBA
+                      </h4>
+                      <p class="position">
+                        Human Resource Development Management
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Ms. Maricris A. Malto, MBA
+                      </h4>
+                      <p class="position">
+                        Financial Management
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Mrs. Floraida S. Castañar-Alano, MGM
+                      </h4>
+                      <p class="position">
+                        Communication Studies
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Engr. John Lemar M. Tirao
+                      </h4>
+                      <p class="position">
+                        Civil Engineering
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Mr. Earl Stephen Manalo
+                      </h4>
+                      <p class="position">
+                        Early Childhood Education
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Engr. Alex J. Monsanto
+                      </h4>
+                      <p class="position">
+                        Electrical Engineering
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Ms. Joyze Ann D. Javier
+                      </h4>
+                      <p class="position">
+                        English
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Ms. Jannet M. Penuliar, MAT-Filipinio
+                      </h4>
+                      <p class="position">
+                        Filipino
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Mr. Kenmar C. Bernardino, MSIT
+                      </h4>
+                      <p class="position">
+                        Information Technology
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Ms. Marivic R. Rosini, MAEd
+                      </h4>
+                      <p class="position">
+                        Mathematics
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Ms. Elizabeth P. Masagca
+                      </h4>
+                      <p class="position">
+                        Physical Education
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Mr. Ivan Rustine D. Padrinao
+                      </h4>
+                      <p class="position">
+                        Psychology
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Mr. Ronhel S. Patricio
+                      </h4>
+                      <p class="position">
+                        Public Administration
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Ms. Corina N. Samin, MSc
+                      </h4>
+                      <p class="position">
+                        Science
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Mr. Niño Angelo S. Austria, MAEd
+                      </h4>
+                      <p class="position">
+                        Social Studies
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Mr. Christian S. Bioc, MSSW
+                      </h4>
+                      <p class="position">
+                        Social Work
+                      </p>
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- ===================================================
+             BOARD OF TRUSTEES
+        ==================================================== -->
+        <div
+          id="trustees"
+          class="content-section"
+          aria-hidden="true"
+        >
+          <h1 class="uni-ad-title">
+            Board of Trustees
+          </h1>
+
+          <div class="placeholder-chart">
+          
+          <div class="chart-container">
+
+            <div class="top-node-container">
+              <div class="top-node">
+                <img
+                  src="https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                  alt="Chairman / City Mayor"
+                  class="top-pic"
+                />
+                
+              </div>
+
+              <div class="top-node-info">
+                <h2>
+                  Hon. Weslie T. Gatchalian
+                </h2>
+                <p>
+                  Chairman / City Mayor
+                </p>
+              </div>
+            </div>
+
+            <!-- VICE PRESIDENTS -->
+            <div class="level-container">
+              <div class="node-container">
+                <div class="node">
+                  <!--PERSON'S PIC HERE-->
+                   <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                  <div class="info">
+                    <h4 class="name">
+                      Atty. Danilo L. Concepcion
+                    </h4>
+                    <p class="position">
+                      Vice Chairman
+                    </p>
+                  </div>
+                </div>
+
+
+                <div class="node">
+                  <!--PERSON'S PIC HERE-->
+                   <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                  <div class="info">
+                    <h4 class="name">
+                      Dr. Nedeña C. Torralba
+                    </h4>
+                    <p class="position">
+                      PLV President
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- MEMBERS -->
+
+            <div class="level-container">
+
+              <h2 class="level-title">
+                Members
+              </h2>
+
+              <div class="sub-level-container">
+                <div class="node-container">
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Regent Councilor Lorena Natividad - Borja 
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Dr. Noel D. Bagano
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Ms. Elizabeth A. Chongco
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Mr. Jerry A. Lim
+                      </h4>
+                    </div>
+                  </div>
+
+                   <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Mr. Jerome D. Ong
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Michville A. Rivera, Ph. D.
+                      </h4>
+                      <p class="position">
+                        Alumni Regent
+                      </p>
+                    </div>
+                  </div>
+
+                   <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Cesric Lei R. Resontoc
+                      </h4>
+                      <p class="position">
+                        Student Regent
+                      </p>
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <!-- BOARD SECRETARY -->
+
+              <div class="sub-level-container">
+
+                <h3 class="level-sub-title">
+                  Board Secretary
+                </h3>
+
+                <div class="node-container">
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Atty. Maribert Q. Pagente
+                      </h4>
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <!-- Assistant Board Secretary -->
+
+              <div class="sub-level-container">
+
+                <h3 class="level-sub-title">
+                  Assistant Board Secretary
+                </h3>
+
+                <div class="node-container">
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Atty. Renchi May M. Padayao
+                      </h4>
+                    </div>
+                  </div>
+
+                   <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Atty. Larina DG. San Diego
+                      </h4>
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <!-- REGISTRAR -->
+
+              <div class="sub-level-container">
+
+                <h3 class="level-sub-title">
+                  Board Treasurer
+                </h3>
+
+                <div class="node-container">
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Ms. Adelia E. Soriano
+                      </h4>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+
+              <!-- Technical Working Group -->
+
+              <div class="sub-level-container">
+                
+                <h3 class="level-sub-title">
+                  Technical Working Group
+                </h3>
+
+                <div class="node-container">
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Arch. Benjamin P. Gamaro
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Mr. Arnaldo R. Pablo, CPA
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Ms. Pia Febes P. Aquino
+                      </h4>
+                    </div>
+                  </div>
+
+                   <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Ms. Flocerfida D. Villamar
+                      </h4>
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <!-- Secretariat -->
+
+              <div class="sub-level-container">
+
+                <h3 class="level-sub-title">
+                  Secretariat
+                </h3>
+
+                <div class="node-container">
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Ms. Ana Maria C. Fernandez
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Ms. Jasmin G. Soledad
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Ms. Ma. Rosa Isabel C. Mateo
+                      </h4>
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <!-- VP ACADEMIC -->
+
+              <div class="sub-level-container">
+
+                <h3 class="level-sub-title">
+                  Vice President for Academic Office
+                </h3>
+
+                <div class="node-container">
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Floraida S. Castañar-Alano
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Marina C. Bierneza
+                      </h4>
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <!-- ACCOUNTING -->
+
+              <div class="sub-level-container">
+
+                <h3 class="level-sub-title">
+                  Accounting Office
+                </h3>
+
+                <div class="node-container">
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Jessica F. Flegueras
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Jayron M. Garcia
+                      </h4>
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <!-- ADMINISTRATION OFFICE -->
+
+              <div class="sub-level-container">
+
+                <h3 class="level-sub-title">
+                  Administration Office
+                </h3>
+
+                <div class="node-container">
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Kenneth L. Antonio
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Cesario Jr. P. Dacpano
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Mary Jane C. Frades
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                    <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Elgina A. Gaviola
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Lani C. Villar
+                      </h4>
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <!-- GENERAL SERVICES -->
+
+              <div class="sub-level-container">
+
+                <h3 class="level-sub-title">
+                  General Services Office
+                </h3>
+
+                <div class="node-container">
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Noraiza R. Caunda
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Engr. Psalms June H. Tan
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Engr. Jonnathan T. Santiago
+                      </h4>
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <!-- CASHIER -->
+
+              <div class="sub-level-container">
+
+                <h3 class="level-sub-title">
+                  Cashier
+                </h3>
+
+                <div class="node-container">
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Sharlane C. Sy
+                      </h4>
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <!-- LIBRARY -->
+
+              <div class="sub-level-container">
+
+                <h3 class="level-sub-title">
+                  Library
+                </h3>
+
+                <div class="node-container">
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Dennis C. Abainza
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Marlon A. Bautista
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Karlo Jae N. Cacayuran
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Emerie A. De Jose
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Terrence M. Luchana
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Rennie Lyn C. Pagulayan
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Mary Ann J. Roldan
+                      </h4>
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <!-- MAYSAN / IT -->
+
+              <div class="sub-level-container">
+
+                <h3 class="level-sub-title">
+                  Maysan Campus - College of Engineering and
+                  Information Technology Building
+                </h3>
+
+                <h3 class="level-sub-title">
+                  IT Office
+                </h3>
+
+                <div class="node-container">
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Diomil T. Agbayani
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Jefferson L. De Guia
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        John Christian C. De Castro
+                      </h4>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+                    <div class="info">
+                      <h4 class="name">
+                        Mike Angelo G. Navales
+                      </h4>
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <!-- DEPARTMENT CHAIRPERSONS -->
+
+              <div class="sub-level-container">
+
+                <h3 class="level-sub-title">
+                  Department Chairpersons
+                </h3>
+
+                <div class="node-container">
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Mr. Joemar S. Torres
+                      </h4>
+                      <p class="position">
+                        Accountancy
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Ms. Jennifer B. Zabala, MBA
+                      </h4>
+                      <p class="position">
+                        Marketing Management
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Ms. Angeleca SJ. Villena, DBA
+                      </h4>
+                      <p class="position">
+                        Human Resource Development Management
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Ms. Maricris A. Malto, MBA
+                      </h4>
+                      <p class="position">
+                        Financial Management
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                    <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Mrs. Floraida S. Castañar-Alano, MGM
+                      </h4>
+                      <p class="position">
+                        Communication Studies
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Engr. John Lemar M. Tirao
+                      </h4>
+                      <p class="position">
+                        Civil Engineering
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Mr. Earl Stephen Manalo
+                      </h4>
+                      <p class="position">
+                        Early Childhood Education
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Engr. Alex J. Monsanto
+                      </h4>
+                      <p class="position">
+                        Electrical Engineering
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Ms. Joyze Ann D. Javier
+                      </h4>
+                      <p class="position">
+                        English
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Ms. Jannet M. Penuliar, MAT-Filipinio
+                      </h4>
+                      <p class="position">
+                        Filipino
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Mr. Kenmar C. Bernardino, MSIT
+                      </h4>
+                      <p class="position">
+                        Information Technology
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Ms. Marivic R. Rosini, MAEd
+                      </h4>
+                      <p class="position">
+                        Mathematics
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                    <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Ms. Elizabeth P. Masagca
+                      </h4>
+                      <p class="position">
+                        Physical Education
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Mr. Ivan Rustine D. Padrinao
+                      </h4>
+                      <p class="position">
+                        Psychology
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Mr. Ronhel S. Patricio
+                      </h4>
+                      <p class="position">
+                        Public Administration
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Ms. Corina N. Samin, MSc
+                      </h4>
+                      <p class="position">
+                        Science
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Mr. Niño Angelo S. Austria, MAEd
+                      </h4>
+                      <p class="position">
+                        Social Studies
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="node">
+                    <!--PERSON'S PIC HERE-->
+                     <div class="pic" style="background-image: url('https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-size: cover;overflow: hidden;"></div>
+
+                    <div class="info">
+                      <h4 class="name">
+                        Mr. Christian S. Bioc, MSSW
+                      </h4>
+                      <p class="position">
+                        Social Work
+                      </p>
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- ===================================================
+             PRESIDENT'S PROFILE & MESSAGE
+        ==================================================== -->
+        <div
+          id="president"
+          class="content-section"
+          aria-hidden="true"
+         
+        >
+
+          <h1 class="uni-ad-title">
+            President's Message
+          </h1>
+
+
+          <div class="president-placeholder">
+            <div class="chart-container">
+            <div class="top-node-container">
+              <div class="top-node">
+                <!--PERSON'S PIC HERE-->
+                <img
+                  src="https://plus.unsplash.com/premium_photo-1677252438411-9a930d7a5168?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                  alt="President"
+                  class="top-pic"
+                />
+              </div>
+              <div class="top-node-info">
+                <h2>
+                  First Name, Last Name
+                </h2>
+                <p>
+                  University President
+                </p>
+              </div>
+            </div>
+            <div class="msg-node">
+                <p class="msg">lorem ipsum dolor sit amet consectetur adipiscing elit corrupti nobis illum et blanditiis dolore at minus nostrud ducimus non fugiat ullamco occaecat officia enim quo voluptas illum facere est cum et non dolor excepteur voluptatum quas eum similique do irure excepteur enim aute et in molestias praesentium eiusmod dolore culpa est est quidem in et ipsum id qui distinctio enim id consequat id et eu fugiat voluptatum nam id placeat quidem id harum maxime quo eligendi et aute illum sunt excepturi mollitia pariatur est in id omnis cum sit voluptate at eligendi pariatur ea iusto mollit quo molestias laborum ipsum enim non consequat nisi repellendus provident et occaecat proident imperdiet adipiscing maxime consectetur aliquip tempore et anim quidem qui nobis et id occaecat cupidatat est culpa nobis proident molestias proident est assumenda odio qui cupidatat quis qui quibusdam est et sint cumque qui laborum facilis sed dolore possimus sunt facilis et qui deleniti provident rerum nulla elit et amet nulla quas nam libero id tempor aute provident excepturi dolores mollit sunt dolorum consequatur quidem minus ex quas vero laborum placeat fugiat assumenda nisi sint harum nulla occaecat reprehenderit minim elit dolores id voluptas et fugiat quo et duis eos rerum vero in officia maxime incididunt at vero veniam molestias optio et et occaecat quod deleniti et dolorum autem assumenda id in dolorum et nulla nulla non fuga repellendus ullamco eiusmod eiusmod imperdiet consequat in adipiscing eu eum vel quis ea animi non at fugiat et et nulla dolore laboris irure excepteur consequat ea qui dolorum</p>
+            </div>
+
+            </div>
+          </div>
+        </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+<!--FOOTER-->
+    <footer id="footer">
+        <div class="footer-content">
+            <div class="footer-sections">
+                <div class="ftr-plv">
+                    <p class="ftr-header">PLV</p>
+                    <p class="ftr-plv-desc">Pamantasan ng Lungsod ng Valenzuela is an institution of the City Government of Valenzuela, established to provide accessible, quality higher education to its residents.</p>
+                </div>
+                <div class="ftr-ql">
+                    <p class="ftr-header">QUICK LINKS</p>
+                    <div class="footer-links">
+                        <a href="/src/pages/admissions/admissions.html" class="footer-link">Admissions</a>
+                        <a href="" class="footer-link">Student Portal</a>
+                        <a href="/src/pages/academics/academics-academic-calendar.html" class="footer-link">Academic Calendar</a>
+                        <a href="/src/pages/studentservices/student-services.html" class="footer-link">Student Handbook</a>
+                    </div>  
+                </div>
+                <div class="ftr-ofcs">
+                    <p class="ftr-header">OFFICES</p>
+                    <div class="footer-links">
+                        <a href="/src/pages/academics/academics-faculty-directory.html" class="footer-link">Faculty</a>
+                        <a href="/src/pages/academics/academics-libraries-resources.html" class="footer-link">Library</a>
+                        <a href="/src/pages/studentservices/student-services.html" class="footer-link">Career Services</a>
+                    </div>
+                </div>
+                <div class="ftr-cnct">
+                    <p class="ftr-header">CONNECT</p>
+                    <div class="footer-links">
+                        <a href="/src/pages/contact/contact.html" class="footer-link">Office Directory</a>
+                        <i class="bi bi-facebook"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="ftr-copyright-wcag">
+                <p>© 2026 Pamantasan ng Lungsod ng Valenzuela City Government of Valenzuela</p>
+                <p class="ftr-wcag">WCAG 2.1.AA Data Privacy Act (RA 1017) compliant</p>
+            </div>
+           
+        </div>
+    </footer>
+  <script>
+
+    /* =======================================================
+       MOBILE NAVIGATION
+    ======================================================== */
+
+    function toggleHomepageMobileNavigation() {
+
+      const mobileNavigation =
+        document.getElementById(
+          "homepageMobileNavigation"
+        );
+
+      const burgerButton =
+        document.querySelector(
+          ".homepage-navbar-burger"
+        );
+
+      const isOpen =
+        mobileNavigation.classList.toggle("open");
+
+
+      if (burgerButton) {
+
+        burgerButton.setAttribute(
+          "aria-expanded",
+          isOpen ? "true" : "false"
+        );
+
+        const icon =
+          burgerButton.querySelector("i");
+
+        if (icon) {
+
+          icon.className =
+            isOpen
+              ? "bi bi-x-lg"
+              : "bi bi-list";
+
+        }
+
+      }
+
+    }
+
+
+    /* =======================================================
+       CLOSE MOBILE NAVIGATION
+    ======================================================== */
+
+    document
+      .querySelectorAll(
+        ".homepage-mobile-navigation-item"
+      )
+      .forEach(
+        (navigationItem) => {
+
+          navigationItem.addEventListener(
+            "click",
+            () => {
+
+              const mobileNavigation =
+                document.getElementById(
+                  "homepageMobileNavigation"
+                );
+
+              const burgerButton =
+                document.querySelector(
+                  ".homepage-navbar-burger"
+                );
+
+              mobileNavigation.classList.remove(
+                "open"
+              );
+
+              if (burgerButton) {
+
+                burgerButton.setAttribute(
+                  "aria-expanded",
+                  "false"
+                );
+
+                const icon =
+                  burgerButton.querySelector("i");
+
+                if (icon) {
+
+                  icon.className =
+                    "bi bi-list";
+
+                }
+
+              }
+
+            }
+          );
+
+        }
+      );
+
+
+    /*function 4 sidebar*/
+
+    const sidebarItems =
+      document.querySelectorAll(
+        ".side-bar-item"
+      );
+
+    const contentSections =
+      document.querySelectorAll(
+        ".content-section"
+      );
+
+
+    sidebarItems.forEach(
+      (sidebarItem) => {
+
+        sidebarItem.addEventListener(
+          "click",
+          () => {
+
+            const sectionId =
+              sidebarItem.dataset.section;
+
+
+            /* Remove active state */
+
+            sidebarItems.forEach(
+              (item) => {
+
+                item.classList.remove(
+                  "active"
+                );
+
+              }
+            );
+
+
+            /* Activate clicked item */
+
+            sidebarItem.classList.add(
+              "active"
+            );
+
+
+            /* Hide all sections */
+
+            contentSections.forEach(
+              (section) => {
+
+                section.classList.remove(
+                  "active-section"
+                );
+
+                section.setAttribute(
+                  "aria-hidden",
+                  "true"
+                );
+
+              }
+            );
+
+
+            /* Show selected section */
+
+            const selectedSection =
+              document.getElementById(
+                sectionId
+              );
+
+
+            if (selectedSection) {
+
+              selectedSection.classList.add(
+                "active-section"
+              );
+
+              selectedSection.setAttribute(
+                "aria-hidden",
+                "false"
+              );
+
+              window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+              });
+
+            }
+
+          }
+        );
+
+      }
+    );
+      (() => {
+      const searchPanel = document.querySelector("#searchPanel");
+      const searchInput = document.querySelector("#siteSearchInput");
+      const searchAction = document.querySelector("#searchAction");
+      const searchResults = document.querySelector("#searchResults");
+      const searchCaption = document.querySelector("#searchCaption");
+      const searchItems = [
+        "How to apply online?", "How to apply onsite?", "How to pay for tuition online?",
+        "Start of school year 2027-2028", "Start of Prelim examinations?", "Programs offered",
+        "Basic Education", "Academic Calendar", "Admissions", "Student Services",
+        "Faculty Directory", "Libraries & Resources"
+      ];
+      function renderSearch() {
+        const query = searchInput.value.trim().toLowerCase();
+        const matches = query ? searchItems.filter((item) => item.toLowerCase().includes(query)) : searchItems.slice(0, 6);
+        searchCaption.textContent = query ? "Suggestions" : "Frequently Searched for";
+        searchResults.innerHTML = matches.length
+          ? matches.map((item) => `<li><button class="search-result" type="button">${escapeHtml(item)}</button></li>`).join("")
+          : '<li class="event-empty">No results found.</li>';
+        
+      }
+      function closeSearch() {
+        searchPanel.classList.remove("open");
+        searchPanel.setAttribute("aria-hidden", "true");
+      }
+      document.querySelector(".homepage-navbar-search").addEventListener("click", () => {
+        searchPanel.classList.add("open");
+        searchPanel.setAttribute("aria-hidden", "false");
+        searchInput.focus();
+        renderSearch();
+      });
+      searchInput.addEventListener("input", renderSearch);
+      searchAction.addEventListener("click", () => {
+        if (searchInput.value) {
+          searchInput.value = "";
+          renderSearch();
+          searchInput.focus();
+        }
+      });
+      searchPanel.addEventListener("click", (event) => {
+        if (event.target === searchPanel) closeSearch();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeSearch();
+      });
+    })();
+
+  </script>
+
+</body>
+</html>

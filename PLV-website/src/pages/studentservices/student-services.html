@@ -1,0 +1,4204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="icon" type="image/svg+xml" href="/src/assets/plv_logo.png"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Akatab:wght@400;500;600;700;800;900&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap" rel="stylesheet">
+   <!--IMPORTANT!! PLEASE CHANGE STUDENT ORGANIZATION NAME ACCORDING TO PROFILE-->
+    <title> PLV - "__________" Student Organization</title>
+    <style>
+   /*Global styles*/
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html,
+    body {
+      width: 100%;
+      min-height: 100%;
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+      color: #0f172a;
+      font-family: "Akatab", sans-serif;
+      font-weight: 400;
+      font-style: normal;
+      overflow-x: hidden;
+      place-items: center;
+    }
+    body::-webkit-scrollbar {
+      display: none;
+    }
+    h1 {
+      font-family: "Radley", serif;
+      font-optical-sizing: auto;
+      font-style: normal;
+      font-weight: normal;
+      display: flex;
+      align-items: left;
+      justify-content: center;
+      color: #0C2659;
+    }
+    h2,h3,h4{
+      color: #0C2659;
+    }
+    a,
+    i,
+    button {
+      cursor: pointer;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    body::-webkit-scrollbar {
+      display: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+     .sub-title{
+        border: 4px solid #cfaa05;
+        border-top: none;
+        border-right: none;
+        border-bottom: none;
+        padding-left: 8px;
+        font-weight:700;
+        margin-bottom: 24px;
+        text-transform: uppercase;
+    }
+    /* NAVBAR */
+    .homepage-navbar {
+      position: relative;
+      top: 0;
+      left: 0;
+      z-index: 200;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      width: 100%;
+
+      color: #0c2659;
+    }
+
+    .homepage-navbar-contents {
+      position: relative;
+
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+
+      width: 100%;
+      max-width: 1720px;
+
+      padding: 16px 32px;
+
+      gap: 32px;
+
+      color: #0c2659;
+      text-decoration: none;
+    }
+
+    .homepage-navbar-logo-container {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+
+      gap: 8px;
+
+      flex-shrink: 0;
+
+      color: #0c2659;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.15;
+      text-decoration: none;
+    }
+    .homepage-navbar-logo {
+      width: 44px;
+      height: 44px;
+
+      flex-shrink: 0;
+
+      border-radius: 50%;
+
+      background-color: #ffffff;
+      background-image: url("/src/assets/plv_logo.png");
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+
+      overflow: hidden;
+    }
+
+    .homepage-navbar-logo-name {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+
+      white-space: nowrap;
+    }
+
+    .homepage-navbar-links {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      margin-left: auto;
+    }
+    .homepage-navbar-item {
+      position: relative;
+
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+
+      min-height: 32px;
+
+      color: #0c2659;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+
+      white-space: nowrap;
+      text-decoration: none;
+
+      text-shadow: 0 0 0 currentColor;
+
+      transition:
+        color 0.25s ease,
+        text-shadow 0.25s ease;
+    }
+
+    .homepage-navbar-item:hover {
+      color: #0c2659;
+
+      text-shadow:
+        0 0 0.65px #ffffff,
+        0 0 0.65px #ffffff;
+    }
+
+    .homepage-navbar-dropdown-parent {
+      position: relative;
+    }
+
+    .homepage-navbar-dropdown {
+      position: absolute;
+
+      top: calc(100% + 2px);
+      left: -16px;
+
+      z-index: 250;
+
+      display: none;
+      flex-direction: column;
+
+      min-width: 260px;
+
+      padding: 18px 16px;
+
+      gap: 14px;
+
+      border-radius: 6px;
+
+      background: rgba(255, 255, 255, 0.98);
+      color: #0c2659;
+
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+
+      text-decoration: none;
+    }
+
+    .homepage-navbar-dropdown-parent:hover
+      .homepage-navbar-dropdown {
+      display: flex;
+    }
+
+    .homepage-navbar-dropdown-item {
+      display: block;
+
+      color: #0c2659;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.4;
+
+      text-shadow: none;
+      text-decoration: none;
+
+      transition:
+        color 0.2s ease,
+        padding-left 0.2s ease;
+    }
+
+    .homepage-navbar-dropdown-item:hover {
+      color: #183a7a;
+      padding-left: 4px;
+    }
+
+    .homepage-navbar-actions {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+
+      gap: 22px;
+
+      flex-shrink: 0;
+
+      margin-left: 8px;
+    }
+
+    .homepage-navbar-student-portal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      padding: 7px 14px;
+
+      border: 1px solid #183a7a;
+      border-radius: 3px;
+
+      background: #183a7a;
+      color: #ffffff;
+
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+
+      white-space: nowrap;
+
+      opacity: 90%;
+
+      text-decoration: none;
+
+      transition:
+        background 0.2s ease,
+        color 0.2s ease;
+    }
+
+    .homepage-navbar-student-portal:hover {
+      background: transparent;
+      color: #183a7a;
+      opacity: 100%;
+    }
+
+    .homepage-navbar-search {
+      border: none;
+      outline: none;
+
+      background: transparent;
+      color: #183a7a;
+
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .homepage-navbar-search:hover {
+      color: #f5c518;
+    }
+
+    .homepage-navbar-burger {
+      display: none;
+      align-items: center;
+      justify-content: center;
+
+      width: 38px;
+      height: 38px;
+
+      padding: 0;
+
+      border: none;
+
+      background: transparent;
+      color: #183a7a;
+
+      font-size: 26px;
+      line-height: 1;
+    }
+
+    /* =========================================================
+       MOBILE NAVIGATION
+    ========================================================= */
+
+    .homepage-mobile-navigation {
+      position: absolute;
+
+      top: 100%;
+      left: 0px;
+
+      z-index: 190;
+
+      display: none;
+
+      width: 100%;
+
+      background: #ffffff;
+
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+    }
+    .homepage-mobile-navigation.open {
+      display: block;
+    }
+    .homepage-mobile-navigation-items {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .homepage-mobile-navigation-item {
+      display: block;
+
+      width: 100%;
+
+      padding: 14px 24px;
+
+      color: #183a7a;
+
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+
+      text-decoration: none;
+    }
+
+    .homepage-mobile-navigation-item:hover {
+      background: #f4f6fa;
+    }
+
+    .homepage-mobile-navigation-subitem {
+      padding-left: 42px;
+
+      background: #fafafa;
+
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .search-panel {
+        width: 254px;
+        position: absolute;
+        right: 24px;
+        top: -10px;
+        bottom: 0px;
+        z-index: 500;
+        display: none;
+        padding: 86px 18px 18px;
+      }
+      .search-panel.open {
+        display: block;
+      }
+     .search-dialog {
+        width: 254px;
+        min-height: 310px;
+        margin: 0 auto;
+        padding: 20px;
+        border-radius: 4px;
+        background: #fff;
+        box-shadow: 0 10px 35px #0c26591a;
+      }
+      .search-field {
+        display: flex;
+        align-items: center;
+        border: 1px solid #9ca3af;
+        border-radius: 3px;
+      }
+      .search-field input {
+        width: 100%;
+        padding: 10px;
+        border: 0;
+        outline: 0;
+        font: inherit;
+      }
+      .search-field button {
+        width: 42px;
+        border: 0;
+        background: transparent;
+        color: #0c2659;
+      }
+      .search-caption {
+        margin: 10px 2px 6px;
+        color: #8a8f98;
+        font-size: 10px;
+      }
+      .search-results {
+        list-style: none;
+      }
+      .search-result {
+        display: block;
+        width: 100%;
+        padding: 5px 2px;
+        border: 0;
+        background: transparent;
+        color: #20242b;
+        text-align: left;
+      }
+      .search-result:hover,
+      .search-result:focus-visible {
+        color: #0c2659;
+        text-decoration: underline;
+      }
+
+    /*SIDEBAR*/
+
+    .side-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width:16%;
+      min-width: 160px;
+      min-height: 100vh;
+      padding: 40px 24px;
+      border-right: 1px solid rgba(99, 89, 137, 0.19);
+    }
+
+    .side-bar-item {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 100%;
+      padding: 0;
+      margin: 0;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: #0c2659;
+      font-family: "Akatab", sans-serif;
+      font-size: small;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      opacity: 50%;
+      transition:
+        all 0.2s ease
+    }
+
+    .side-bar-item:hover {
+      opacity: 100%;
+    }
+
+    .side-bar-item.active {
+      opacity: 100%;
+      color: #183a7a;
+      font-weight: 800;
+      scale: 1.05;
+    }
+
+
+    /* =========================================================
+      STUDENT SERVICES
+    ========================================================= */
+    .student-services {
+       width: 100%;
+        max-width: 1720px;
+        min-height: 100vh;
+        padding: 0;
+        align-items: center;
+        justify-content: center;
+    }
+    .student-services-content {
+       display: flex;
+       flex-direction: row;
+       justify-content: center;
+       width: 100%;
+    }
+
+    /*------------STUDENT SERVICES------------*/
+    .main-content {
+      display: flex;
+       place-items: center;
+      width: 100%;
+      flex-direction: column;
+      text-align: left;
+    }
+    .title {
+      width: 100%;
+      margin-top: 24px;
+      margin-bottom: 24px;
+      text-align: left;
+      font-size: 92px;
+    }
+    .main-content h1{
+      text-align: left;
+      font-size: 72px;
+    }
+    .student-services-container{
+      width: 50%;
+    }
+   .login-wrapper{
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    padding: 40px;
+    padding-top: 72px;
+    border-radius: 8px;
+   }
+   .header-wrapper{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    
+   }
+   .form-wrapper{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+   }
+   form{
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding:24px;
+    border-radius: 8px;
+    border: solid 2px #0c265930;
+    box-shadow: 1px 5px 8px gray;
+    scale: 1.1;
+   }
+   form h3{
+    font-size: x-large;
+   }
+   input{
+    width: 100%;
+    border-radius: 4px;
+    border: solid 1px #0c26597b;
+    padding: 8px;
+    outline: #0C2659;
+    
+   }
+   form button{
+    margin-top: 24px;
+     width: 100%;
+    border-radius: 4px;
+    border: solid 1px #0c2659;
+    background-color: #0C2659;
+    color: #fafafa;
+    padding: 8px;
+    transition: all 0.2s ease-in-out;
+   }
+   form button:hover{
+    border: solid 1px #0c2659;
+    background-color: transparent;
+    color: #0C2659;
+   }
+   .form-content{
+     display: flex;
+    flex-direction: column;
+    gap: 16px;
+   }
+   
+    .dvder{
+        width: 100%;
+        background-color: #0c265948;
+        height: 0.5px;
+        margin:24px 0px;
+    }
+    /*DOWNLOADABLES*/
+    .downloadables-wrapper{
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      padding: 64px;
+      padding-left: 0px;
+      border-radius: 8px;
+    }
+     .downloadables-wrapper h2{
+      width: 100%;
+    }
+    .grid-layout{
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, 0fr);
+      gap: 24px;
+      width: 100%;
+      height: auto;
+      place-items: center;
+      place-content: center;
+    }
+    .downloadable{
+      position: relative;
+      display: flex;
+      flex-direction: row;
+      gap: 4px;
+      align-items: center;
+      justify-content: center;
+      width:254px;
+      height:80px;
+      background-color: transparent;
+      border-radius: 8px;
+      border: 1px solid #0C2659;
+      transition: all 0.2s ease-in-out;
+      font-size: 16px;
+      color: #0C2659;
+      font-weight: bold;
+      padding: 8px;
+    }
+    .downloadable p{
+      position: absolute;
+      right: 0px;
+     
+      width: 70%;
+      text-align: left;
+
+    }
+    .downloadable:hover{
+      background-color: #0C2659;
+      color: #fafafa;
+      
+    }
+    .downloadable i{
+     position: absolute;
+     left: 8px;
+     font-size: 24px;
+     width: 50px;
+    }
+    /*STUDENT ORGANIZATIONS*/
+    .stu-wrapper{
+       display: flex;
+      flex-direction: column;
+      width: 100%;
+      padding: 64px;
+      padding-left: 0px;
+      border-radius: 8px;
+    }
+    .stu-wrapper h2{
+      width: 100%;
+    }
+    .org-grid-layout{
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(2, 0fr);
+      gap: 24px;
+      width: 100%;
+      height: auto;
+      place-items: center;
+      place-content: center;
+    }
+    .org-card{
+       position: relative;
+      display: flex;
+      flex-direction: row;
+      gap: 4px;
+      align-items: center;
+      justify-content: center;
+      width:456px;
+      height:224px;
+      border-radius: 8px;
+      border: 1px solid #0c26594e;
+      transition: all 0.2s ease-in-out;
+      font-size: 16px;
+      color: #0C2659;
+      font-weight: bold;
+      padding: 8px;
+    }
+    .org-name{
+      position: absolute;
+      color:#fafafa;
+      bottom: 24px;
+      left:24px;
+      font-size: 22px;
+    }
+    .org-logo{
+      position: absolute;
+      top: 24px;
+      left:24px;
+      height: 56px;
+      width: 56px;
+      border-radius: 100%;
+      border: solid white 1px;
+      transition: all 0.2s ease-in-out;
+    }
+    .org-logo:hover{
+      transform: scale(1.2);
+    }
+    .handbook-dl-wrapper{
+      background-color: #0C2659;
+      color: #fafafa;
+      padding: 64px 0px;
+      margin: 64px;
+      width: 100%;
+      place-items: center;
+      border: solid 1px #0C2659;
+      border-radius: 8px;
+    }
+    .handbook-dl-btn{
+      position: relative;
+      display: flex;
+      flex-direction: row;
+      gap: 4px;
+      align-items: center;
+      justify-content: center;
+      width:254px;
+      height:80px;
+      background-color: #fafafa;
+      border-radius: 8px;
+      border: 1px solid #fafafa;
+      transition: all 0.2s ease-in-out;
+      font-size: 16px;
+      color: #0C2659;
+      font-weight: bold;
+      padding: 8px;
+    }
+    .handbook-dl-btn p{
+      position: absolute;
+      right: 0px;
+      width: 70%;
+      text-align: left;
+    }
+    .handbook-dl-btn:hover{
+      background-color: #0C2659;
+      color: #fafafa;
+    }
+    .handbook-dl-btn i{
+     position: absolute;
+     left: 8px;
+     font-size: 24px;
+     width: 50px;
+    }
+
+    /*CAREER COUNSELING*/
+    .career-counseling-wrapper{
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      padding: 64px;
+      padding-left: 0px;
+      border-radius: 8px;
+    }
+
+    .reg-link-card{
+      border: none;
+      border-radius: 8px;
+      padding: 24px;
+      padding-top: 92px;
+    }
+    .reg-link-contents{
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .reg-link-contents h2{
+      font-size: 48px;
+      width: 50%;
+      
+    }
+    .reg-btn{
+      width: 256px;
+      padding: 16px;
+      font-size: larger;
+      background-color: #0C2659;
+      color: #fafafa;
+      border-radius: 8px;
+      border: 1px solid #0C2659;
+      transition: all 0.2s ease-in-out;
+    }
+    .reg-btn:hover{
+       background-color: #fafafa;
+       border: 1px solid #0C2659;
+       color: #0C2659;
+
+    }
+    .job-opening-card{
+      position: relative;
+      width: 254px;
+      height: 364px;
+      border: solid 1px;
+      padding: 24px;
+      border-radius: 8px;
+    }
+    .job-opening-card-content{
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+  
+   .short-job-desc{
+    font-size: 14px;
+    text-align: justify;
+     display: -webkit-box;
+  -webkit-line-clamp: 10;
+  line-clamp: 10;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+   }
+   .job-title-wrapper{
+    width: 100%;
+   }
+   .learn-btn{
+    position: absolute;
+    bottom: 24px;
+    padding: 4px;
+    border-radius: 4px;
+    color: #fafafa;
+    background-color: #0C2659;
+    border: solid 1px #0C2659;
+    transition: all 0.2s ease-in-out;
+    width: 80%;
+   }
+    .learn-btn:hover{
+    padding: 4px;
+    border-radius: 4px;
+    color: #0C2659;
+    background-color: transparent;
+    border: solid 1px #0C2659;
+   }
+   .career-nav{
+    margin: 24px 0px;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+   }
+   .page-no button{
+     width: 8px;
+        height: 8px;
+        padding: 0;
+        border: none;
+        color: #8a8f98;
+       background-color: transparent;
+        cursor: pointer;
+        transition: transform 0.2s ease, background-color 0.2s ease;
+   }
+  .page-no:hover {
+    color: #183a7a;
+  }
+
+  .page-no.active {
+    color: #183a7a;
+    transform: scale(1.25);
+  }
+
+   /*JOB APPLICATION RESOURCES*/
+   .career-counseling-wrapper{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+   }
+   .r-grid-layout{
+     position: relative;
+      display: grid;
+      grid-template-columns: repeat(2, 0fr);
+      gap: 24px;
+      width: 100%;
+      height: auto;
+      place-items: center;
+      place-content: center;
+   }
+   .resource-card{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border: #cbd5e1 solid 1px;
+    border-radius: 8px;
+    padding: 24px;
+    width: 354px;
+    height: 354px;
+    text-align: left;
+    box-shadow: 1px 5px 5px rgba(128, 128, 128, 0.218);
+
+    
+   }
+   .resource-card-content{
+    position: absolute;
+    bottom: 0px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding: 24px;
+   }
+   .resource-card h6{
+    color: gray;
+   }
+   .resource-card p{
+    color: #0f172a;
+    font-weight: bold;
+    font-size: x-large;
+   }
+   .resource-card button{
+    background-color: #0C2659;
+    border: solid #0C2659 1px;
+    width: 100%;
+    padding: 4px;
+    border-radius: 4px;
+    color: #fafafa;
+    transition: all 0.2s ease-in-out;
+   }
+   .resource-card button:hover{
+     border: solid #0C2659 1px;
+     background-color: transparent;
+     color: #0C2659;
+   }
+    /* =========================================================
+       CONTENT TABS
+    ========================================================= */
+    .content-section {
+      display: none;
+      width: 100%;
+      box-sizing: border-box;
+      text-align: left;
+    }
+    .content-section.active-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+ 
+    /* =========================================================
+         Small devices
+      ========================================================= */
+
+    @media only screen and (min-width: 600px) {
+
+      .homepage-navbar {
+        background: transparent;
+      }
+
+      .homepage-navbar-contents {
+        padding: 16px 28px;
+      }
+
+      .homepage-navbar-links {
+        display: none;
+      }
+
+      .homepage-navbar-burger {
+        display: flex;
+      }
+
+      .homepage-navbar-actions {
+        margin-left: 4px;
+
+        position: absolute;
+        right: 24px;
+      }
+
+      .title {
+        font-size: 92px;
+        text-align: left;
+        width: 100%;
+      }
+
+      .side-bar {
+        width: 160px;
+        min-width: 160px;
+        min-height: 100vh;
+      }
+      /* =========================================================
+      STUDENT SERVICES
+    ========================================================= */
+    
+    .student-services-content {
+       display: flex;
+       flex-direction: row;
+       justify-content: center;
+       width: 100%;
+       padding: 8px 0px;
+    }
+
+    .content-section{
+      width: 100%;
+      gap: 40px;
+    }
+    /*------------STUDENT affairs------------*/
+    .main-content {
+      display: flex;
+       place-items: center;
+      width: 100%;
+      flex-direction: column;
+      text-align: left;
+    }
+   
+    .main-content h1{
+      text-align: left;
+      font-size: 40px;
+    }
+
+    .student-affairs{
+      width: 100%;
+
+    }
+
+    .student-affairs-content{
+      width: 100%;
+      margin: 8px;
+
+    }
+  
+   .login-wrapper{
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    padding: 8px;
+    padding-top: 24px;
+    border-radius: 8px;
+   }
+   .header-wrapper{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 8px;
+   }
+   .form-wrapper{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+   }
+   form{
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding:16px;
+    border-radius: 8px;
+     border: 1px solid #0c265943;
+    box-shadow: 3px 5px 10px rgba(128, 128, 128, 0.51);
+    scale: 1.1;
+   }
+   form h3{
+    font-size: large;
+   }
+   input{
+    width: 100%;
+    border-radius: 4px;
+    border: solid 1px #0c26597b;
+    padding: 4px;
+    outline: #0C2659;
+    
+   }
+   form button{
+    margin-top: 24px;
+     width: 100%;
+    border-radius: 4px;
+    border: solid 1px #0C2659;
+    background-color: #0C2659;
+    color: #fafafa;
+    padding: 4px;
+    transition: all 0.2s ease-in-out;
+   }
+   form button:hover{
+    border: solid 1px #0C2659;
+    background-color: transparent;
+    color: #0C2659;
+   }
+   .form-content{
+     display: flex;
+    flex-direction: column;
+    gap: 16px;
+   }
+   
+    .dvder{
+        width: 100%;
+        background-color: #0c265948;
+        height: 0.5px;
+        margin:24px 0px;
+    }
+    /*DOWNLOADABLES*/
+    .downloadables-wrapper{
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 24px;
+      padding-left: 0px;
+      border-radius: 8px;
+      margin: 8px;
+    }
+     .downloadables-wrapper h2{
+      width: 100%;
+      
+    }
+    .grid-layout{
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(1, 0fr);
+      gap: 24px;
+      width: 100%;
+      height: auto;
+      place-items: center;
+      place-content: center;
+    
+    }
+    .downloadable{
+      position: relative;
+      display: flex;
+      flex-direction: row;
+      gap: 4px;
+      align-items: center;
+      justify-content: center;
+      width:224px;
+      height:80px;
+      background-color: transparent;
+      border-radius: 8px;
+      border: 1px solid #0C2659;
+      transition: all 0.2s ease-in-out;
+      font-size: 16px;
+      color: #0C2659;
+      font-weight: bold;
+      padding: 8px;
+    }
+    .downloadable p{
+      position: absolute;
+      right: 0px;
+     
+      width: 70%;
+      text-align: left;
+
+    }
+    .downloadable:hover{
+      background-color: #0C2659;
+      color: #fafafa;
+      
+    }
+    .downloadable i{
+     position: absolute;
+     left: 8px;
+     font-size: 24px;
+     width: 50px;
+    }
+    /*STUDENT ORGANIZATIONS*/
+    .stu-org-wrapper{
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 40px 8px;
+    }
+    .stu-org-wrapper h2{
+      width: 100%;
+    }
+    .org-grid-layout{
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(1, 0fr);
+      gap: 24px;
+      width: 100%;
+      height: auto;
+      place-items: center;
+      place-content: center;
+    }
+    .org-card{
+       position: relative;
+      display: flex;
+      flex-direction: row;
+      gap: 4px;
+      align-items: center;
+      justify-content: center;
+      width:316px;
+      height:224px;
+      border-radius: 8px;
+      border: 1px solid #0c26594e;
+      transition: all 0.2s ease-in-out;
+      font-size: 16px;
+      color: #0C2659;
+      font-weight: bold;
+      padding: 8px;
+    }
+    .org-name{
+      position: absolute;
+      color:#fafafa;
+      bottom: 16px;
+      left:16px;
+      font-size: 22px;
+    }
+    .org-logo{
+      position: absolute;
+      top: 16px;
+      left:16px;
+      height: 56px;
+      width: 56px;
+      border-radius: 100%;
+      border: solid white 1px;
+      transition: all 0.2s ease-in-out;
+    }
+    .org-logo:hover{
+      transform: scale(1.2);
+    }
+    /*STUDENT HANDBOOK*/
+    .stu-wrapper{
+      width: 100%;
+      padding: 40px 8px;
+    }
+    .handbook-dl-wrapper{
+      background-color: #0C2659;
+      color: #fafafa;
+      padding: 24px 8px;
+      margin: 0px;
+      width: 100%;
+      place-items: center;
+      border: solid 1px #0C2659;
+    }
+    .handbook-dl-btn{
+      position: relative;
+      display: flex;
+      flex-direction: row;
+      gap: 4px;
+      align-items: center;
+      justify-content: center;
+      width:254px;
+      height:80px;
+      background-color: #fafafa;
+      border-radius: 8px;
+      border: 1px solid #fafafa;
+      transition: all 0.2s ease-in-out;
+      font-size: 16px;
+      color: #0C2659;
+      font-weight: bold;
+      padding: 8px;
+    }
+    .handbook-dl-btn p{
+      position: absolute;
+      right: 0px;
+      width: 70%;
+      text-align: left;
+    }
+    .handbook-dl-btn:hover{
+      background-color: #0C2659;
+      color: #fafafa;
+    }
+    .handbook-dl-btn i{
+     position: absolute;
+     left: 8px;
+     font-size: 24px;
+     width: 50px;
+    }
+    .dl-prompt{
+      width: 100%;
+      text-align: center;
+    }
+
+    /*CAREER COUNSELING*/
+    .career-counseling-wrapper{
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      padding: 64px;
+      padding-left: 0px;
+      border-radius: 8px;
+    }
+
+    .reg-link-card{
+      border: none;
+      border-radius: 8px;
+      padding: 24px;
+      padding-top: 92px;
+    }
+    .reg-link-contents{
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .reg-link-contents h2{
+      font-size: 40px;
+      width: 100%;
+      
+    }
+    .reg-btn{
+      width: 256px;
+      padding: 16px;
+      font-size: larger;
+      background-color: #0C2659;
+      color: #fafafa;
+      border-radius: 8px;
+      border: 1px solid #0C2659;
+    }
+
+    .job-opening-card{
+      width: 254px;
+      height: 364px;
+      border: solid 1px;
+      padding: 24px;
+      border-radius: 8px;
+    }
+    .job-opening-card-content{
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+  
+   .short-job-desc{
+    font-size: 14px;
+    text-align: justify;
+   }
+   /*JOB APPLICATION RESOURCES*/
+   .career-counseling-wrapper{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 8px;
+   }
+   .r-grid-layout{
+     position: relative;
+      display: grid;
+      grid-template-columns: repeat(1, 0fr);
+      gap: 24px;
+      width: 100%;
+      height: auto;
+      place-items: center;
+      place-content: center;
+   }
+   .resource-card{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border: #cbd5e1 solid 1px;
+    border-radius: 8px;
+    padding: 24px;
+    width: 354px;
+    height: 354px;
+    text-align: left;
+    box-shadow: 1px 5px 5px rgba(128, 128, 128, 0.218);
+   }
+   .resource-card-content{
+    position: absolute;
+    bottom: 0px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding: 24px;
+   }
+   .resource-card h6{
+    color: gray;
+   }
+   .resource-card p{
+    color: #0f172a;
+    font-weight: bold;
+    font-size: x-large;
+   }
+   .resource-card button{
+    background-color: #0C2659;
+    border: solid #0C2659 1px;
+    width: 100%;
+    padding: 4px;
+    border-radius: 4px;
+    color: #fafafa;
+   }
+
+   /*FOOTER*/
+      footer{
+          display:flex;
+          width: 100%;
+          position: relative;
+          padding-top: 24px;
+          padding-bottom: 8px;
+          padding-top:16px;
+          background-color: #0C2659;
+          color:#fafafa;
+          font-size: 14px;
+      }
+      .footer-content{
+          position: relative;
+          display: flex;
+          flex-direction: column;
+          width:600px;
+      }
+      .footer-sections{
+          display: flex;
+          flex-direction: column;
+          align-items: normal;
+          justify-content: normal;
+          gap: 72px;
+          margin: 32px;
+          width:100%;
+      }
+      .ftr-header{
+          font-weight: bolder;
+      }
+      .ftr-plv{
+          display: flex;
+          flex-direction: column;
+          width:80%;
+          text-align: justify;
+      }
+      .ftr-plv-desc{
+          display:flex;
+          flex-direction: column;
+          gap:8px;
+          margin-top: 8px;
+          opacity:90%;
+      }
+      .ftr-ql{
+          display: flex;
+          flex-direction: column;
+          text-align: left;
+      }
+      .ftr-ofcs{
+          display: flex;
+          flex-direction: column;
+          text-align: left;
+          
+      } .ftr-cnct{
+          display: flex;
+          flex-direction: column;
+          text-align: left;
+      }
+      .footer-links{
+          display:flex;
+          flex-direction: column;
+          gap:8px;
+          margin-top: 8px;
+      }
+      .footer-link{
+          opacity:80%;
+          text-decoration: none;
+          color: #fafafa;
+      }
+      .footer-link:hover{
+          text-decoration: underline;
+          text-underline-offset: 4px;
+          transition: all;
+          transition-duration: 0.1s;
+          opacity:100%;
+      }
+      .bi-facebook{
+          opacity:75%;
+      }
+      .bi-facebook:hover{
+          opacity:100%;
+      }
+      .ftr-copyright-wcag{
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-direction: column;
+          gap:540px;
+          margin: 32px;
+          width:100%;
+          opacity: 75%;
+          font-size: 14px;
+          text-align: center;
+      }
+      .ftr-wcag{
+          position:absolute;
+          bottom:0px;
+      }
+    }
+    /* =========================================================
+       DESKTOP
+    ========================================================= */
+    @media only screen and (min-width: 992px) {
+      .title {
+        font-size: 92px;
+        text-align: left;
+        width: 100%;
+      }
+       /* =========================================================
+      STUDENT SERVICES
+    ========================================================= */
+    .student-services {
+       width: 100%;
+        max-width: 1720px;
+        min-height: 100vh;
+        padding: 0;
+        align-items: center;
+        justify-content: center;
+    }
+    .student-services-content {
+       display: flex;
+       flex-direction: row;
+       justify-content: center;
+       width: 100%;
+    }
+
+    /*------------STUDENT SERVICES------------*/
+    .main-content {
+      display: flex;
+       place-items: center;
+      width: 100%;
+      flex-direction: column;
+      text-align: left;
+    }
+    .title {
+      width: 100%;
+      margin-top: 24px;
+      margin-bottom: 24px;
+      text-align: left;
+      font-size: 92px;
+    }
+    .main-content h1{
+      text-align: left;
+      font-size: 56px;
+    }
+    .student-services-container{
+      width: 50%;
+    }
+   .login-wrapper{
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    padding: 40px;
+    padding-top: 72px;
+    border-radius: 8px;
+   }
+   .header-wrapper{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    
+   }
+   .form-wrapper{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+   }
+   form{
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding:24px;
+    border-radius: 8px;
+    border: solid 2px #0c265930;
+    box-shadow: 1px 5px 8px gray;
+    scale: 1.1;
+   }
+   form h3{
+    font-size: x-large;
+   }
+   input{
+    width: 100%;
+    border-radius: 4px;
+    border: solid 1px #0c26597b;
+    padding: 8px;
+    outline: #0C2659;
+    
+   }
+   form button{
+    margin-top: 24px;
+     width: 100%;
+    border-radius: 4px;
+    border: solid 1px #0c2659;
+    background-color: #0C2659;
+    color: #fafafa;
+    padding: 8px;
+    transition: all 0.2s ease-in-out;
+   }
+   form button:hover{
+    border: solid 1px #0c2659;
+    background-color: transparent;
+    color: #0C2659;
+   }
+   .form-content{
+     display: flex;
+    flex-direction: column;
+    gap: 16px;
+   }
+   
+    .dvder{
+        width: 100%;
+        background-color: #0c265948;
+        height: 0.5px;
+        margin:24px 0px;
+    }
+    /*DOWNLOADABLES*/
+    .downloadables-wrapper{
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      padding: 64px;
+      padding-left: 0px;
+      border-radius: 8px;
+    }
+     .downloadables-wrapper h2{
+      width: 100%;
+    }
+    .grid-layout{
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(2, 0fr);
+      gap: 24px;
+      width: 100%;
+      height: auto;
+      place-items: center;
+      place-content: center;
+    }
+    .downloadable{
+      position: relative;
+      display: flex;
+      flex-direction: row;
+      gap: 4px;
+      align-items: center;
+      justify-content: center;
+      width:254px;
+      height:80px;
+      background-color: transparent;
+      border-radius: 8px;
+      border: 1px solid #0C2659;
+      transition: all 0.2s ease-in-out;
+      font-size: 16px;
+      color: #0C2659;
+      font-weight: bold;
+      padding: 8px;
+    }
+    .downloadable p{
+      position: absolute;
+      right: 0px;
+     
+      width: 70%;
+      text-align: left;
+
+    }
+    .downloadable:hover{
+      background-color: #0C2659;
+      color: #fafafa;
+      
+    }
+    .downloadable i{
+     position: absolute;
+     left: 8px;
+     font-size: 24px;
+     width: 50px;
+    }
+    /*STUDENT ORGANIZATIONS*/
+    .stu-wrapper{
+       display: flex;
+      flex-direction: column;
+      width: 100%;
+      padding: 64px;
+      padding-left: 8px;
+      border-radius: 8px;
+    }
+    .stu-wrapper h2{
+      width: 100%;
+    }
+    .org-grid-layout{
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(2, 0fr);
+      gap: 24px;
+      width: 100%;
+      height: auto;
+      place-items: center;
+      place-content: center;
+    }
+    .org-card{
+       position: relative;
+      display: flex;
+      flex-direction: row;
+      gap: 4px;
+      align-items: center;
+      justify-content: center;
+      width:354px;
+      height:180px;
+      border-radius: 8px;
+      border: 1px solid #0c26594e;
+      transition: all 0.2s ease-in-out;
+      font-size: 16px;
+      color: #0C2659;
+      font-weight: bold;
+      padding: 8px;
+    }
+    .org-name{
+      position: absolute;
+      color:#fafafa;
+      bottom: 24px;
+      left:24px;
+      font-size: 16px;
+    }
+    .org-logo{
+      position: absolute;
+      top: 24px;
+      left:24px;
+      height: 56px;
+      width: 56px;
+      border-radius: 100%;
+      border: solid white 1px;
+      transition: all 0.2s ease-in-out;
+    }
+    .org-logo:hover{
+      transform: scale(1.2);
+    }
+    .handbook-dl-wrapper{
+      background-color: #0C2659;
+      color: #fafafa;
+      padding: 64px;
+      margin: 8px;
+      width: 100%;
+      place-items: center;
+      border: solid 1px #0C2659;
+      border-radius: 8px;
+    }
+    .handbook-dl-btn{
+      position: relative;
+      display: flex;
+      flex-direction: row;
+      gap: 4px;
+      align-items: center;
+      justify-content: center;
+      width:254px;
+      height:80px;
+      background-color: #fafafa;
+      border-radius: 8px;
+      border: 1px solid #fafafa;
+      transition: all 0.2s ease-in-out;
+      font-size: 16px;
+      color: #0C2659;
+      font-weight: bold;
+      padding: 8px;
+    }
+    .handbook-dl-btn p{
+      position: absolute;
+      right: 0px;
+      width: 70%;
+      text-align: left;
+    }
+    .handbook-dl-btn:hover{
+      background-color: #0C2659;
+      color: #fafafa;
+    }
+    .handbook-dl-btn i{
+     position: absolute;
+     left: 8px;
+     font-size: 24px;
+     width: 50px;
+    }
+
+    /*CAREER COUNSELING*/
+    .career-counseling-wrapper{
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      padding: 8px;
+      border-radius: 8px;
+      
+    }
+    .reg-link-card{
+      border: none;
+      border-radius: 8px;
+      padding: 24px;
+      padding-top: 92px;
+    }
+    .reg-link-contents{
+      display: flex;
+      flex-direction: column;
+      align-items: normal;
+      justify-content:baseline;
+      gap: 24px;
+    }
+    .reg-link-contents h2{
+      font-size: 48px;
+      width: 50%;
+      
+    }
+    .reg-btn{
+      width: 256px;
+      padding: 16px;
+      font-size: larger;
+      background-color: #0C2659;
+      color: #fafafa;
+      border-radius: 8px;
+      border: 1px solid #0C2659;
+
+    }
+    .job-opening-card{
+      width: 254px;
+      height: 364px;
+      border: solid 1px;
+      padding: 24px;
+      border-radius: 8px;
+    }
+    .job-opening-card-content{
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+  
+   .short-job-desc{
+    font-size: 14px;
+    text-align: justify;
+   }
+   /*JOB APPLICATION RESOURCES*/
+   .career-counseling-wrapper{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+   }
+   .r-grid-layout{
+     position: relative;
+      display: grid;
+      grid-template-columns: repeat(2, 0fr);
+      gap: 24px;
+      width: 100%;
+      height: auto;
+      place-items: center;
+      place-content: center;
+   }
+   .resource-card{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border: #cbd5e1 solid 1px;
+    border-radius: 8px;
+    padding: 24px;
+    width: 354px;
+    height: 354px;
+    text-align: left;
+    box-shadow: 1px 5px 5px rgba(128, 128, 128, 0.218);
+
+    
+   }
+   .resource-card-content{
+    position: absolute;
+    bottom: 0px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding: 24px;
+   }
+   .resource-card h6{
+    color: gray;
+   }
+   .resource-card p{
+    color: #0f172a;
+    font-weight: bold;
+    font-size: x-large;
+   }
+   .resource-card button{
+    background-color: #0C2659;
+    border: solid #0C2659 1px;
+    width: 100%;
+    padding: 4px;
+    border-radius: 4px;
+    color: #fafafa;
+   }
+      /*FOOTER*/
+      footer{
+          display:flex;
+          align-items: center;
+          justify-content: center;
+          width: 100%;
+          position: relative;
+          padding-top: 24px;
+          padding-bottom: 8px;
+          padding-top:16px;
+          background-color: #0C2659;
+          color:#fafafa;
+          font-size: 12px;
+      }
+      .footer-content{
+          position: relative;
+          display: flex;
+          flex-direction: column;
+          width:1720px;
+      }
+      .footer-sections{
+          display: flex;
+          flex-direction: row;
+          align-items: normal;
+          justify-content: normal;
+          gap: 72px;
+          margin: 32px;
+          width:100%;
+      }
+      .ftr-header{
+          font-weight: bolder;
+      }
+      .ftr-plv{
+          display: flex;
+          flex-direction: column;
+          width:32%;
+          text-align: justify;
+      }
+      .ftr-plv-desc{
+          display:flex;
+          flex-direction: column;
+          gap:8px;
+          margin-top: 8px;
+          opacity:75%;
+      }
+      .ftr-ql{
+          display: flex;
+          flex-direction: column;
+          text-align: left;
+      }
+        .ftr-ofcs{
+          display: flex;
+          flex-direction: column;
+          text-align: left;
+          
+      } .ftr-cnct{
+          display: flex;
+          flex-direction: column;
+          text-align: left;
+      }
+      .footer-links{
+          display:flex;
+          flex-direction: column;
+          gap:8px;
+          margin-top: 8px;
+      }
+      .footer-link{
+          opacity:75%;
+          text-decoration: none;
+          color: #fafafa;
+      }
+      .footer-link:hover{
+          text-decoration: underline;
+          text-underline-offset: 4px;
+          transition: all;
+          transition-duration: 0.1s;
+          opacity:100%;
+      }
+      .bi-facebook{
+          opacity:75%;
+      }
+      .bi-facebook:hover{
+          opacity:100%;
+      }
+      .ftr-copyright-wcag{
+          display: flex;
+          flex-direction: row;
+          gap:540px;
+          margin: 32px;
+          width:100%;
+          opacity: 75%;
+          font-size: 12px;
+          text-align: center;
+          
+      }
+      .ftr-wcag{
+          position:absolute;
+          bottom:32px;
+          right:32px;
+          
+      }
+    }
+    
+    /* =========================================================
+      extra large devices
+    ========================================================= */
+    @media only screen and (min-width: 1200px) {
+
+      .homepage-navbar {
+        display: flex;
+      }
+
+      .homepage-navbar-contents {
+        width: 1720px;
+
+        padding: 16px 32px;
+
+        gap: 70px;
+      }
+
+      .homepage-navbar-links {
+        display: flex;
+        gap: 28px;
+        margin-left: auto;
+      }
+
+      .homepage-navbar-actions {
+        position: initial;
+
+        gap: 22px;
+      }
+
+      .homepage-navbar-burger {
+        display: none;
+      }
+
+      .title {
+        font-size: 92px;
+        text-align: left;
+        width: 100%;
+      }
+      .main-content {
+        padding: 0 24px;
+        transition: opacity 0.3s ease-in-out;
+      }
+         /* =========================================================
+      STUDENT SERVICES
+    ========================================================= */
+    .student-services {
+       width: 100%;
+        max-width: 1720px;
+        min-height: 100vh;
+        padding: 0;
+        align-items: center;
+        justify-content: center;
+    }
+    .student-services-content {
+       display: flex;
+       flex-direction: row;
+       justify-content: center;
+       width: 100%;
+    }
+
+    /*------------STUDENT SERVICES------------*/
+    .main-content {
+      display: flex;
+       place-items: center;
+      width: 100%;
+      flex-direction: column;
+      text-align: left;
+    }
+    .title {
+      width: 100%;
+      margin-top: 24px;
+      margin-bottom: 24px;
+      text-align: left;
+      font-size: 92px;
+    }
+    .main-content h1{
+      text-align: left;
+      font-size: 56px;
+    }
+    .student-services-container{
+      width: 50%;
+    }
+   .login-wrapper{
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    padding: 40px;
+    padding-top: 72px;
+    border-radius: 8px;
+   }
+   .header-wrapper{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    
+   }
+   .form-wrapper{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+   }
+   form{
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding:24px;
+    border-radius: 8px;
+    border: solid 2px #0c265930;
+    box-shadow: 1px 5px 8px gray;
+    scale: 1.1;
+   }
+   form h3{
+    font-size: x-large;
+   }
+   input{
+    width: 100%;
+    border-radius: 4px;
+    border: solid 1px #0c26597b;
+    padding: 8px;
+    outline: #0C2659;
+    
+   }
+   form button{
+    margin-top: 24px;
+     width: 100%;
+    border-radius: 4px;
+    border: solid 1px #0c2659;
+    background-color: #0C2659;
+    color: #fafafa;
+    padding: 8px;
+    transition: all 0.2s ease-in-out;
+   }
+   form button:hover{
+    border: solid 1px #0c2659;
+    background-color: transparent;
+    color: #0C2659;
+   }
+   .form-content{
+     display: flex;
+    flex-direction: column;
+    gap: 16px;
+   }
+   
+    .dvder{
+        width: 100%;
+        background-color: #0c265948;
+        height: 0.5px;
+        margin:24px 0px;
+    }
+    /*DOWNLOADABLES*/
+    .downloadables-wrapper{
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      padding: 64px;
+      padding-left: 0px;
+      border-radius: 8px;
+    }
+     .downloadables-wrapper h2{
+      width: 100%;
+    }
+    .grid-layout{
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, 0fr);
+      gap: 24px;
+      width: 100%;
+      height: auto;
+      place-items: center;
+      place-content: center;
+    }
+    .downloadable{
+      position: relative;
+      display: flex;
+      flex-direction: row;
+      gap: 4px;
+      align-items: center;
+      justify-content: center;
+      width:254px;
+      height:80px;
+      background-color: transparent;
+      border-radius: 8px;
+      border: 1px solid #0C2659;
+      transition: all 0.2s ease-in-out;
+      font-size: 16px;
+      color: #0C2659;
+      font-weight: bold;
+      padding: 8px;
+    }
+    .downloadable p{
+      position: absolute;
+      right: 0px;
+     
+      width: 70%;
+      text-align: left;
+
+    }
+    .downloadable:hover{
+      background-color: #0C2659;
+      color: #fafafa;
+      
+    }
+    .downloadable i{
+     position: absolute;
+     left: 8px;
+     font-size: 24px;
+     width: 50px;
+    }
+    /*STUDENT ORGANIZATIONS*/
+    .stu-wrapper{
+       display: flex;
+      flex-direction: column;
+      width: 100%;
+      padding: 64px;
+      padding-left: 0px;
+      border-radius: 8px;
+    }
+    .stu-wrapper h2{
+      width: 100%;
+     
+    }
+    .org-grid-layout{
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, 0fr);
+      gap: 24px;
+      width: 100%;
+      height: auto;
+      place-items: center;
+      place-content: center;
+    }
+    .org-card{
+       position: relative;
+      display: flex;
+      flex-direction: row;
+      gap: 4px;
+      align-items: center;
+      justify-content: center;
+      width:324px;
+      height:180px;
+      border-radius: 8px;
+      border: 1px solid #0c26594e;
+      transition: all 0.2s ease-in-out;
+      font-size: 16px;
+      color: #0C2659;
+      font-weight: bold;
+      padding: 8px;
+    }
+    .org-name{
+      position: absolute;
+      color:#fafafa;
+      bottom: 24px;
+      left:24px;
+      font-size: 16px;
+    }
+    .org-logo{
+      position: absolute;
+      top: 24px;
+      left:24px;
+      height: 56px;
+      width: 56px;
+      border-radius: 100%;
+      border: solid white 1px;
+      transition: all 0.2s ease-in-out;
+    }
+    .org-logo:hover{
+      transform: scale(1.2);
+    }
+    .stu-wrapper{
+      width: 100%;
+      border-radius: solid 5px pink;
+    }
+    .handbook-dl-wrapper{
+      background-color: #0C2659;
+      color: #fafafa;
+      padding: 64px;
+      margin: 8px;
+      width: 100%;
+      place-items: center;
+      border: solid 1px #0C2659;
+      border-radius: 8px;
+    }
+    .handbook-dl-btn{
+      position: relative;
+      display: flex;
+      flex-direction: row;
+      gap: 4px;
+      align-items: center;
+      justify-content: center;
+      width:254px;
+      height:80px;
+      background-color: #fafafa;
+      border-radius: 8px;
+      border: 1px solid #fafafa;
+      transition: all 0.2s ease-in-out;
+      font-size: 16px;
+      color: #0C2659;
+      font-weight: bold;
+      padding: 8px;
+    }
+    .handbook-dl-btn p{
+      position: absolute;
+      right: 0px;
+      width: 70%;
+      text-align: left;
+    }
+    .handbook-dl-btn:hover{
+      background-color: #0C2659;
+      color: #fafafa;
+    }
+    .handbook-dl-btn i{
+     position: absolute;
+     left: 8px;
+     font-size: 24px;
+     width: 50px;
+    }
+
+    /*CAREER COUNSELING*/
+    .career-counseling-wrapper{
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      padding: 8px;
+      padding-left: 0px;
+      border-radius: 8px;
+    }
+
+    .reg-link-card{
+      border: none;
+      border-radius: 8px;
+      padding: 24px;
+      padding-top: 92px;
+    }
+    .reg-link-contents{
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .reg-link-contents h2{
+      font-size: 48px;
+      width: 50%;
+      
+    }
+    .reg-btn{
+      width: 256px;
+      padding: 16px;
+      font-size: larger;
+      background-color: #0C2659;
+      color: #fafafa;
+      border-radius: 8px;
+      border: 1px solid #0C2659;
+
+    }
+    .job-opening-card{
+      width: 254px;
+      height: 364px;
+      border: solid 1px;
+      padding: 24px;
+      border-radius: 8px;
+    }
+    .job-opening-card-content{
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+  
+   .short-job-desc{
+    font-size: 14px;
+    text-align: justify;
+   }
+   /*JOB APPLICATION RESOURCES*/
+   .career-counseling-wrapper{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+   }
+   .r-grid-layout{
+     position: relative;
+      display: grid;
+      grid-template-columns: repeat(2, 0fr);
+      gap: 24px;
+      width: 100%;
+      height: auto;
+      place-items: center;
+      place-content: center;
+   }
+   .resource-card{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border: #cbd5e1 solid 1px;
+    border-radius: 8px;
+    padding: 24px;
+    width: 354px;
+    height: 354px;
+    text-align: left;
+    box-shadow: 1px 5px 5px rgba(128, 128, 128, 0.218);
+
+    
+   }
+   .resource-card-content{
+    position: absolute;
+    bottom: 0px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding: 24px;
+   }
+   .resource-card h6{
+    color: gray;
+   }
+   .resource-card p{
+    color: #0f172a;
+    font-weight: bold;
+    font-size: x-large;
+   }
+   .resource-card button{
+    background-color: #0C2659;
+    border: solid #0C2659 1px;
+    width: 100%;
+    padding: 4px;
+    border-radius: 4px;
+    color: #fafafa;
+   }
+       /*FOOTER*/
+        footer{
+            display:flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            position: relative;
+            padding-top: 24px;
+            padding-bottom: 8px;
+            padding-top:16px;
+            background-color: #0C2659;
+            color:#fafafa;
+            
+        }
+        .footer-content{
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            width:1720px;
+        }
+        .footer-sections{
+            display: flex;
+            flex-direction: row;
+            align-items: normal;
+            justify-content: normal;
+            gap: 108px !important;
+            margin: 32px;
+            width:100%;
+            font-size: 12px;
+        }
+        .ftr-header{
+            font-weight: bolder;
+        }
+        .ftr-plv{
+            display: flex;
+            flex-direction: column;
+            width:32%;
+            text-align: justify;
+        }
+        .ftr-plv-desc{
+            display:flex;
+            flex-direction: column;
+            gap:8px;
+            margin-top: 8px;
+            opacity:75%;
+        }
+        .ftr-ql{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+          .ftr-ofcs{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        } .ftr-cnct{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+        .footer-links{
+            display:flex;
+            flex-direction: column;
+            gap:8px;
+            margin-top: 8px;
+        }
+        .footer-link{
+            opacity:80%;
+            text-decoration: none;
+            color: #fafafa;
+        }
+        .footer-link:hover{
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            transition: all;
+            transition-duration: 0.1s;
+            opacity:100%;
+        }
+        .bi-facebook{
+            opacity:75%;
+        }
+        .bi-facebook:hover{
+            opacity:100%;
+        }
+        .ftr-copyright-wcag{
+            display: flex;
+            flex-direction: row;
+            gap:540px;
+            margin: 32px;
+            width:100%;
+            opacity: 75%;
+            font-size: 12px;
+            text-align: center;
+            
+        }
+        .ftr-wcag{
+            position:absolute;
+            bottom:32px;
+            right:32px;
+        }
+    }
+
+    /* =========================================================
+      Extra small devices
+    ========================================================= */
+
+    @media only screen and (max-width: 599px) {
+
+      .homepage-navbar {
+        background: #edecf515;
+
+        backdrop-filter: blur(5px);
+        -webkit-backdrop-filter: blur(5px);
+      }
+
+      .homepage-navbar-contents {
+        justify-content: space-between;
+
+        padding: 12px 16px;
+      }
+
+      .homepage-navbar-logo-container {
+        gap: 8px;
+
+        font-size: 13px;
+      }
+
+      .homepage-navbar-logo {
+        width: 38px;
+        height: 38px;
+      }
+
+      .homepage-navbar-logo-name {
+        display: none;
+      }
+
+      .homepage-navbar-links {
+        display: none;
+      }
+
+      .homepage-navbar-actions {
+        position: absolute;
+
+        right: 24px;
+
+        margin-left: auto;
+
+        gap: 14px;
+      }
+
+      .homepage-navbar-student-portal {
+        display: none;
+      }
+
+      .homepage-navbar-search {
+        font-size: 17px;
+      }
+
+      .homepage-navbar-burger {
+        display: flex;
+      }
+
+      .student-services-content {
+        flex-direction: column;
+      }
+
+      .side-bar {
+        width: 100%;
+        min-width: 0;
+        min-height: 100%;
+
+        padding: 24px;
+
+        border-right: none;
+        border-bottom: 1px solid rgba(99, 89, 137, 0.19);
+      }
+
+    
+      .title {
+        width: 100%;
+        margin: 30px 16px;
+        text-align: left;
+        font-size: 40px;
+      }
+
+      .content-section {
+        width: 100%;
+        text-align: left;
+        gap: 40px;
+      }
+      
+    /* =========================================================
+      STUDENT SERVICES
+    ========================================================= */
+    
+    .student-services-content {
+       display: flex;
+       flex-direction: column;
+       justify-content: center;
+       align-items: center;
+       width: 100%;
+       padding: 8px 0px;
+    }
+
+    /*------------STUDENT affairs------------*/
+    .main-content {
+      display: flex;
+       place-items: center;
+      width: 100%;
+      flex-direction: column;
+      text-align: left;
+    }
+   
+    .main-content h1{
+      text-align: left;
+      font-size: 40px;
+    }
+
+    .student-affairs{
+      width: 100%;
+
+    }
+
+    .student-affairs-content{
+      width: 100%;
+      margin: 8px;
+
+    }
+  
+   .login-wrapper{
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    padding: 24px 8px;
+    padding-top: 24px;
+    border-radius: 8px;
+   }
+   .header-wrapper{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 8px;
+   }
+   .form-wrapper{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+   }
+   form{
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding:16px;
+    border-radius: 8px;
+    border: solid 2px #0c265930;
+    box-shadow: 1px 5px 8px gray;
+    scale: 1.1;
+   }
+   form h3{
+    font-size: large;
+   }
+   input{
+    width: 100%;
+    border-radius: 4px;
+    border: solid 1px #0c26597b;
+    padding: 4px;
+    outline: #0C2659;
+    
+   }
+   form button{
+    margin-top: 24px;
+     width: 100%;
+    border-radius: 4px;
+    border: solid 1px #0C2659;
+    background-color: #0C2659;
+    color: #fafafa;
+    padding: 4px;
+    transition: all 0.2s ease-in-out;
+   }
+   form button:hover{
+    border: solid 1px #0C2659;
+    background-color: transparent;
+    color: #0C2659;
+   }
+   .form-content{
+     display: flex;
+    flex-direction: column;
+    gap: 16px;
+   }
+   
+    .dvder{
+        width: 100%;
+        background-color: #0c265948;
+        height: 0.5px;
+        margin:24px 0px;
+    }
+    /*DOWNLOADABLES*/
+    .downloadables-wrapper{
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 24px;
+      padding-left: 0px;
+      border-radius: 8px;
+      margin: 8px;
+    }
+     .downloadables-wrapper h2{
+      width: 100%;
+      
+    }
+    .grid-layout{
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(1, 0fr);
+      gap: 24px;
+      width: 100%;
+      height: auto;
+      place-items: center;
+      place-content: center;
+    
+    }
+    .downloadable{
+      position: relative;
+      display: flex;
+      flex-direction: row;
+      gap: 4px;
+      align-items: center;
+      justify-content: center;
+      width:224px;
+      height:80px;
+      background-color: transparent;
+      border-radius: 8px;
+      border: 1px solid #0C2659;
+      transition: all 0.2s ease-in-out;
+      font-size: 16px;
+      color: #0C2659;
+      font-weight: bold;
+      padding: 8px;
+    }
+    .downloadable p{
+      position: absolute;
+      right: 0px;
+     
+      width: 70%;
+      text-align: left;
+
+    }
+    .downloadable:hover{
+      background-color: #0C2659;
+      color: #fafafa;
+      
+    }
+    .downloadable i{
+     position: absolute;
+     left: 8px;
+     font-size: 24px;
+     width: 50px;
+    }
+    /*STUDENT ORGANIZATIONS*/
+    .stu-org-wrapper{
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 40px 8px;
+    }
+    .stu-org-wrapper h2{
+      width: 100%;
+    }
+    .org-grid-layout{
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(1, 0fr);
+      gap: 24px;
+      width: 100%;
+      height: auto;
+      place-items: center;
+      place-content: center;
+    }
+    .org-card{
+       position: relative;
+      display: flex;
+      flex-direction: row;
+      gap: 4px;
+      align-items: center;
+      justify-content: center;
+      width:316px;
+      height:224px;
+      border-radius: 8px;
+      border: 1px solid #0c26594e;
+      transition: all 0.2s ease-in-out;
+      font-size: 16px;
+      color: #0C2659;
+      font-weight: bold;
+      padding: 8px;
+    }
+    .org-name{
+      position: absolute;
+      color:#fafafa;
+      bottom: 16px;
+      left:16px;
+      font-size: 22px;
+    }
+    .org-logo{
+      position: absolute;
+      top: 16px;
+      left:16px;
+      height: 56px;
+      width: 56px;
+      border-radius: 100%;
+      border: solid white 1px;
+      transition: all 0.2s ease-in-out;
+    }
+    .org-logo:hover{
+      transform: scale(1.2);
+    }
+    /*STUDENT HANDBOOK*/
+    .stu-wrapper{
+      width: 100%;
+      padding: 40px 8px;
+      border: solid 1px;
+    }
+    .handbook-dl-wrapper{
+      background-color: #0C2659;
+      color: #fafafa;
+      padding: 24px 8px;
+      margin: 0px;
+      width: 100%;
+      place-items: center;
+      border: solid 1px #0C2659;
+    }
+    .handbook-dl-btn{
+      position: relative;
+      display: flex;
+      flex-direction: row;
+      gap: 4px;
+      align-items: center;
+      justify-content: center;
+      width:254px;
+      height:80px;
+      background-color: #fafafa;
+      border-radius: 8px;
+      border: 1px solid #fafafa;
+      transition: all 0.2s ease-in-out;
+      font-size: 16px;
+      color: #0C2659;
+      font-weight: bold;
+      padding: 8px;
+    }
+    .handbook-dl-btn p{
+      position: absolute;
+      right: 0px;
+      width: 70%;
+      text-align: left;
+    }
+    .handbook-dl-btn:hover{
+      background-color: #0C2659;
+      color: #fafafa;
+    }
+    .handbook-dl-btn i{
+     position: absolute;
+     left: 8px;
+     font-size: 24px;
+     width: 50px;
+    }
+    .dl-prompt{
+      width: 100%;
+      text-align: center;
+    }
+    /*CAREER COUNSELING*/
+    .career-counseling-wrapper{
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      padding: 64px 8px;
+      padding-left: 0px;
+      border-radius: 8px;
+    }
+    .reg-link-card{
+      border: none;
+      border-radius: 8px;
+      padding: 24px;
+      padding-top: 92px;
+    }
+    .reg-link-contents{
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+    }
+    .reg-link-contents h2{
+      font-size: 32px;
+      width: 100%;
+    }
+    .reg-btn{
+      width: 256px;
+      padding: 16px;
+      font-size: larger;
+      background-color: #0C2659;
+      color: #fafafa;
+      border-radius: 8px;
+      border: 1px solid #0C2659;
+
+    }
+    .job-opening-card{
+      width: 254px;
+      height: 364px;
+      border: solid 1px;
+      padding: 24px;
+      border-radius: 8px;
+    }
+    .job-opening-card-content{
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+  
+   .short-job-desc{
+    font-size: 14px;
+    text-align: justify;
+   }
+   /*JOB APPLICATION RESOURCES*/
+   .career-counseling-wrapper{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 8px;
+   }
+   .r-grid-layout{
+     position: relative;
+      display: grid;
+      grid-template-columns: repeat(1, 0fr);
+      gap: 24px;
+      width: 100%;
+      height: auto;
+      place-items: center;
+      place-content: center;
+   }
+   .resource-card{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border: #cbd5e1 solid 1px;
+    border-radius: 8px;
+    padding: 24px;
+    text-align: left;
+    box-shadow: 1px 5px 5px rgba(128, 128, 128, 0.218);
+   }
+   .resource-card-content{
+    position: absolute;
+    bottom: 0px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding: 24px;
+   }
+   .resource-card h6{
+    color: gray;
+   }
+   .resource-card p{
+    color: #0f172a;
+    font-weight: bold;
+    font-size: x-large;
+   }
+   .resource-card button{
+    background-color: #0C2659;
+    border: solid #0C2659 1px;
+    width: 100%;
+    padding: 12px;
+    border-radius: 4px;
+    color: #fafafa;
+   }
+    /*FOOTER*/
+      footer{
+          display:flex;
+          align-items: center;
+          justify-content: center;
+          width: 100%;
+          position: relative;
+          background-color: #0C2659;
+          color:#fafafa;
+          font-size: 14px;
+      }
+      .footer-content{
+          position: relative;
+          padding: 24px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-direction: column;
+          width:100%;
+      }
+      .footer-sections{
+          display: flex;
+          align-items: normal;
+          justify-content: normal;
+          flex-direction: column;
+          gap: 72px;
+          margin: 32px;
+          width:100%;
+      }
+      .ftr-header{
+          font-weight: bolder;
+      }
+      .ftr-plv{
+          display: flex;
+          flex-direction: column;
+          width:100%;
+          text-align: justify;
+      }
+      .ftr-plv-desc{
+          display:flex;
+          flex-direction: column;
+          gap:8px;
+          margin-top: 8px;
+          opacity:90%;
+      }
+      .ftr-ql{
+          display: flex;
+          flex-direction: column;
+          text-align: left;
+      }
+      .ftr-ofcs{
+          display: flex;
+          flex-direction: column;
+          text-align: left; 
+      } 
+      .ftr-cnct{
+          display: flex;
+          flex-direction: column;
+          text-align: left;
+      }
+      .footer-links{
+          display:flex;
+          flex-direction: column;
+          gap:8px;
+          margin-top: 8px;
+      }
+      .footer-link{
+          opacity:80%;
+          text-decoration: none;
+          color: #fafafa;
+      }
+      .footer-link:hover{
+          text-decoration: underline;
+          text-underline-offset: 4px;
+          transition: all;
+          transition-duration: 0.1s;
+          opacity:100%;
+      }
+      .bi-facebook{
+          opacity:75%;
+      }
+      .bi-facebook:hover{
+          opacity:100%;
+      }
+      .ftr-copyright-wcag{
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-direction: column;
+          gap:0px;
+          margin: 32px;
+          width:100%;
+          opacity: 75%;
+          font-size: 14px;
+          text-align: center;
+      }
+      .ftr-wcag{
+          position:absolute;
+          bottom:24px;
+      }
+    }
+
+      /* =========================================================
+         Medium devices
+      ========================================================= */
+      @media only screen and (min-width: 768px) {
+    
+        /*FOOTER*/
+        footer{
+            display:flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            position: relative;
+            padding-top: 24px;
+            padding-bottom: 8px;
+            padding-top:16px;
+            background-color: #0C2659;
+            color:#fafafa;
+            font-size: 12px;
+        }
+        .footer-content{
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            width:1720px;
+        }
+        .footer-sections{
+            display: flex;
+            flex-direction: row;
+            align-items: normal;
+            justify-content: normal;
+            gap: 40px;
+            margin: 32px;
+            width:100%;
+        }
+        .ftr-header{
+            font-weight: bolder;
+        }
+        .ftr-plv{
+            display: flex;
+            flex-direction: column;
+            width:32%;
+            text-align: justify;
+        }
+        .ftr-plv-desc{
+            display:flex;
+            flex-direction: column;
+            gap:8px;
+            margin-top: 8px;
+            opacity:75%;
+        }
+        .ftr-ql{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+        .ftr-ofcs{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+            
+        } .ftr-cnct{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+        .footer-links{
+            display:flex;
+            flex-direction: column;
+            gap:8px;
+            margin-top: 8px;
+        }
+        .footer-link{
+            opacity:75%;
+            text-decoration: none;
+            color: #fafafa;
+        }
+        .footer-link:hover{
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            transition: all;
+            transition-duration: 0.1s;
+            opacity:100%;
+        }
+        .bi-facebook{
+            opacity:75%;
+        }
+        .bi-facebook:hover{
+            opacity:100%;
+        }
+        .ftr-copyright-wcag{
+            display: flex;
+            flex-direction: row;
+            align-items: normal;
+            justify-content: normal;
+            gap:540px;
+            margin: 32px;
+            width:100%;
+            opacity: 75%;
+            font-size:12px;
+            text-align: center;
+        }
+        .ftr-wcag{
+            position:absolute;
+            bottom:32px;
+            right:32px;
+        }
+  }
+  </style>
+</head>
+
+
+<body>
+  <!-- =======================================================
+       NAVBAR
+  ======================================================== -->
+  <header class="homepage-navbar">
+
+    <div class="homepage-navbar-contents">
+
+      <a
+        href="/src/pages/index.html"
+        class="homepage-navbar-logo-container"
+        aria-label="Pamantasan ng Lungsod ng Valenzuela"
+      >
+
+        <div class="homepage-navbar-logo"></div>
+
+        <div class="homepage-navbar-logo-name">
+          <span>Pamantasan ng Lungsod</span>
+          <span>ng Valenzuela</span>
+        </div>
+
+      </a>
+
+
+      <nav
+        class="homepage-navbar-links"
+        aria-label="Main navigation"
+      >
+
+        <!-- ABOUT -->
+
+        <div
+          class="homepage-navbar-item homepage-navbar-dropdown-parent"
+        >
+
+          <span>
+            About
+            <i class="bi bi-chevron-down"></i>
+          </span>
+
+          <div class="homepage-navbar-dropdown">
+
+            <a
+              href="/src/pages/about us/abt-university-history.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              University History
+            </a>
+
+            <a
+              href="/src/pages/about us/abt-mission-vision-corevalues.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              Vision, Mission, and Core Values
+            </a>
+
+            <a
+              href="/src/pages/about us/abt-university-administration.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              University Administration
+            </a>
+
+            <a
+              href="/src/pages/about us/abt-campus-facilities.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              Campus Facilities
+            </a>
+
+            <a
+              href="/src/pages/about us/abt-accreditation-and-recognition.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              Accreditations and Recognitions
+            </a>
+
+          </div>
+
+        </div>
+
+
+        <!-- ACADEMICS -->
+
+        <div
+          class="homepage-navbar-item homepage-navbar-dropdown-parent"
+        >
+
+          <span>
+            Academics
+            <i class="bi bi-chevron-down"></i>
+          </span>
+
+          <div class="homepage-navbar-dropdown">
+
+            <a
+              href="/src/pages/academics/academics-colleges.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              Colleges
+            </a>
+
+            <a
+              href="/src/pages/academics/academics-faculty-directory.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              Faculty Directory
+            </a>
+
+            <a
+              href="/src/pages/academics/academics-academic-calendar.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              Academic Calendar
+            </a>
+
+            <a
+              href="/src/pages/academics/academics-libraries-resources.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              Libraries &amp; Resources
+            </a>
+
+          </div>
+
+        </div>
+
+
+        <a href="/src/pages/admissions/admissions.html" class="homepage-navbar-item">
+          Admissions
+        </a>
+
+        <a href="/src/pages/studentservices/student-services.html" class="homepage-navbar-item">
+          Student Services
+        </a>
+
+        <a href="/src/pages/research/research.html" class="homepage-navbar-item">
+          Research
+        </a>
+
+        <a href="/src/pages/contact/contact.html" class="homepage-navbar-item">
+          Contact
+        </a>
+
+        <a href="/src/pages/newsandevents/news-and-events.html" class="homepage-navbar-item">
+          News &amp; Events
+        </a>
+
+      </nav>
+
+
+      <!-- NAVBAR ACTIONS -->
+
+      <div class="homepage-navbar-actions">
+
+        <a
+          href="#"
+          class="homepage-navbar-student-portal"
+        >
+          STUDENT PORTAL
+        </a>
+
+        <button
+          class="homepage-navbar-search"
+          type="button"
+          aria-label="Search"
+        >
+          <i class="bi bi-search"></i>
+        </button>
+           <section class="search-panel" id="searchPanel" aria-hidden="true">
+          <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Site search">
+            <div class="search-field">
+              <input id="siteSearchInput" type="search" placeholder="Type to search..." autocomplete="off" />
+              <button id="searchAction" type="button" aria-label="Search">
+                <i class="bi bi-search"></i>
+              </button>
+            </div>
+            <p class="search-caption" id="searchCaption">Frequently Searched for</p>
+            <ul class="search-results" id="searchResults"></ul>
+          </div>
+        </section>
+        <button
+          class="homepage-navbar-burger"
+          type="button"
+          onclick="toggleHomepageMobileNavigation()"
+          aria-label="Open navigation menu"
+          aria-controls="homepageMobileNavigation"
+          aria-expanded="false"
+        >
+          <i class="bi bi-list"></i>
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- MOBILE NAVIGATION -->
+
+    <nav
+      id="homepageMobileNavigation"
+      class="homepage-mobile-navigation"
+      aria-label="Mobile navigation"
+    >
+
+      <div class="homepage-mobile-navigation-items">
+
+        <a
+          href="#"
+          class="homepage-mobile-navigation-item"
+        >
+          About
+        </a>
+
+        <a
+          href="/src/pages/about us/abt-university-history.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          University History
+        </a>
+
+        <a
+          href="/src/pages/about us/abt-mission-vision-corevalues.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          Vision, Mission, and Core Values
+        </a>
+
+        <a
+          href="/src/pages/about us/abt-campus-facilities.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          Campus Facilities
+        </a>
+
+        <a
+          href="/src/pages/about us/abt-accreditation-and-recognition.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          Accreditations and Recognitions
+        </a>
+
+        <a
+          href="#"
+          class="homepage-mobile-navigation-item"
+        >
+          Academics
+        </a>
+
+        <a
+          href="/src/pages/academics/academics-colleges.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          Colleges
+        </a>
+
+        <a
+          href="/src/pages/academics/academics-faculty-directory.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          Faculty Directory
+        </a>
+
+        <a
+          href="/src/pages/academics/academics-academic-calendar.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          Academic Calendar
+        </a>
+
+        <a
+          href="/src/pages/academics/academics-libraries-resources.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          Libraries &amp; Resources
+        </a>
+
+        <a
+          href="/src/pages/admissions/admissions.html"
+          class="homepage-mobile-navigation-item"
+        >
+          Admissions
+        </a>
+
+        <a
+          href="/src/pages/studentservices/student-services.html"
+          class="homepage-mobile-navigation-item"
+        >
+          Student Services
+        </a>
+
+        <!--STUDENT PORTAL LINK NEEDED-->
+        <a
+          href="#"
+          class="homepage-mobile-navigation-item"
+        >
+          Student Portal
+        </a>
+
+        <a
+          href="/src/pages/research/research.html"
+          class="homepage-mobile-navigation-item"
+        >
+          Research
+        </a>
+
+        <a
+          href="/src/pages/contact/contact.html"
+          class="homepage-mobile-navigation-item"
+        >
+          Contact
+        </a>
+
+        <a
+          href="/src/pages/newsandevents/news-and-events.html"
+          class="homepage-mobile-navigation-item"
+        >
+          News
+        </a>
+
+      </div>
+
+    </nav>
+
+  </header>
+
+  <!-- =======================================================
+       STUDENT SERVICES
+  ======================================================== -->
+
+  <section class="student-services">
+
+    <div class="student-services-content">
+
+
+      <!-- Sidebar -->
+
+      <div class="side-bar">
+        <button
+          type="button"
+          class="side-bar-item active"
+          data-section="student-affairs"
+        >
+          Student Affairs
+        </button>
+
+        <button
+          type="button"
+          class="side-bar-item"
+          data-section="career-services"
+        >
+          Career Services
+        </button>
+
+       
+      </div>
+
+      <div class="main-content">
+
+        <!-- STUDENT AFFAIRS -->
+        <div id="student-affairs" class="content-section active-section">
+          <div class="student-affairs-content">
+
+             <!-- STUDENT PORTAL LOGIN -->
+            <div class="login-wrapper">
+
+              <div class="header-wrapper">
+                 <h1>Access your Grades, Enrollment status, & Schedule</h1>
+              </div>
+              <div class="form-wrapper">
+                <form class="login-form">
+                  <h3>Log in to PLV Student Portal</h3>
+                  <div class="form-content">
+
+                    <div class="input-wrapper">
+                      <label for="email">Email</label>
+                      <input id="email" type="email" placeholder="enter your email">
+                    </div>
+
+                    <div class="input-wrapper">
+                      <label for="email">Password</label>
+                      <input id="email" type="password" placeholder="enter your password">
+                    </div>
+
+                    <button id="login-btn" class="login-btn">Login</button>
+                  
+                  </div>
+                </form>
+              </div>
+            </div>
+            <div class="dvder"></div>
+            
+            <!--DOWNLOADABLE FORMS-->
+             <div class="downloadables-wrapper">
+              <h2 class="sub-title">DOWNLOADABLE FORMS</h2>
+
+              <div class="grid-layout">
+
+                <button class="downloadable">
+                  <i class="bi bi-download"></i>
+                  <p>Form Title</p>
+                </button>
+
+                 <button class="downloadable">
+                  <i class="bi bi-download"></i>
+                  <p>Form Title</p>
+                </button>
+
+                 <button class="downloadable">
+                  <i class="bi bi-download"></i>
+                   <p>Form Title</p>
+                </button>
+                
+                 <button class="downloadable">
+                  <i class="bi bi-download"></i>
+                  <p>Form Title</p>
+                </button>
+
+                 <button class="downloadable">
+                  <i class="bi bi-download"></i>
+                  <p>Form Title</p>
+                </button>
+
+                 <button class="downloadable">
+                  <i class="bi bi-download"></i>
+                   <p>Form Title</p>
+                </button>
+
+                 <button class="downloadable">
+                  <i class="bi bi-download"></i>
+                  <p>Form Title</p>
+                </button>
+
+                 <button class="downloadable">
+                  <i class="bi bi-download"></i>
+                  <p>Form Title</p>
+                </button>
+
+                 <button class="downloadable">
+                  <i class="bi bi-download"></i>
+                   <p>Form Title</p>
+                </button>
+              
+
+              </div>
+            </div>
+
+            <!--STUDENT ORGANIZATIONS-->
+            <div class="stu-org-wrapper">
+              <h2 class="sub-title">student organizations</h2>
+
+              <div class="org-grid-layout">
+                <a href="/src/pages/studentservices/student-org-profile/student-org-profile.html" class="org-card" style="background-image:linear-gradient(to bottom,  #0c265900 0%, #2e509375 50%, #0c2659 100%), url('https://images.unsplash.com/photo-1529070538774-1843cb3265df?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-repeat: no-repeat;background-size: cover;">
+                  <div class="org-logo" style="background-image: url('https://plus.unsplash.com/premium_vector-1750078190351-8ea9e7bbfbed?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-repeat: no-repeat;background-size: cover;"></div>
+                  <p class="org-name">School Organization Name</p>
+                </a>
+                <a href="/src/pages/studentservices/student-org-profile/student-org-profile.html"  class="org-card" style="background-image:linear-gradient(to bottom,  #0c265900 0%, #2e509375 50%, #0c2659 100%), url('https://images.unsplash.com/photo-1529070538774-1843cb3265df?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-repeat: no-repeat;background-size: cover;">
+                   <div class="org-logo" style="background-image: url('https://images.unsplash.com/vector-1742999621114-e80910489188?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-repeat: no-repeat;background-size: cover;"></div>
+                  <p class="org-name">School Organization Name</p>
+                </a>
+                <a href="/src/pages/studentservices/student-org-profile/student-org-profile.html"  class="org-card" style="background-image:linear-gradient(to bottom,  #0c265900 0%, #2e509375 50%, #0c2659 100%), url('https://images.unsplash.com/photo-1529070538774-1843cb3265df?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-repeat: no-repeat;background-size: cover;">
+                   <div class="org-logo" style="background-image: url('https://plus.unsplash.com/premium_vector-1750078190351-8ea9e7bbfbed?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-repeat: no-repeat;background-size: cover;"></div>
+                  <p class="org-name">School Organization Name</p>
+                </a>
+
+                <a href="/src/pages/studentservices/student-org-profile/student-org-profile.html"  class="org-card" style="background-image:linear-gradient(to bottom,  #0c265900 0%, #2e509375 50%, #0c2659 100%), url('https://images.unsplash.com/photo-1529070538774-1843cb3265df?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-repeat: no-repeat;background-size: cover;">
+                   <div class="org-logo" style="background-image: url('https://plus.unsplash.com/premium_vector-1750078190351-8ea9e7bbfbed?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-repeat: no-repeat;background-size: cover;"></div>
+                  <p class="org-name">School Organization Name</p>
+                </a>
+               <a href="/src/pages/studentservices/student-org-profile/student-org-profile.html"  class="org-card" style="background-image:linear-gradient(to bottom,  #0c265900 0%, #2e509375 50%, #0c2659 100%), url('https://images.unsplash.com/photo-1529070538774-1843cb3265df?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-repeat: no-repeat;background-size: cover;">
+                   <div class="org-logo" style="background-image: url('https://plus.unsplash.com/premium_vector-1750078190351-8ea9e7bbfbed?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-repeat: no-repeat;background-size: cover;"></div>
+                  <p class="org-name">School Organization Name</p>
+                </a>
+                <a href="/src/pages/studentservices/student-org-profile/student-org-profile.html"  class="org-card" style="background-image:linear-gradient(to bottom,  #0c265900 0%, #2e509375 50%, #0c2659 100%), url('https://images.unsplash.com/photo-1529070538774-1843cb3265df?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-repeat: no-repeat;background-size: cover;">
+                  <div class="org-logo" style="background-image: url('https://plus.unsplash.com/premium_vector-1750078190351-8ea9e7bbfbed?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-repeat: no-repeat;background-size: cover;"></div>
+                  <p class="org-name">School Organization Name</p>
+                </a>
+
+                <a href="/src/pages/studentservices/student-org-profile/student-org-profile.html"  class="org-card" style="background-image:linear-gradient(to bottom,  #0c265900 0%, #2e509375 50%, #0c2659 100%), url('https://images.unsplash.com/photo-1529070538774-1843cb3265df?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-repeat: no-repeat;background-size: cover;">
+                  <div class="org-logo" style="background-image: url('https://plus.unsplash.com/premium_vector-1750078190351-8ea9e7bbfbed?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-repeat: no-repeat;background-size: cover;"></div>
+                  <p class="org-name">School Organization Name</p>
+                </a>
+                <a href="/src/pages/studentservices/student-org-profile/student-org-profile.html"  class="org-card" style="background-image:linear-gradient(to bottom,  #0c265900 0%, #2e509375 50%, #0c2659 100%), url('https://images.unsplash.com/photo-1529070538774-1843cb3265df?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-repeat: no-repeat;background-size: cover;">
+                  <div class="org-logo" style="background-image: url('https://plus.unsplash.com/premium_vector-1750078190351-8ea9e7bbfbed?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-repeat: no-repeat;background-size: cover;"></div>
+                  <p class="org-name">School Organization Name</p>
+                </a>
+                <a href="/src/pages/studentservices/student-org-profile/student-org-profile.html"  class="org-card" style="background-image:linear-gradient(to bottom,  #0c265900 0%, #2e509375 50%, #0c2659 100%), url('https://images.unsplash.com/photo-1529070538774-1843cb3265df?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-repeat: no-repeat;background-size: cover;">
+                  <div class="org-logo" style="background-image: url('https://plus.unsplash.com/premium_vector-1750078190351-8ea9e7bbfbed?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-repeat: no-repeat;background-size: cover;"></div>
+                  <p class="org-name">School Organization Name</p>
+                </a>
+              </div>
+
+
+            </div>
+
+            <!--DOWNLOAD THE STUDENT HANDBOOK-->
+            <div class="stu-wrapper">
+              <h2 class="sub-title">student handbook</h2>
+              <div class="handbook-dl-wrapper">
+                <p class="dl-prompt">Download the Student Handbook to learn about our guidelines.</p>
+                <br>
+               <button class="handbook-dl-btn">
+                  <i class="bi bi-download"></i>
+                  <p>Student Handbook</p>
+                </button>
+              </div>
+            </div>
+              
+          </div>
+        </div>
+
+
+        <!-- ----------------------------------
+                  CAREER SERVICES 
+         ------------------------------------>
+        <div id="career-services" class="content-section" aria-hidden="true">
+          <div class="career-counseling-wrapper">
+            <h2 class="sub-title">career counseling</h2>
+
+            <div class="reg-link-card" style="background-image:linear-gradient(to bottom, #ffffff40 0%, #ffffffc0 30%, #f3f7ff 100%), url('https://plus.unsplash.com/premium_photo-1663050739359-a4261779f6ba?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-repeat: no-repeat;background-size: cover;">
+              <div class="reg-link-contents">
+                  <h2>Interested in a one-on-one Career Counseling Session?</h2>
+                  <button class="reg-btn">Register Now</button>
+              </div>            
+            </div>
+
+          </div>
+
+          <div class="career-counseling-wrapper">
+            <h2 class="sub-title">Job Opportunities</h2>
+
+            <div class="grid-layout">
+              <div class="job-opening-card">
+                <div class="job-opening-card-content">
+                  <div class="job-title-wrapper">
+                    <h3>Job Title</h3>
+                    <h4>Company Name</h4>
+                    <h5>Valenzuela City</h5>
+                  </div>
+
+                   <p class="short-job-desc">
+                    Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae pellentesque sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo eu aenean sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas. Iaculis massa nisl malesuada lacinia integer nunc posuere. 
+                  </p>
+                  <!--Learn More = link to Complany website job opening-->
+                  <button class="learn-btn">Learn More</button>
+                </div>
+              </div>
+
+              <div class="job-opening-card">
+                <div class="job-opening-card-content">
+                   <div class="job-title-wrapper">
+                    <h3>Job Title</h3>
+                    <h4>Company Name</h4>
+                    <h5>Valenzuela City</h5>
+                  </div>
+                  <p class="short-job-desc">
+                    Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae pellentesque sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo eu aenean sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas. Iaculis massa nisl malesuada lacinia integer nunc posuere. 
+                  </p>
+                  <button class="learn-btn">Learn More</button>
+                </div>
+              </div>
+
+              <div class="job-opening-card">
+                <div class="job-opening-card-content">
+                  <div class="job-title-wrapper">
+                    <h3>Job Title</h3>
+                    <h4>Company Name</h4>
+                    <h5>Valenzuela City</h5>
+                  </div>
+
+                  <p class="short-job-desc">
+                    Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae pellentesque sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo eu aenean sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas. Iaculis massa nisl malesuada lacinia integer nunc posuere. 
+                  </p>
+                  <button class="learn-btn">Learn More</button>
+                </div>
+              </div>
+
+                <div class="job-opening-card">
+                <div class="job-opening-card-content">
+                  <div class="job-title-wrapper">
+                    <h3>Job Title</h3>
+                    <h4>Company Name</h4>
+                    <h5>Valenzuela City</h5>
+                  </div>
+
+                  <p class="short-job-desc">
+                    Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae pellentesque sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo eu aenean sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas. Iaculis massa nisl malesuada lacinia integer nunc posuere. 
+                  </p>
+                  <button class="learn-btn">Learn More</button>
+                </div>
+              </div>
+
+                <div class="job-opening-card">
+                <div class="job-opening-card-content">
+                  <div class="job-title-wrapper">
+                    <h3>Job Title</h3>
+                    <h4>Company Name</h4>
+                    <h5>Valenzuela City</h5>
+                  </div>
+
+                  <p class="short-job-desc">
+                    Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae pellentesque sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo eu aenean sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas. Iaculis massa nisl malesuada lacinia integer nunc posuere. 
+                  </p>
+                  <button class="learn-btn">Learn More</button>
+                </div>
+              </div>
+
+               <div class="job-opening-card">
+                <div class="job-opening-card-content">
+                  <div class="job-title-wrapper">
+                    <h3>Job Title</h3>
+                    <h4>Company Name</h4>
+                    <h5>Valenzuela City</h5>
+                  </div>
+
+                  <p class="short-job-desc">
+                    Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae pellentesque sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo eu aenean sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas. Iaculis massa nisl malesuada lacinia integer nunc posuere. 
+                  </p>
+                  <button class="learn-btn">Learn More</button>
+                </div>
+              </div>
+            </div>     
+             <div class="career-nav">
+                  <i class="bi-chevron-left"></i>
+                  <div class="page-no">
+                    <button>1</button>
+                     <button>2</button>
+                      <button>3</button>
+                  </div>
+                   <i class="bi-chevron-right"></i>
+            </div>     
+          </div>
+
+          <!----------JOB APPLICATION RESOURCES----------->
+          <div class="career-counseling-wrapper">
+            <h2 class="sub-title">Job Application Resources</h2>
+
+            <div class="r-grid-layout">
+
+              <div class="resource-card" style="background-image:linear-gradient(to bottom, #ffffff37 0%, #ffffffea 40%, #f3f7ff 100%), url('https://plus.unsplash.com/premium_photo-1663050739359-a4261779f6ba?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-repeat: no-repeat;background-size: cover;">
+                <div class="resource-card-content">
+                  <div class="resource-title-wrapper">
+                    <h6>Source</h6>
+                    <p>Improve your Communication skills with this 4-minute tutorial.</p>
+                  </div>
+                  <button>View Material</button>
+                </div>
+              </div>
+
+                <div class="resource-card" style="background-image:linear-gradient(to bottom, #ffffff37 0%, #ffffffea 40%, #f3f7ff 100%), url('https://plus.unsplash.com/premium_photo-1663050739359-a4261779f6ba?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');background-position: center;background-repeat: no-repeat;background-size: cover;">
+                <div class="resource-card-content">
+                  <div class="resource-title-wrapper">
+                    <h6>Source</h6>
+                    <p>Improve your Communication skills with this 4-minute tutorial.</p>
+                  </div>
+                  <button>View Material</button>
+                </div>
+              </div>
+
+               <div class="resource-card">
+                <div class="resource-card-content">
+                  <div class="resource-title-wrapper">
+                    <h6>Source</h6>
+                    <p>Optimize your resume for your dream job.</p>
+                  </div>
+                  <button>View Material</button>
+                </div>
+              </div>
+
+               <div class="resource-card">
+                <div class="resource-card-content">
+                  <div class="resource-title-wrapper">
+                    <h6>Source</h6>
+                    <p>Optimize your resume for your dream job.</p>
+                  </div>
+                  <button>View Material</button>
+                </div>
+              </div>
+
+            </div> 
+              <div class="career-nav">
+                  <i class="bi-chevron-left"></i>
+                  <div class="page-no">
+                    <button>1</button>
+                     <button>2</button>
+                      <button>3</button>
+                  </div>
+                   <i class="bi-chevron-right"></i>
+            </div>     
+          </div>
+
+        </div>
+
+      </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+<!--FOOTER-->
+    <footer id="footer">
+        <div class="footer-content">
+            <div class="footer-sections">
+                <div class="ftr-plv">
+                    <p class="ftr-header">PLV</p>
+                    <p class="ftr-plv-desc">Pamantasan ng Lungsod ng Valenzuela is an institution of the City Government of Valenzuela, established to provide accessible, quality higher education to its residents.</p>
+                </div>
+                <div class="ftr-ql">
+                    <p class="ftr-header">QUICK LINKS</p>
+                    <div class="footer-links">
+                        <a href="/src/pages/admissions/admissions.html" class="footer-link">Admissions</a>
+                        <a href="" class="footer-link">Student Portal</a>
+                        <a href="/src/pages/academics/academics-academic-calendar.html" class="footer-link">Academic Calendar</a>
+                        <a href="/src/pages/studentservices/student-services.html" class="footer-link">Student Handbook</a>
+                    </div>  
+                </div>
+                <div class="ftr-ofcs">
+                    <p class="ftr-header">OFFICES</p>
+                    <div class="footer-links">
+                        <a href="/src/pages/academics/academics-faculty-directory.html" class="footer-link">Faculty</a>
+                        <a href="/src/pages/academics/academics-libraries-resources.html" class="footer-link">Library</a>
+                        <a href="/src/pages/studentservices/student-services.html" class="footer-link">Career Services</a>
+                    </div>
+                </div>
+                <div class="ftr-cnct">
+                    <p class="ftr-header">CONNECT</p>
+                    <div class="footer-links">
+                        <a href="/src/pages/contact/contact.html" class="footer-link">Office Directory</a>
+                        <i class="bi bi-facebook"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="ftr-copyright-wcag">
+                <p>© 2026 Pamantasan ng Lungsod ng Valenzuela City Government of Valenzuela</p>
+                <p class="ftr-wcag">WCAG 2.1.AA Data Privacy Act (RA 1017) compliant</p>
+            </div>
+           
+        </div>
+    </footer>
+
+  <script>
+
+    /* =======================================================
+       MOBILE NAVIGATION
+    ======================================================== */
+
+    function toggleHomepageMobileNavigation() {
+
+      const mobileNavigation =
+        document.getElementById(
+          "homepageMobileNavigation"
+        );
+
+      const burgerButton =
+        document.querySelector(
+          ".homepage-navbar-burger"
+        );
+
+      const isOpen =
+        mobileNavigation.classList.toggle("open");
+
+
+      if (burgerButton) {
+
+        burgerButton.setAttribute(
+          "aria-expanded",
+          isOpen ? "true" : "false"
+        );
+
+        const icon =
+          burgerButton.querySelector("i");
+
+        if (icon) {
+
+          icon.className =
+            isOpen
+              ? "bi bi-x-lg"
+              : "bi bi-list";
+
+        }
+
+      }
+
+    }
+
+
+    /* =======================================================
+       CLOSE MOBILE NAVIGATION
+    ======================================================== */
+
+    document
+      .querySelectorAll(
+        ".homepage-mobile-navigation-item"
+      )
+      .forEach(
+        (navigationItem) => {
+
+          navigationItem.addEventListener(
+            "click",
+            () => {
+
+              const mobileNavigation =
+                document.getElementById(
+                  "homepageMobileNavigation"
+                );
+
+              const burgerButton =
+                document.querySelector(
+                  ".homepage-navbar-burger"
+                );
+
+              mobileNavigation.classList.remove(
+                "open"
+              );
+
+              if (burgerButton) {
+
+                burgerButton.setAttribute(
+                  "aria-expanded",
+                  "false"
+                );
+
+                const icon =
+                  burgerButton.querySelector("i");
+
+                if (icon) {
+
+                  icon.className =
+                    "bi bi-list";
+
+                }
+
+              }
+
+            }
+          );
+
+        }
+      );
+
+
+    /*function 4 sidebar*/
+
+    const sidebarItems =
+      document.querySelectorAll(
+        ".side-bar-item"
+      );
+
+    const contentSections =
+      document.querySelectorAll(
+        ".content-section"
+      );
+
+
+    sidebarItems.forEach(
+      (sidebarItem) => {
+
+        sidebarItem.addEventListener(
+          "click",
+          () => {
+
+            const sectionId =
+              sidebarItem.dataset.section;
+
+
+            /* Remove active state */
+
+            sidebarItems.forEach(
+              (item) => {
+
+                item.classList.remove(
+                  "active"
+                );
+
+              }
+            );
+
+
+            /* Activate clicked item */
+
+            sidebarItem.classList.add(
+              "active"
+            );
+
+
+            /* Hide all sections */
+
+            contentSections.forEach(
+              (section) => {
+
+                section.classList.remove(
+                  "active-section"
+                );
+
+                section.setAttribute(
+                  "aria-hidden",
+                  "true"
+                );
+
+              }
+            );
+
+
+            /* Show selected section */
+
+            const selectedSection =
+              document.getElementById(
+                sectionId
+              );
+
+
+            if (selectedSection) {
+
+              selectedSection.classList.add(
+                "active-section"
+              );
+
+              selectedSection.setAttribute(
+                "aria-hidden",
+                "false"
+              );
+
+              window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+              });
+
+            }
+
+          }
+        );
+
+      }
+    );
+    
+        const searchPanel = document.querySelector("#searchPanel");
+        const searchInput = document.querySelector("#siteSearchInput");
+        const searchAction = document.querySelector("#searchAction");
+        const searchResults = document.querySelector("#searchResults");
+        const searchCaption = document.querySelector("#searchCaption");
+        const searchItems = [
+          "How to apply online?", "How to apply onsite?", "How to pay for tuition online?",
+          "Start of school year 2027-2028", "Start of Prelim examinations?", "Programs offered",
+          "Basic Education", "Academic Calendar", "Admissions", "Student Services",
+          "Faculty Directory", "Libraries & Resources"
+        ];
+        function renderSearch() {
+          const query = searchInput.value.trim().toLowerCase();
+          const matches = query ? searchItems.filter((item) => item.toLowerCase().includes(query)) : searchItems.slice(0, 6);
+          searchCaption.textContent = query ? "Suggestions" : "Frequently Searched for";
+          searchResults.innerHTML = matches.length
+            ? matches.map((item) => `<li><button class="search-result" type="button">${escapeHtml(item)}</button></li>`).join("")
+            : '<li class="event-empty">No results found.</li>';
+        }
+        function closeSearch() {
+          searchPanel.classList.remove("open");
+          searchPanel.setAttribute("aria-hidden", "true");
+        }
+        document.querySelector(".homepage-navbar-search").addEventListener("click", () => {
+          searchPanel.classList.add("open");
+          searchPanel.setAttribute("aria-hidden", "false");
+          searchInput.focus();
+          renderSearch();
+        });
+        searchInput.addEventListener("input", renderSearch);
+        searchAction.addEventListener("click", () => {
+          if (searchInput.value) {
+            searchInput.value = "";
+            renderSearch();
+            searchInput.focus();
+          }
+        });
+        searchPanel.addEventListener("click", (event) => {
+          if (event.target === searchPanel) closeSearch();
+        });
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape") closeSearch();
+        });
+  </script>
+
+</body>
+</html>

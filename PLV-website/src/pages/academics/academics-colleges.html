@@ -1,0 +1,5228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"/>
+    <link rel="icon" type="image/svg+xml" href="/src/assets/plv_logo.png"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Akatab:wght@400;500;600;700;800;900&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap" rel="stylesheet"/>
+
+    <title>Academics — Colleges</title>
+
+    <style>
+    /*Global styles*/
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+      html,
+      body {
+        width: 100%;
+        min-height: 100%;
+        margin: 0;
+        padding: 0;
+         background: #ffffff;
+        border: none;
+        color: #0f172a;
+        font-family: "Akatab", sans-serif;
+        font-weight: 400;
+        font-style: normal;
+        overflow-x: hidden;
+        place-items: center;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      h1 {
+        font-family: "Radley", serif;
+        font-optical-sizing: auto;
+        font-style: normal;
+        font-weight: normal;
+        color: #0C2659;
+      }
+      h2,h3,h4{
+        color: #0C2659;
+      }
+      a,
+      i,
+      button {
+        cursor: pointer;
+      }
+      button {
+        font-family: inherit;
+      }
+
+      body::-webkit-scrollbar {
+        display: none;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      /* =========================================================
+         NAVBAR
+      ========================================================= */
+
+      .homepage-navbar {
+        position: relative;
+        top: 0;
+        left: 0;
+        z-index: 200;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 100%;
+
+        color: #0c2659;
+      }
+
+      .homepage-navbar-contents {
+        position: relative;
+
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+
+        width: 100%;
+        max-width: 1720px;
+
+        padding: 16px 32px;
+
+        gap: 32px;
+
+        color: #0c2659;
+        text-decoration: none;
+      }
+
+      .homepage-navbar-logo-container {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+
+        gap: 8px;
+
+        flex-shrink: 0;
+
+        color: #0c2659;
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 1.15;
+        text-decoration: none;
+      }
+
+      .homepage-navbar-logo {
+        width: 44px;
+        height: 44px;
+
+        flex-shrink: 0;
+
+        border-radius: 50%;
+
+        background-color: #ffffff;
+        background-image: url("/src/assets/plv_logo.png");
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+
+        overflow: hidden;
+      }
+
+      .homepage-navbar-logo-name {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+
+        white-space: nowrap;
+      }
+
+      .homepage-navbar-links {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+
+        gap: 28px;
+
+        margin-left: auto;
+      }
+
+      .homepage-navbar-item {
+        position: relative;
+
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+
+        min-height: 32px;
+
+        color: #0c2659;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+
+        white-space: nowrap;
+        text-decoration: none;
+
+        text-shadow: 0 0 0 currentColor;
+
+        transition:
+          color 0.25s ease,
+          text-shadow 0.25s ease;
+      }
+
+      .homepage-navbar-item:hover {
+        color: #0c2659;
+
+        text-shadow:
+          0 0 0.65px #ffffff,
+          0 0 0.65px #ffffff;
+      }
+
+      .homepage-navbar-dropdown-parent {
+        position: relative;
+      }
+
+      .homepage-navbar-dropdown {
+        position: absolute;
+
+        top: calc(100% + 2px);
+        left: -16px;
+
+        z-index: 250;
+
+        display: none;
+        flex-direction: column;
+
+        min-width: 260px;
+
+        padding: 18px 16px;
+
+        gap: 14px;
+
+        border-radius: 6px;
+
+        background: rgba(255, 255, 255, 0.98);
+        color: #0c2659;
+
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+
+        text-decoration: none;
+      }
+
+      .homepage-navbar-dropdown-parent:hover
+        .homepage-navbar-dropdown {
+        display: flex;
+      }
+
+      .homepage-navbar-dropdown-item {
+        display: block;
+
+        color: #0c2659;
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 1.4;
+
+        text-shadow: none;
+        text-decoration: none;
+
+        transition:
+          color 0.2s ease,
+          padding-left 0.2s ease;
+      }
+
+      .homepage-navbar-dropdown-item:hover {
+        color: #183a7a;
+        padding-left: 4px;
+      }
+
+      .homepage-navbar-actions {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+
+        gap: 22px;
+
+        flex-shrink: 0;
+
+        margin-left: 8px;
+      }
+
+      .homepage-navbar-student-portal {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        padding: 7px 14px;
+
+        border: 1px solid #183a7a;
+        border-radius: 3px;
+
+        background: #183a7a;
+        color: #ffffff;
+
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+
+        white-space: nowrap;
+
+        opacity: 90%;
+
+        text-decoration: none;
+
+        transition:
+          background 0.2s ease,
+          color 0.2s ease;
+      }
+
+      .homepage-navbar-student-portal:hover {
+        background: transparent;
+        color: #183a7a;
+        opacity: 100%;
+      }
+
+      .homepage-navbar-search {
+        border: none;
+        outline: none;
+
+        background: transparent;
+        color: #183a7a;
+
+        font-size: 18px;
+        line-height: 1;
+      }
+
+      .homepage-navbar-search:hover {
+        color: #f5c518;
+      }
+
+      .homepage-navbar-burger {
+        display: none;
+        align-items: center;
+        justify-content: center;
+
+        width: 38px;
+        height: 38px;
+
+        padding: 0;
+
+        border: none;
+
+        background: transparent;
+        color: #183a7a;
+
+        font-size: 26px;
+        line-height: 1;
+      }
+
+      /* =========================================================
+         MOBILE NAVIGATION
+      ========================================================= */
+
+      .homepage-mobile-navigation {
+        position: absolute;
+
+        top: 100%;
+        left: 0;
+
+        z-index: 190;
+
+        display: none;
+
+        width: 100%;
+
+        max-height: calc(100vh - 70px);
+        overflow-y: auto;
+
+        background: #ffffff;
+
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+      }
+
+      .homepage-mobile-navigation.open {
+        display: block;
+      }
+
+      .homepage-mobile-navigation-items {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .homepage-mobile-navigation-item {
+        display: block;
+
+        width: 100%;
+
+        padding: 14px 24px;
+
+        border: none;
+
+        background: transparent;
+
+        color: #183a7a;
+
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.03em;
+
+        text-decoration: none;
+
+        transition: background 0.2s ease;
+      }
+
+      .homepage-mobile-navigation-item:hover {
+        background: #f4f6fa;
+      }
+
+      .homepage-mobile-navigation-subitem {
+        padding-left: 42px;
+
+        background: #fafafa;
+
+        font-size: 12px;
+        font-weight: 500;
+      }
+        .search-panel {
+        width: 254px;
+        position: absolute;
+        right: 24px;
+        top: -10px;
+        bottom: 0px;
+        z-index: 500;
+        display: none;
+        padding: 86px 18px 18px;
+      }
+      .search-panel.open {
+        display: block;
+      }
+     .search-dialog {
+        width: 254px;
+        min-height: 310px;
+        margin: 0 auto;
+        padding: 20px;
+        border-radius: 4px;
+        background: #fff;
+        box-shadow: 0 10px 35px #0c26591a;
+      }
+      .search-field {
+        display: flex;
+        align-items: center;
+        border: 1px solid #9ca3af;
+        border-radius: 3px;
+      }
+      .search-field input {
+        width: 100%;
+        padding: 10px;
+        border: 0;
+        outline: 0;
+        font: inherit;
+      }
+      .search-field button {
+        width: 42px;
+        border: 0;
+        background: transparent;
+        color: #0c2659;
+      }
+      .search-caption {
+        margin: 10px 2px 6px;
+        color: #8a8f98;
+        font-size: 10px;
+      }
+      .search-results {
+        list-style: none;
+      }
+      .search-result {
+        display: block;
+        width: 100%;
+        padding: 5px 2px;
+        border: 0;
+        background: transparent;
+        color: #20242b;
+        text-align: left;
+      }
+      .search-result:hover,
+      .search-result:focus-visible {
+        color: #0c2659;
+        text-decoration: underline;
+      }
+
+      /* =========================================================
+         MAIN PAGE
+      ========================================================= */
+
+      .college {
+        width: 100%;
+        max-width: 1720px;
+        min-height: 100vh;
+        padding: 0;
+      }
+
+      .colleges {
+        width: 100%;
+        min-height: 100vh;
+        padding: 0;
+      }
+
+      .college-contents {
+        display: flex;
+        flex-direction: row;
+        align-items: stretch;
+        justify-content: center;
+
+        width: 100%;
+        min-height: calc(100vh - 76px);
+      }
+
+      /* =========================================================
+         SIDEBAR
+      ========================================================= */
+      .side-bar {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+
+        width: 16%;
+        min-width: 190px;
+        min-height: 100vh;
+
+        padding: 40px 24px;
+
+        border-right: 1px solid rgba(99, 89, 137, 0.19);
+      }
+
+      .side-bar-item {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 100%;
+      padding: 0;
+      margin: 0;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: #0c2659;
+      font-family: "Akatab", sans-serif;
+      font-size: small;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      opacity: 50%;
+      transition:
+        all 0.2s ease
+    }
+
+    .side-bar-item:hover {
+      opacity: 100%;
+    }
+
+    .side-bar-item.active {
+      opacity: 100%;
+      color: #183a7a;
+      font-weight: 800;
+      scale: 1.05;
+    }
+      /* =========================================================
+         MAIN CONTENT
+      ========================================================= */
+
+      .main-content {
+        flex: 1;
+        min-width: 0;
+
+        padding: 0 40px 48px;
+      }
+
+      .content-section {
+        display: none;
+
+        width: 100%;
+
+        text-align: center;
+      }
+
+      .content-section.active-section {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+      }
+
+      .title {
+        width: 100%;
+        margin-bottom: 56px;
+        margin: 24px 0 36px;
+
+        color: #0c2659;
+
+        font-size: 92px;
+        font-weight: 400;
+
+        line-height: 1;
+
+        text-align: center;
+      }
+
+      .main-content h1 {
+        text-align: center;
+      }
+
+      .ac-rec-container {
+        width: 100%;
+      }
+
+      /* =========================================================
+         CARD GRID
+      ========================================================= */
+
+      .grid-layout {
+        display: grid;
+
+        grid-template-columns:
+          repeat(
+            3,
+            minmax(220px, 270px)
+          );
+
+        justify-content: center;
+        align-items: start;
+
+        column-gap: clamp(24px, 4vw, 64px);
+        row-gap: clamp(32px, 5vw, 64px);
+
+        width: 100%;
+        max-width: 1140px;
+
+        margin: 0 auto;
+      }
+
+      /* =========================================================
+         CARDS
+      ========================================================= */
+
+      .card {
+        position: relative;
+
+        width: 100%;
+        aspect-ratio: 0.68;
+
+        min-height: 360px;
+        max-height: 430px;
+
+        border-radius: 14px;
+
+        background-color: #dfe3e8;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+
+        border: 1px solid rgba(12, 38, 89, 0.08);
+
+        box-shadow:
+          0 5px 18px rgba(12, 38, 89, 0.10);
+
+        overflow: hidden;
+
+        opacity: 0.96;
+
+        user-select: none;
+
+        cursor: pointer;
+
+        transition:
+          transform 0.25s ease,
+          box-shadow 0.25s ease,
+          opacity 0.25s ease;
+      }
+
+      .card:hover {
+        opacity: 1;
+
+        transform: translateY(-4px);
+
+        box-shadow:
+          0 12px 28px rgba(12, 38, 89, 0.16);
+      }
+
+      /* Image mask */
+
+      .card::before {
+        content: "";
+
+        position: absolute;
+
+        inset: 0;
+
+        z-index: 1;
+
+        background:
+          linear-gradient(
+            to bottom,
+            #f1f5f91d 0%,
+            #cbd5e174 25%,
+            #0c2659a9 64%,
+            #0c2659 100%
+          );
+
+        pointer-events: none;
+      }
+
+      /* Card content */
+      .card-content {
+        position: absolute;
+
+        left: 0;
+        right: 0;
+        bottom: 0;
+
+        z-index: 2;
+
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+
+        padding: 26px 18px 17px;
+
+        color: #ffffff;
+
+        text-align: left;
+      }
+
+      .card-title {
+        width: 100%;
+
+        margin: 0 0 5px;
+
+        color: #ffffff;
+
+        font-family: "Radley", serif;
+        font-size: 21px;
+        font-weight: 500;
+
+        line-height: 1.05;
+
+        text-shadow:
+          0 1px 3px rgba(0, 0, 0, 0.45);
+      }
+
+      .card-description {
+        width: 100%;
+
+        margin: 0;
+
+        color: rgba(255, 255, 255, 0.92);
+
+        font-size: 11px;
+        font-weight: 400;
+
+        line-height: 1.45;
+
+        text-shadow:
+          0 1px 3px rgba(0, 0, 0, 0.45);
+      }
+
+      .card-link {
+        opacity:90%;
+        display: inline-flex;
+        align-items: center;
+      
+
+        gap: 5px;
+
+        margin-top: 12px;
+
+        color: #ffffff;
+
+        font-size: 12px;
+        font-weight: 500;
+
+        line-height: 1;
+
+        text-decoration: none;
+
+        text-shadow:
+          0 1px 3px rgba(0, 0, 0, 0.45);
+
+        transition:
+          all 0.2s ease,
+          opacity 0.2s ease;
+      }
+
+      .card-link:hover {
+        opacity: 100%;
+      }
+
+      .card-link i {
+        font-size: 14px;
+      }
+
+      /* =========================================================
+         PAGINATION
+      ========================================================= */
+
+      .pagination-page {
+        display: none;
+        width: 100%;
+      }
+
+      .pagination-page.active-page {
+        display: block;
+      }
+
+      .nav-wrapper {
+        display: flex;
+        flex-direction: row;
+        gap: 12px;
+
+        align-items: center;
+        justify-content: center;
+
+        margin-top: 42px;
+        margin-bottom: 16px;
+      }
+
+      .pagination-arrow {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 34px;
+        height: 34px;
+
+        padding: 0;
+
+        border: none;
+        border-radius: 50%;
+
+        background: transparent;
+        color: #0c2659;
+
+        font-size: 16px;
+
+        transition:
+          background 0.2s ease,
+          color 0.2s ease,
+          opacity 0.2s ease;
+      }
+
+      .pagination-arrow:hover:not(:disabled) {
+        background: #183a7a;
+        color: #ffffff;
+      }
+      .pagination-arrow:disabled {
+        cursor: default;
+        opacity: 30%;
+      }
+      .dot-pagination {
+        display: flex;
+        flex-direction: row;
+
+        gap: 6px;
+
+        align-items: center;
+        justify-content: center;
+      }
+      .dot {
+        width: 8px;
+        height: 8px;
+
+        padding: 0;
+
+        border: none;
+        border-radius: 100%;
+
+        background-color: #c7cad1;
+
+        cursor: pointer;
+
+        transition:
+          transform 0.2s ease,
+          background-color 0.2s ease;
+      }
+      .dot:hover {
+        background-color: #183a7a;
+      }
+      .dot.active {
+        background-color: #183a7a;
+        transform: scale(1.25);
+      }
+      /*ALUMNI SUCCESS STORIES*/
+      .success-story-wrapper{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+        margin: 8px;
+      }
+      .success-story-card{
+        display: flex;
+        flex-direction: row;
+        gap: 16px;
+      
+        border: solid 1px;
+        border-radius:8px;
+        border: 1px solid #0c265943;
+        box-shadow: 3px 5px 10px rgba(128, 128, 128, 0.51);
+      }
+      .alumni-pic{
+        width: 100%;
+      }
+      .success-story{
+        display: flex;
+        flex-direction:column;
+        gap: 24px;
+        width: 100%;
+        padding: 24px;
+      }
+      .success-story p{
+        text-align: justify;
+        width: 100%;
+        text-indent: 24px;
+      }
+      .alumni-btn-layout{
+        padding: 48px 0px;
+        position: relative;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+        width: 100%;
+        height: auto;
+        align-items: center;
+        justify-content: right;
+      }
+      .alumni-btn{
+        display: flex;
+        flex-direction: row;
+        gap: 24px;
+        align-items: center;
+        width: 100%;
+        height: 180px;
+        background-color: white;
+        box-shadow: 1px 5px 8px gray;
+        border: solid 1px #0c265930;
+        border-radius: 4px;
+   
+      }
+      .alumni-info-container{
+        display: flex;
+        flex-direction: column;
+        text-align: justify;
+      }
+      .sort-alumni{
+        border-radius: 4px;
+        border: solid 1px #0c26597b;
+        padding: 8px;
+        outline: #0C2659;
+        width: 180px;
+      }
+      .alumni-btn-pic{
+        width: 20%;
+        height: 100%;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+      }
+      .alumni-program{
+        color: #b87902;
+      }
+    
+   
+      /*MODAL*/
+      .modal{
+        z-index: 1000;
+         position: fixed;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        inset: 0;
+        background-color: #fafafacf;
+        width: 100vw;
+        height: 100vh;
+        padding: 40px;
+      }
+      .info-card{
+        position: relative;
+        border: 1px solid #9ca3af58;
+        box-shadow: 1px 5px 16px rgba(128, 128, 128, 0.532);
+        border-radius: 8px;
+        width: 40vw;
+        height: 88vh;
+        padding:24px;
+        background-color: white;
+        overflow-y: scroll;
+      }
+      .info-card-contents{
+         display: flex;
+        flex-direction: column;
+        gap: 32px;
+      }
+      .info-title-desc{
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        text-align: justify;
+      }
+
+      .curricula-wrapper{
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .curricula-layout{
+        display: flex;
+        flex-wrap: wrap;
+        flex-direction: row;
+        gap: 8px;
+      }
+      .curricula-card{
+        border: solid 1px;
+        padding: 8px;
+        width: 132px;
+        border-radius: 4px;
+        border: 1px solid #9ca3af;
+      }
+      .curricula-card p{
+        font-size: xx-small;
+      }
+      .units{
+        display: flex;
+        flex-direction: row;
+        gap: 8px;
+        align-items: center;
+        font-size: x-large;
+      }
+      .adm-crs-wrapper{
+        display: flex;
+        flex-direction: row;
+        gap: 8px;
+      }
+      .admission-req{
+        display: flex;
+        flex-direction: column;
+        height: 340px;
+        width: 100%;
+        border-radius: 4px;
+        border: 1px solid #9ca3af;
+        padding: 8px;
+        overflow-y: scroll;
+      }
+      .admission-req ul{
+        width: auto;
+        margin: 8px;
+        margin-left: 24px;
+      }
+       .course-offerings{
+        width: 100%;
+        height: 340px;
+        border-radius: 4px;
+        border: 1px solid #9ca3af;
+        padding: 8px;
+         overflow-y: scroll;
+      }
+      .course-off-wrapper{
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        align-items: center;
+        justify-content: center;
+        align-items: center;
+         padding-top: 8px;
+      }
+      .course-type h6{
+        background-color:  #9ca3af3d;
+        padding: 2px;
+      }
+      .course{
+        display: flex;
+        flex-direction: column;
+        border-bottom: solid 1px #9ca3af;
+        padding: 4px;
+        font-size: small;
+      }
+      .course-unit{
+        display: flex;
+        flex-direction: row;
+        gap: 2px;
+        font-weight: 700;
+      }
+
+      .x-modal{
+        position: absolute;
+        top: 24px;
+        right:24px;
+        transition: all 0.2s ease-in-out;
+        font-size: 24px;
+        border-radius: 20px;
+        align-items: center;
+        justify-content: center;
+        place-items: center;
+      }
+      .career-prospects{
+        text-align: justify;
+      }
+    
+      /* =========================================================
+         TABLET
+      ========================================================= */
+
+      @media only screen and (min-width: 600px) {
+        .homepage-navbar {
+          background: transparent;
+        }
+
+        .homepage-navbar-contents {
+          padding: 16px 28px;
+        }
+
+        .homepage-navbar-links {
+          display: none;
+        }
+
+        .homepage-navbar-burger {
+          display: flex;
+        }
+
+        .homepage-navbar-actions {
+          margin-left: 4px;
+
+          position: absolute;
+          right: 24px;
+        }
+
+        .side-bar {
+          width: 190px;
+          min-width: 190px;
+        }
+
+        .main-content {
+          padding-left: 28px;
+          padding-right: 28px;
+        }
+
+        .title {
+          font-size: 72px;
+          margin-bottom: 56px;
+        }
+
+        .grid-layout {
+          grid-template-columns:
+            repeat(
+              2,
+              minmax(220px, 280px)
+            );
+
+          column-gap: 40px;
+          row-gap: 48px;
+
+          max-width: 620px;
+        }
+
+        .card {
+          min-height: 360px;
+          max-height: 430px;
+        }
+        
+      .info-card{
+        position: relative;
+        border: 1px solid #9ca3af58;
+        box-shadow: 1px 5px 16px rgba(128, 128, 128, 0.532);
+        border-radius: 8px;
+        width: 100%;
+        height: 88vh;
+        padding:24px;
+        background-color: white;
+        overflow-y: scroll;
+      }
+      .info-card-contents{
+         display: flex;
+        flex-direction: column;
+        gap: 32px;
+      }
+      .info-title-desc{
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        text-align: justify;
+      }
+
+      .curricula-wrapper{
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .curricula-layout{
+        display: flex;
+        flex-wrap: wrap;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+      .curricula-card{
+        border: solid 1px;
+        padding: 8px;
+        width: 100%;
+        border-radius: 4px;
+        border: 1px solid #9ca3af;
+      }
+      .curricula-card p{
+        font-size: xx-small;
+      }
+      .units{
+        display: flex;
+        flex-direction: row;
+        gap: 8px;
+        align-items: center;
+        font-size: x-large;
+      }
+      .adm-crs-wrapper{
+        display: flex;
+        flex-direction: row;
+        gap: 8px;
+      }
+      .admission-req{
+        display: flex;
+        flex-direction: column;
+        height: 340px;
+        width: 100%;
+        border-radius: 4px;
+        border: 1px solid #9ca3af;
+        padding: 8px;
+        overflow-y: scroll;
+      }
+      .admission-req ul{
+        width: auto;
+        margin: 8px;
+        margin-left: 24px;
+      }
+       .course-offerings{
+        width: 100%;
+        height: 340px;
+        border-radius: 4px;
+        border: 1px solid #9ca3af;
+        padding: 8px;
+         overflow-y: scroll;
+      }
+      .course-off-wrapper{
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        align-items: center;
+        justify-content: center;
+        align-items: center;
+      }
+      .course-type h6{
+      width: 100%;
+        background-color:  #9ca3af3d;
+        padding: 2px;
+      }
+      .course{
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        border-bottom: solid 1px #9ca3af;
+        padding: 4px;
+        font-size: small;
+      }
+      .course-unit{
+        display: flex;
+        flex-direction: row;
+        gap: 2px;
+        font-weight: 700;
+      }
+
+      .x-modal{
+        position: absolute;
+        top: 24px;
+        right:24px;
+        transition: all 0.2s ease-in-out;
+        font-size: 24px;
+        border-radius: 20px;
+        align-items: center;
+        justify-content: center;
+        place-items: center;
+      }
+      .career-prospects{
+        text-align: justify;
+      }
+
+        /*FOOTER*/
+        footer{
+            display:flex;
+            justify-content: center;
+            width: 100%;
+            position: relative;
+            padding-top: 24px;
+            padding-bottom: 8px;
+            padding-top:16px;
+            background-color: #0C2659;
+            color:#fafafa;
+            font-size: 14px;
+        }
+        .footer-content{
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            width:600px;
+        }
+        .footer-sections{
+            display: flex;
+            flex-direction: column;
+            align-items: normal;
+            justify-content: normal;
+            gap: 72px;
+            margin: 32px;
+            width:100%;
+        }
+        .ftr-header{
+            font-weight: bolder;
+        }
+        .ftr-plv{
+            display: flex;
+            flex-direction: column;
+            width:80%;
+            text-align: justify;
+        }
+        .ftr-plv-desc{
+            display:flex;
+            flex-direction: column;
+            gap:8px;
+            margin-top: 8px;
+            opacity:90%;
+        }
+        .ftr-ql{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+        .ftr-ofcs{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+            
+        } .ftr-cnct{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+        .footer-links{
+            display:flex;
+            flex-direction: column;
+            gap:8px;
+            margin-top: 8px;
+        }
+        .footer-link{
+            opacity:80%;
+            text-decoration: none;
+            color:#fafafa;
+        }
+        .footer-link:hover{
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            transition: all;
+            transition-duration: 0.1s;
+            opacity:100%;
+        }
+        .bi-facebook{
+            opacity:75%;
+        }
+        .bi-facebook:hover{
+            opacity:100%;
+        }
+        .ftr-copyright-wcag{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap:540px;
+           margin: 32px 0px;
+            width:100%;
+            opacity: 75%;
+            font-size: 14px;
+            text-align: center;
+        }
+        .ftr-wcag{
+            position:absolute;
+            bottom:0px;
+        }
+      }
+
+      /* =========================================================
+         MEDIUM
+      ========================================================= */
+
+      @media only screen and (min-width: 768px) {
+        .homepage-navbar-contents {
+          padding: 16px 28px;
+        }
+
+        .title {
+          font-size: 78px;
+          margin-bottom: 56px;
+        }
+
+        .grid-layout {
+          grid-template-columns:
+            repeat(
+              2,
+              minmax(230px, 285px)
+            );
+
+          column-gap: 48px;
+          row-gap: 56px;
+
+          max-width: 650px;
+        }
+        /*FOOTER*/
+        footer{
+            display:flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            position: relative;
+            padding-top: 24px;
+            padding-bottom: 8px;
+            padding-top:16px;
+            background-color: #0C2659;
+            color:#fafafa;
+            font-size: 12px;
+        }
+        .footer-content{
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            width:1720px;
+        }
+        .footer-sections{
+            display: flex;
+            flex-direction: row;
+            align-items: normal;
+            justify-content: normal;
+            gap: 40px;
+            margin: 32px;
+            width:100%;
+        }
+        .ftr-header{
+            font-weight: bolder;
+        }
+        .ftr-plv{
+            display: flex;
+            flex-direction: column;
+            width:32%;
+            text-align: justify;
+        }
+        .ftr-plv-desc{
+            display:flex;
+            flex-direction: column;
+            gap:8px;
+            margin-top: 8px;
+            opacity:75%;
+        }
+        .ftr-ql{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+        .ftr-ofcs{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+            
+        } .ftr-cnct{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+        .footer-links{
+            display:flex;
+            flex-direction: column;
+            gap:8px;
+            margin-top: 8px;
+        }
+        .footer-link{
+            opacity:75%;
+            text-decoration: none;
+            color:#fafafa;
+        }
+        .footer-link:hover{
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            transition: all;
+            transition-duration: 0.1s;
+            opacity:100%;
+        }
+        .bi-facebook{
+            opacity:75%;
+        }
+        .bi-facebook:hover{
+            opacity:100%;
+        }
+        .ftr-copyright-wcag{
+            display: flex;
+            flex-direction: row;
+            align-items: normal;
+            justify-content: normal;
+            gap:540px;
+            margin: 32px;
+            width:100%;
+            opacity: 75%;
+            font-size:12px;
+            text-align: center;
+            
+        }
+        .ftr-wcag{
+            position:absolute;
+            bottom:32px;
+            right:32px;
+        }
+      }
+
+      /* =========================================================
+         DESKTOP
+      ========================================================= */
+
+      @media only screen and (min-width: 992px) {
+        .title {
+          font-size: 88px;
+        }
+
+        .grid-layout {
+          grid-template-columns:
+            repeat(
+              3,
+              minmax(220px, 260px)
+            );
+
+          column-gap: 48px;
+          row-gap: 56px;
+
+          max-width: 900px;
+        }
+
+        .card {
+          min-height: 370px;
+          max-height: 430px;
+        }
+        
+      /*MODAL*/
+      .modal{
+        z-index: 1000;
+         position: fixed;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        inset: 0;
+        background-color: #fafafacf;
+        width: 100vw;
+        height: 100vh;
+        padding: 40px;
+      }
+      .info-card{
+        position: relative;
+        border: 1px solid #9ca3af58;
+        box-shadow: 1px 5px 16px rgba(128, 128, 128, 0.532);
+        border-radius: 8px;
+        width: 764px;
+        height: 88vh;
+        padding:24px;
+        background-color: white;
+        overflow-y: scroll;
+      }
+      .info-card-contents{
+         display: flex;
+        flex-direction: column;
+        gap: 32px;
+      }
+      .info-title-desc{
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        text-align: justify;
+      }
+
+      .curricula-wrapper{
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .curricula-layout{
+        display: flex;
+        flex-wrap: wrap;
+        flex-direction: row;
+        gap: 8px;
+      }
+      .curricula-card{
+        border: solid 1px;
+        padding: 8px;
+        width: 132px;
+        border-radius: 4px;
+        border: 1px solid #9ca3af;
+      }
+      .curricula-card p{
+        font-size: xx-small;
+      }
+      .units{
+        display: flex;
+        flex-direction: row;
+        gap: 8px;
+        align-items: center;
+        font-size: x-large;
+      }
+      .adm-crs-wrapper{
+        display: flex;
+        flex-direction: row;
+        gap: 8px;
+      }
+      .admission-req{
+        display: flex;
+        flex-direction: column;
+        height: 340px;
+        width: 100%;
+        border-radius: 4px;
+        border: 1px solid #9ca3af;
+        padding: 8px;
+        overflow-y: scroll;
+      }
+      .admission-req ul{
+        width: auto;
+        margin: 8px;
+        margin-left: 24px;
+      }
+       .course-offerings{
+        width: 100%;
+        height: 340px;
+        border-radius: 4px;
+        border: 1px solid #9ca3af;
+        padding: 8px;
+         overflow-y: scroll;
+      }
+      .course-off-wrapper{
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        align-items: center;
+        justify-content: center;
+        align-items: center;
+      }
+      .course-type h6{
+        background-color:  #9ca3af3d;
+        padding: 2px;
+      }
+      .course{
+        display: flex;
+        flex-direction: column;
+        border-bottom: solid 1px #9ca3af;
+        padding: 4px;
+        font-size: small;
+      }
+      .course-unit{
+        display: flex;
+        flex-direction: row;
+        gap: 2px;
+        font-weight: 700;
+      }
+
+      .x-modal{
+        position: absolute;
+        top: 24px;
+        right:24px;
+        transition: all 0.2s ease-in-out;
+        font-size: 24px;
+        border-radius: 20px;
+        align-items: center;
+        justify-content: center;
+        place-items: center;
+      }
+      .career-prospects{
+        text-align: justify;
+      }
+           /*FOOTER*/
+        footer{
+            display:flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            position: relative;
+            padding-top: 24px;
+            padding-bottom: 8px;
+            padding-top:16px;
+            background-color: #0C2659;
+            color:#fafafa;
+            font-size: 12px;
+        }
+        .footer-content{
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            width:1720px;
+        }
+        .footer-sections{
+            display: flex;
+            flex-direction: row;
+            align-items: normal;
+            justify-content: normal;
+            gap: 72px;
+            margin: 32px;
+            width:100%;
+        }
+        .ftr-header{
+            font-weight: bolder;
+        }
+        .ftr-plv{
+            display: flex;
+            flex-direction: column;
+            width:32%;
+            text-align: justify;
+        }
+        .ftr-plv-desc{
+            display:flex;
+            flex-direction: column;
+            gap:8px;
+            margin-top: 8px;
+            opacity:75%;
+        }
+        .ftr-ql{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+          .ftr-ofcs{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+            
+        } .ftr-cnct{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+        .footer-links{
+            display:flex;
+            flex-direction: column;
+            gap:8px;
+            margin-top: 8px;
+        }
+        .footer-link{
+            opacity:75%;
+            text-decoration: none;
+            color:#fafafa;
+        }
+        .footer-link:hover{
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            transition: all;
+            transition-duration: 0.1s;
+            opacity:100%;
+        }
+        .bi-facebook{
+            opacity:75%;
+        }
+        .bi-facebook:hover{
+            opacity:100%;
+        }
+        .ftr-copyright-wcag{
+            display: flex;
+            flex-direction: row;
+            gap:540px;
+            margin: 32px;
+            width:100%;
+            opacity: 75%;
+            font-size: 12px;
+            text-align: center;
+            
+        }
+        .ftr-wcag{
+            position:absolute;
+            bottom:32px;
+            right:32px;
+            
+        }
+      }
+
+      /* =========================================================
+         LARGE DESKTOP
+      ========================================================= */
+
+      @media only screen and (min-width: 1200px) {
+        .homepage-navbar {
+          display: flex;
+        }
+
+        .homepage-navbar-contents {
+          width: 1720px;
+          padding: 16px 32px;
+          gap: 70px;
+        }
+
+        .homepage-navbar-links {
+          display: flex;
+          gap: 28px;
+          margin-left: auto;
+        }
+
+        .homepage-navbar-actions {
+          position: initial;
+          gap: 22px;
+        }
+
+        .homepage-navbar-burger {
+          display: none;
+        }
+        
+        .side-bar {
+          width: 16%;
+          min-width: 200px;
+        }
+
+        .main-content {
+          padding-left: 48px;
+          padding-right: 48px;
+        }
+
+        .title {
+          font-size: 92px;
+        }
+
+        .grid-layout {
+          grid-template-columns:
+            repeat(
+              3,
+              minmax(230px, 270px)
+            );
+
+          column-gap: 64px;
+          row-gap: 64px;
+
+          max-width: 1050px;
+        }
+
+        .card {
+          min-height: 390px;
+          max-height: 450px;
+        }
+
+        .card-title {
+          font-size: 22px;
+        }
+
+        .card-description {
+          font-size: 11.5px;
+        }
+        
+      /*MODAL*/
+      .modal{
+        z-index: 1000;
+         position: fixed;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        inset: 0;
+        background-color: #fafafacf;
+        width: 100vw;
+        height: 100vh;
+        padding: 40px;
+      }
+      .info-card{
+        position: relative;
+        border: 1px solid #9ca3af58;
+        box-shadow: 1px 5px 16px rgba(128, 128, 128, 0.532);
+        border-radius: 8px;
+        width: 764px;
+        height: 88vh;
+        padding:24px;
+        background-color: white;
+        overflow-y: scroll;
+      }
+      .info-card-contents{
+         display: flex;
+        flex-direction: column;
+        gap: 32px;
+      }
+      .info-title-desc{
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        text-align: justify;
+      }
+
+      .curricula-wrapper{
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .curricula-layout{
+        display: flex;
+        flex-wrap: wrap;
+        flex-direction: row;
+        gap: 8px;
+      }
+      .curricula-card{
+        border: solid 1px;
+        padding: 8px;
+        width: 132px;
+        border-radius: 4px;
+        border: 1px solid #9ca3af;
+      }
+      .curricula-card p{
+        font-size: xx-small;
+      }
+      .units{
+        display: flex;
+        flex-direction: row;
+        gap: 8px;
+        align-items: center;
+        font-size: x-large;
+      }
+      .adm-crs-wrapper{
+        display: flex;
+        flex-direction: row;
+        gap: 8px;
+      }
+      .admission-req{
+        display: flex;
+        flex-direction: column;
+        height: 340px;
+        width: 100%;
+        border-radius: 4px;
+        border: 1px solid #9ca3af;
+        padding: 8px;
+        overflow-y: scroll;
+      }
+      .admission-req ul{
+        width: auto;
+        margin: 8px;
+        margin-left: 24px;
+      }
+       .course-offerings{
+        width: 100%;
+        height: 340px;
+        border-radius: 4px;
+        border: 1px solid #9ca3af;
+        padding: 8px;
+         overflow-y: scroll;
+      }
+      .course-off-wrapper{
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        align-items: center;
+        justify-content: center;
+        align-items: center;
+      }
+      .course-type h6{
+        background-color:  #9ca3af3d;
+        padding: 2px;
+      }
+      .course{
+        display: flex;
+        flex-direction: column;
+        border-bottom: solid 1px #9ca3af;
+        padding: 4px;
+        font-size: small;
+        width: 100%;
+      }
+      .course-unit{
+        display: flex;
+        flex-direction: row;
+        gap: 2px;
+        font-weight: 700;
+        width: 100%;
+      }
+
+      .x-modal{
+        position: absolute;
+        top: 24px;
+        right:24px;
+        transition: all 0.2s ease-in-out;
+        font-size: 24px;
+        border-radius: 20px;
+        align-items: center;
+        justify-content: center;
+        place-items: center;
+      }
+      .career-prospects{
+        text-align: justify;
+      }
+         /*FOOTER*/
+        footer{
+            display:flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            position: relative;
+            padding-top: 24px;
+            padding-bottom: 8px;
+            padding-top:16px;
+            background-color: #0C2659;
+            color:#fafafa;
+            
+        }
+        .footer-content{
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            width:1720px;
+        }
+        .footer-sections{
+            display: flex;
+            flex-direction: row;
+            align-items: normal;
+            justify-content: normal;
+            gap: 108px;
+            margin: 32px;
+            width:100%;
+            font-size: 12px;
+        }
+        .ftr-header{
+            font-weight: bolder;
+        }
+        .ftr-plv{
+            display: flex;
+            flex-direction: column;
+            width:32%;
+            text-align: justify;
+        }
+        .ftr-plv-desc{
+            display:flex;
+            flex-direction: column;
+            gap:8px;
+            margin-top: 8px;
+            opacity:75%;
+        }
+        .ftr-ql{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+          .ftr-ofcs{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        } .ftr-cnct{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+        .footer-links{
+            display:flex;
+            flex-direction: column;
+            gap:8px;
+            margin-top: 8px;
+        }
+        .footer-link{
+            opacity:80%;
+            text-decoration: none;
+            color:#fafafa;
+        }
+        .footer-link:hover{
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            transition: all;
+            transition-duration: 0.1s;
+            opacity:100%;
+        }
+        .bi-facebook{
+            opacity:75%;
+        }
+        .bi-facebook:hover{
+            opacity:100%;
+        }
+        .ftr-copyright-wcag{
+            display: flex;
+            flex-direction: row;
+            gap:540px;
+            margin: 32px;
+            width:100%;
+            opacity: 75%;
+            font-size: 12px;
+            text-align: center;
+            
+        }
+        .ftr-wcag{
+            position:absolute;
+            bottom:32px;
+            right:32px;
+        }
+      }
+
+      /* =========================================================
+        extra small devices
+      ========================================================= */
+
+      @media only screen and (max-width: 599px) {
+        .homepage-navbar {
+          background: #edecf515;
+
+          backdrop-filter: blur(5px);
+          -webkit-backdrop-filter: blur(5px);
+        }
+
+        .homepage-navbar-contents {
+          justify-content: space-between;
+
+          padding: 12px 16px;
+        }
+
+        .homepage-navbar-logo-container {
+          gap: 8px;
+          font-size: 13px;
+        }
+
+        .homepage-navbar-logo {
+          width: 38px;
+          height: 38px;
+        }
+
+        .homepage-navbar-logo-name {
+          display: none;
+        }
+
+        .homepage-navbar-links {
+          display: none;
+        }
+
+        .homepage-navbar-actions {
+          position: absolute;
+
+          right: 16px;
+
+          margin-left: auto;
+
+          gap: 14px;
+        }
+
+        .homepage-navbar-student-portal {
+          display: none;
+        }
+
+        .homepage-navbar-search {
+          font-size: 17px;
+        }
+
+        .homepage-navbar-burger {
+          display: flex;
+        }
+
+        /* MAIN CONTENT MOBILE */
+
+        .college-contents {
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .side-bar {
+          width: 100%;
+          min-width: 0;
+          min-height: auto;
+
+          padding: 24px 24px 22px;
+
+          border-right: none;
+          border-bottom: 1px solid rgba(99, 89, 137, 0.19);
+
+          gap: 16px;
+        }
+
+        .side-bar-item {
+          text-align: left;
+          font-size: 12px;
+        }
+
+        .side-bar-item.active {
+          transform: none;
+        }
+
+        .main-content {
+          width: 100%;
+
+          padding: 0 20px 40px;
+        }
+
+        .title {
+          width: 100%;
+
+          margin: 30px 0 34px;
+
+          text-align: left;
+
+          font-size: 40px;
+          line-height: 1.05;
+        }
+
+        .content-section {
+          width: 100%;
+          text-align: left;
+        }
+
+        .grid-layout {
+          grid-template-columns:
+            repeat(
+              2,
+              minmax(0, 1fr)
+            );
+
+          width: 100%;
+          max-width: 500px;
+
+          column-gap: 18px;
+          row-gap: 28px;
+        }
+
+        .card {
+          width: 100%;
+
+          min-height: 285px;
+          max-height: none;
+
+          border-radius: 10px;
+        }
+
+        .card-content {
+          padding: 22px 13px 14px;
+        }
+
+        .card-title {
+          font-size: 17px;
+          line-height: 1.05;
+        }
+
+        .card-description {
+          font-size: 9px;
+          line-height: 1.4;
+        }
+
+        .card-link {
+          margin-top: 9px;
+
+          font-size: 12px;
+        }
+
+        .card-link i {
+          font-size: 11px;
+        }
+
+        .nav-wrapper {
+          margin-top: 34px;
+          margin-bottom: 20px;
+        }
+
+        /*MODAL*/
+     
+      .info-card{
+        position: relative;
+        border: 1px solid #9ca3af58;
+        box-shadow: 1px 5px 16px rgba(128, 128, 128, 0.532);
+        border-radius: 8px;
+        width: 100%;
+        height: 88vh;
+        padding:24px;
+        background-color: white;
+        overflow-y: scroll;
+      }
+      .info-card-contents{
+         display: flex;
+        flex-direction: column;
+        gap: 32px;
+      }
+      .info-title-desc{
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        text-align: justify;
+      }
+
+      .curricula-wrapper{
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .curricula-layout{
+        display: flex;
+        flex-wrap: wrap;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+     
+      .curricula-card{
+        border: solid 1px;
+        padding: 8px;
+        width: 100%;
+        border-radius: 4px;
+        border: 1px solid #9ca3af;
+      }
+      .curricula-card p{
+        font-size: xx-small;
+      }
+      .units{
+        display: flex;
+        flex-direction: row;
+        gap: 8px;
+        align-items: center;
+        font-size: x-large;
+      }
+      .adm-crs-wrapper{
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .admission-req{
+        display: flex;
+        flex-direction: column;
+        height: 340px;
+        width: 100%;
+        border-radius: 4px;
+        border: 1px solid #9ca3af;
+        padding: 8px;
+        overflow-y: scroll;
+      }
+      .admission-req ul{
+        width: auto;
+        margin: 8px;
+        margin-left: 24px;
+      }
+       .course-offerings{
+        width: 100%;
+        height: 340px;
+        border-radius: 4px;
+        border: 1px solid #9ca3af;
+        padding: 8px;
+         overflow-y: scroll;
+      }
+      .course-off-wrapper{
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        align-items: center;
+        justify-content: center;
+        align-items: center;
+      }
+      .course-type h6{
+        background-color:  #9ca3af3d;
+        padding: 2px;
+      }
+      .course{
+        display: flex;
+        flex-direction: column;
+        border-bottom: solid 1px #9ca3af;
+        padding: 4px;
+        font-size: small;
+      }
+      .course-unit{
+        display: flex;
+        flex-direction: row;
+        gap: 2px;
+        font-weight: 700;
+      }
+
+      .x-modal{
+        position: absolute;
+        top: 24px;
+        right:24px;
+        transition: all 0.2s ease-in-out;
+        font-size: 24px;
+        border-radius: 20px;
+        align-items: center;
+        justify-content: center;
+        place-items: center;
+      }
+      .career-prospects{
+        text-align: justify;
+      }
+
+    /*FOOTER*/
+          footer{
+              display:flex;
+              align-items: center;
+              justify-content: center;
+              width: 100%;
+              position: relative;
+              background-color: #0C2659;
+              color:#fafafa;
+              font-size: 14px;
+          }
+          .footer-content{
+              position: relative;
+              padding: 24px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              flex-direction: column;
+              width:100%;
+          }
+          .footer-sections{
+              display: flex;
+              align-items: normal;
+              justify-content: normal;
+              flex-direction: column;
+              gap: 72px;
+              margin: 32px;
+              width:100%;
+          }
+          .ftr-header{
+              font-weight: bolder;
+          }
+          .ftr-plv{
+              display: flex;
+              flex-direction: column;
+              width:100%;
+              text-align: justify;
+          }
+          .ftr-plv-desc{
+              display:flex;
+              flex-direction: column;
+              gap:8px;
+              margin-top: 8px;
+              opacity:90%;
+          }
+          .ftr-ql{
+              display: flex;
+              flex-direction: column;
+              text-align: left;
+          }
+          .ftr-ofcs{
+              display: flex;
+              flex-direction: column;
+              text-align: left; 
+          } 
+          .ftr-cnct{
+              display: flex;
+              flex-direction: column;
+              text-align: left;
+          }
+          .footer-links{
+              display:flex;
+              flex-direction: column;
+              gap:8px;
+              margin-top: 8px;
+          }
+          .footer-link{
+              opacity:80%;
+                text-decoration: none;
+                color:#fafafa;
+          }
+          .footer-link:hover{
+              text-decoration: underline;
+              text-underline-offset: 4px;
+              transition: all;
+              transition-duration: 0.1s;
+              opacity:100%;
+          }
+          .bi-facebook{
+              opacity:75%;
+          }
+          .bi-facebook:hover{
+              opacity:100%;
+          }
+          .ftr-copyright-wcag{
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              flex-direction: column;
+              gap:0px;
+              margin: 32px;
+              width:100%;
+              opacity: 75%;
+              font-size: 14px;
+              text-align: center;
+          }
+          .ftr-wcag{
+              position:absolute;
+              bottom:24px;
+          }
+      }
+
+      /* =========================================================
+         tiny bb devices
+      ========================================================= */
+
+      @media only screen and (max-width: 380px) {
+        .main-content {
+          padding-left: 16px;
+          padding-right: 16px;
+        }
+
+        .grid-layout {
+          column-gap: 14px;
+          row-gap: 24px;
+        }
+
+        .card {
+          min-height: 255px;
+          border-radius: 9px;
+        }
+
+        .card-content {
+          padding: 19px 11px 12px;
+        }
+
+        .card-title {
+          font-size: 15px;
+        }
+
+        .card-description {
+          font-size: 8px;
+        }
+
+        .card-link {
+          font-size: 12px;
+        }
+
+        .title {
+          font-size: 36px;
+        }
+           /*FOOTER*/
+                footer{
+                    display:flex;
+                    align-items: center;
+                    justify-content: center;
+                    width: 100%;
+                    position: relative;
+                    background-color: #0C2659;
+                    color:#fafafa;
+                    font-size: 14px;
+                }
+                .footer-content{
+                    position: relative;
+                    padding: 24px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    flex-direction: column;
+                    width:100%;
+                }
+                .footer-sections{
+                    display: flex;
+                    align-items: normal;
+                    justify-content: normal;
+                    flex-direction: column;
+                    gap: 72px;
+                    margin: 32px;
+                    width:100%;
+                }
+                .ftr-header{
+                    font-weight: bolder;
+                }
+                .ftr-plv{
+                    display: flex;
+                    flex-direction: column;
+                    width:100%;
+                    text-align: justify;
+                }
+                .ftr-plv-desc{
+                    display:flex;
+                    flex-direction: column;
+                    gap:8px;
+                    margin-top: 8px;
+                    opacity:90%;
+                }
+                .ftr-ql{
+                    display: flex;
+                    flex-direction: column;
+                    text-align: left;
+                }
+                .ftr-ofcs{
+                    display: flex;
+                    flex-direction: column;
+                    text-align: left; 
+                } 
+                .ftr-cnct{
+                    display: flex;
+                    flex-direction: column;
+                    text-align: left;
+                }
+                .footer-links{
+                    display:flex;
+                    flex-direction: column;
+                    gap:8px;
+                    margin-top: 8px;
+                    text-decoration: none;
+                }
+                .footer-link{
+                    opacity:80%;
+                     text-decoration: none;
+                     color:#fafafa;
+                }
+                .footer-link:hover{
+                    text-decoration: underline;
+                    text-underline-offset: 4px;
+                    transition: all;
+                    transition-duration: 0.1s;
+                    opacity:100%;
+                }
+                .bi-facebook{
+                    opacity:75%;
+                }
+                .bi-facebook:hover{
+                    opacity:100%;
+                }
+                .ftr-copyright-wcag{
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    flex-direction: column;
+                    gap:0px;
+                    margin: 32px;
+                    width:100%;
+                    opacity: 75%;
+                    font-size: 14px;
+                    text-align: center;
+                }
+                .ftr-wcag{
+                    position:absolute;
+                    bottom:24px;
+                }
+      }
+
+      /* Requested interactive section refinements */
+      body.modal-open {
+        overflow: hidden;
+      }
+      .modal[aria-hidden="true"] {
+        display: none;
+      }
+      .x-modal {
+        z-index: 2;
+        width: 40px;
+        height: 40px;
+        border: 0;
+        background: transparent;
+        color: #0c2659;
+      }
+      .x-modal:hover,
+      .x-modal:focus-visible {
+        background: rgba(12, 38, 89, 0.08);
+      }
+      .modal-apply-link {
+        display: inline-flex;
+        align-items: center;
+        align-self: flex-start;
+        padding: 10px 18px;
+        border-radius: 4px;
+        background: #0c2659;
+        color: #fff;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .success-story-card {
+        width: 100%;
+        max-width: 100%;
+        min-height: 564px;
+        overflow: hidden;
+      }
+      .alumni-pic {
+        flex: 0 0 38%;
+        min-height: 420px;
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+      }
+      .alumni-controls {
+        display: flex;
+        justify-content: flex-end;
+        width: 100%;
+        max-width: 1050px;
+        margin: 36px auto 18px;
+      }
+      .alumni-btn-layout {
+        max-width: 100%;
+        margin: 0 auto;
+        padding: 0;
+        justify-content: stretch;
+      }
+      .alumni-btn {
+        width: 100%;
+        padding: 0;
+        overflow: hidden;
+        text-align: left;
+      }
+      .alumni-btn:hover,
+      .alumni-btn:focus-visible,
+      .alumni-btn[aria-pressed="true"] {
+        
+        box-shadow: 0 8px 18px rgba(12, 38, 89, 0.2);
+        transition: all 0.2s ease-in-out;
+      }
+      .alumni-info-container {
+        flex: 1;
+        min-width: 0;
+        padding: 16px 20px 16px 0;
+      }
+      .alumni-info-container h2 {
+        font-size: 20px;
+        line-height: 1.2;
+      }
+      .alumni-btn-pic {
+        flex: 0 0 20%;
+      }
+
+      @media only screen and (max-width: 767px) {
+        .modal {
+          padding: 16px;
+        }
+        .success-story-wrapper {
+          margin: 0;
+        }
+        .success-story-card {
+          flex-direction: column;
+          min-height: 0;
+        }
+        .alumni-pic {
+          flex-basis: auto;
+          width: 100%;
+          min-height: 280px;
+        }
+        .success-story {
+          gap: 16px;
+          padding: 20px;
+        }
+        .success-story p {
+          text-indent: 0;
+        }
+        .alumni-controls {
+          margin-top: 28px;
+        }
+        .sort-alumni {
+          width: 100%;
+        }
+        .alumni-btn {
+          height: auto;
+          min-height: 140px;
+          gap: 14px;
+        }
+        .alumni-btn-pic {
+          flex-basis: 34%;
+          min-height: 140px;
+        }
+        .alumni-info-container {
+          padding: 12px 12px 12px 0;
+        }
+        .alumni-info-container h2 {
+          font-size: 16px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+
+    <!-- =======================================================
+         NAVBAR
+    ======================================================== -->
+
+  <header class="homepage-navbar">
+
+    <div class="homepage-navbar-contents">
+
+      <a
+        href="/src/pages/index.html"
+        class="homepage-navbar-logo-container"
+        aria-label="Pamantasan ng Lungsod ng Valenzuela"
+      >
+
+        <div class="homepage-navbar-logo"></div>
+
+        <div class="homepage-navbar-logo-name">
+          <span>Pamantasan ng Lungsod</span>
+          <span>ng Valenzuela</span>
+        </div>
+
+      </a>
+
+
+      <nav
+        class="homepage-navbar-links"
+        aria-label="Main navigation"
+      >
+
+        <!-- ABOUT -->
+
+        <div
+          class="homepage-navbar-item homepage-navbar-dropdown-parent"
+        >
+
+          <span>
+            About
+            <i class="bi bi-chevron-down"></i>
+          </span>
+
+          <div class="homepage-navbar-dropdown">
+
+            <a
+              href="/src/pages/about us/abt-university-history.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              University History
+            </a>
+
+            <a
+              href="/src/pages/about us/abt-mission-vision-corevalues.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              Vision, Mission, and Core Values
+            </a>
+
+            <a
+              href="/src/pages/about us/abt-university-administration.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              University Administration
+            </a>
+
+            <a
+              href="/src/pages/about us/abt-campus-facilities.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              Campus Facilities
+            </a>
+
+            <a
+              href="/src/pages/about us/abt-accreditation-and-recognition.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              Accreditations and Recognitions
+            </a>
+
+          </div>
+
+        </div>
+
+
+        <!-- ACADEMICS -->
+
+        <div
+          class="homepage-navbar-item homepage-navbar-dropdown-parent"
+        >
+
+          <span>
+            Academics
+            <i class="bi bi-chevron-down"></i>
+          </span>
+
+          <div class="homepage-navbar-dropdown">
+
+            <a
+              href="/src/pages/academics/academics-colleges.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              Colleges
+            </a>
+
+            <a
+              href="/src/pages/academics/academics-faculty-directory.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              Faculty Directory
+            </a>
+
+            <a
+              href="/src/pages/academics/academics-academic-calendar.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              Academic Calendar
+            </a>
+
+            <a
+              href="/src/pages/academics/academics-libraries-resources.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              Libraries &amp; Resources
+            </a>
+
+          </div>
+
+        </div>
+
+
+        <a href="/src/pages/admissions/admissions.html" class="homepage-navbar-item">
+          Admissions
+        </a>
+
+        <a href="/src/pages/studentservices/student-services.html" class="homepage-navbar-item">
+          Student Services
+        </a>
+
+        <a href="/src/pages/research/research.html" class="homepage-navbar-item">
+          Research
+        </a>
+
+        <a href="/src/pages/contact/contact.html" class="homepage-navbar-item">
+          Contact
+        </a>
+
+        <a href="/src/pages/newsandevents/news-and-events.html" class="homepage-navbar-item">
+          News &amp; Events
+        </a>
+
+      </nav>
+
+
+      <!-- NAVBAR ACTIONS -->
+
+      <div class="homepage-navbar-actions">
+
+        <a
+          href="#"
+          class="homepage-navbar-student-portal"
+        >
+          STUDENT PORTAL
+        </a>
+
+        <button
+          class="homepage-navbar-search"
+          type="button"
+          aria-label="Search"
+        >
+          <i class="bi bi-search"></i>
+        </button>
+           <section class="search-panel" id="searchPanel" aria-hidden="true">
+          <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Site search">
+            <div class="search-field">
+              <input id="siteSearchInput" type="search" placeholder="Type to search..." autocomplete="off" />
+              <button id="searchAction" type="button" aria-label="Search">
+                <i class="bi bi-search"></i>
+              </button>
+            </div>
+            <p class="search-caption" id="searchCaption">Frequently Searched for</p>
+            <ul class="search-results" id="searchResults"></ul>
+          </div>
+        </section>
+
+        <button
+          class="homepage-navbar-burger"
+          type="button"
+          onclick="toggleHomepageMobileNavigation()"
+          aria-label="Open navigation menu"
+          aria-controls="homepageMobileNavigation"
+          aria-expanded="false"
+        >
+          <i class="bi bi-list"></i>
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- MOBILE NAVIGATION -->
+
+    <nav
+      id="homepageMobileNavigation"
+      class="homepage-mobile-navigation"
+      aria-label="Mobile navigation"
+    >
+
+      <div class="homepage-mobile-navigation-items">
+
+        <a
+          href="#"
+          class="homepage-mobile-navigation-item"
+        >
+          About
+        </a>
+
+        <a
+          href="/src/pages/about us/abt-university-history.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          University History
+        </a>
+
+        <a
+          href="/src/pages/about us/abt-mission-vision-corevalues.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          Vision, Mission, and Core Values
+        </a>
+
+        <a
+          href="/src/pages/about us/abt-campus-facilities.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          Campus Facilities
+        </a>
+
+        <a
+          href="/src/pages/about us/abt-accreditation-and-recognition.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          Accreditations and Recognitions
+        </a>
+
+        <a
+          href="#"
+          class="homepage-mobile-navigation-item"
+        >
+          Academics
+        </a>
+
+        <a
+          href="/src/pages/academics/academics-colleges.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          Colleges
+        </a>
+
+        <a
+          href="/src/pages/academics/academics-faculty-directory.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          Faculty Directory
+        </a>
+
+        <a
+          href="/src/pages/academics/academics-academic-calendar.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          Academic Calendar
+        </a>
+
+        <a
+          href="/src/pages/academics/academics-libraries-resources.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          Libraries &amp; Resources
+        </a>
+
+        <a
+          href="/src/pages/admissions/admissions.html"
+          class="homepage-mobile-navigation-item"
+        >
+          Admissions
+        </a>
+
+        <a
+          href="/src/pages/studentservices/student-services.html"
+          class="homepage-mobile-navigation-item"
+        >
+          Student Services
+        </a>
+
+        <!--STUDENT PORTAL LINK NEEDED-->
+        <a
+          href="#"
+          class="homepage-mobile-navigation-item"
+        >
+          Student Portal
+        </a>
+
+        <a
+          href="/src/pages/research/research.html"
+          class="homepage-mobile-navigation-item"
+        >
+          Research
+        </a>
+
+        <a
+          href="/src/pages/contact/contact.html"
+          class="homepage-mobile-navigation-item"
+        >
+          Contact
+        </a>
+
+        <a
+          href="/src/pages/newsandevents/news-and-events.html"
+          class="homepage-mobile-navigation-item"
+        >
+          News
+        </a>
+
+      </div>
+
+    </nav>
+
+  </header>
+    <!--========================================================
+         CONTENT
+    =========================================================-->
+    <section class="college">
+
+      <div class="college-contents">
+
+        <aside class="side-bar">
+
+          <button
+            type="button"
+            class="side-bar-item active"
+            data-section="colleges"
+          >
+            Colleges & Departments
+          </button>
+
+          <button
+            type="button"
+            class="side-bar-item"
+            data-section="bachelorPrograms"
+          >
+            Bachelor & Associate Programs
+          </button>
+
+          <button
+            type="button"
+            class="side-bar-item"
+            data-section="graduateStudies"
+          >
+            Graduate Studies &amp; Special Programs
+          </button>
+
+          <button
+            type="button"
+            class="side-bar-item"
+            data-section="academicDirectives"
+          >
+            Academic Directives
+          </button>
+
+          <button
+            type="button"
+            class="side-bar-item"
+            data-section="nonAcademicDirectives"
+          >
+            Non-Academic Directives &amp; Student Discipline
+          </button>
+
+           <button
+            type="button"
+            class="side-bar-item"
+            data-section="success-stories"
+          >
+            Alumni Success Stories
+          </button>
+
+        </aside>
+
+        <main class="main-content">
+
+          <section
+            id="colleges"
+            class="content-section active-section"
+            aria-hidden="false"
+          >
+
+            <h1 class="title">
+              Colleges
+            </h1>
+
+            <div class="ac-rec-container">
+
+              <div
+                id="collegePages"
+                class="dynamic-pagination-pages"
+              ></div>
+
+            </div>
+
+            <div
+              class="nav-wrapper"
+              data-pagination="colleges"
+            >
+
+              <button
+                type="button"
+                class="pagination-arrow pagination-prev"
+                aria-label="Previous colleges page"
+              >
+                <i class="bi bi-chevron-left"></i>
+              </button>
+
+              <div class="dot-pagination"></div>
+
+              <button
+                type="button"
+                class="pagination-arrow pagination-next"
+                aria-label="Next colleges page"
+              >
+                <i class="bi bi-chevron-right"></i>
+              </button>
+
+            </div>
+
+          </section>
+
+          <section
+            id="bachelorPrograms"
+            class="content-section"
+            aria-hidden="true"
+          >
+
+            <h1 class="title">
+              Bachelor &amp; Associate Programs
+            </h1>
+
+            <div class="ac-rec-container">
+              <div
+                id="bachelorProgramsPages"
+                class="dynamic-pagination-pages"
+              ></div>
+            </div>
+
+            <div
+              class="nav-wrapper"
+              data-pagination="bachelorPrograms"
+            >
+              <button
+                type="button"
+                class="pagination-arrow pagination-prev"
+                aria-label="Previous Bachelor and Associate Programs page"
+              >
+                <i class="bi bi-chevron-left"></i>
+              </button>
+
+              <div class="dot-pagination"></div>
+
+              <button
+                type="button"
+                class="pagination-arrow pagination-next"
+                aria-label="Next Bachelor and Associate Programs page"
+              >
+                <i class="bi bi-chevron-right"></i>
+              </button>
+            </div>
+
+          </section>
+
+          <section
+            id="graduateStudies"
+            class="content-section"
+            aria-hidden="true"
+          >
+
+            <h1 class="title">
+              Graduate Studies &amp; Special Programs
+            </h1>
+
+            <div class="ac-rec-container">
+
+              <div
+                id="graduateStudiesPages"
+                class="dynamic-pagination-pages"
+              ></div>
+
+            </div>
+
+            <div
+              class="nav-wrapper"
+              data-pagination="graduateStudies"
+            >
+
+              <button
+                type="button"
+                class="pagination-arrow pagination-prev"
+                aria-label="Previous Graduate Studies page"
+              >
+                <i class="bi bi-chevron-left"></i>
+              </button>
+
+              <div class="dot-pagination"></div>
+
+              <button
+                type="button"
+                class="pagination-arrow pagination-next"
+                aria-label="Next Graduate Studies page"
+              >
+                <i class="bi bi-chevron-right"></i>
+              </button>
+
+            </div>
+
+          </section>
+
+          <section
+            id="academicDirectives"
+            class="content-section"
+            aria-hidden="true"
+          >
+
+            <h1 class="title">
+              Academic Directives
+            </h1>
+
+            <div class="ac-rec-container">
+
+              <div
+                id="academicDirectivesPages"
+                class="dynamic-pagination-pages"
+              ></div>
+
+            </div>
+
+            <div
+              class="nav-wrapper"
+              data-pagination="academicDirectives"
+            >
+
+              <button
+                type="button"
+                class="pagination-arrow pagination-prev"
+                aria-label="Previous Academic Directives page"
+              >
+                <i class="bi bi-chevron-left"></i>
+              </button>
+
+              <div class="dot-pagination"></div>
+
+              <button
+                type="button"
+                class="pagination-arrow pagination-next"
+                aria-label="Next Academic Directives page"
+              >
+                <i class="bi bi-chevron-right"></i>
+              </button>
+
+            </div>
+
+          </section>
+
+          <section
+            id="nonAcademicDirectives"
+            class="content-section"
+            aria-hidden="true"
+          >
+
+            <h1 class="title">
+              Non-Academic Directives &amp; Student Discipline
+            </h1>
+
+            <div class="ac-rec-container">
+
+              <div
+                id="nonAcademicDirectivesPages"
+                class="dynamic-pagination-pages"
+              ></div>
+
+            </div>
+
+            <div
+              class="nav-wrapper"
+              data-pagination="nonAcademicDirectives"
+            >
+
+              <button
+                type="button"
+                class="pagination-arrow pagination-prev"
+                aria-label="Previous Non-Academic Directives page"
+              >
+                <i class="bi bi-chevron-left"></i>
+              </button>
+
+              <div class="dot-pagination"></div>
+
+              <button
+                type="button"
+                class="pagination-arrow pagination-next"
+                aria-label="Next Non-Academic Directives page"
+              >
+                <i class="bi bi-chevron-right"></i>
+              </button>
+
+            </div>
+
+          </section>
+
+          <!--ALUMNI SUCCESS STORIES-->
+           <section
+            id="success-stories"
+            class="content-section"
+            aria-hidden="true"
+          >
+
+            <h1 class="title">
+              Alumni Success Stories
+            </h1>
+
+            <div class="ac-rec-container">
+              <div class="success-story-wrapper">
+                <div class="success-story-card">
+                  <div class="alumni-pic" id="featuredAlumniPicture" role="img"></div>
+                  <div class="success-story">
+                    <div class="alumni-name-program">
+                      <h2 id="featuredAlumniName"></h2>
+                      <h4 id="featuredAlumniProgram" style="color: #b87902;"></h4>
+                    </div>
+                    <h3 id="featuredAlumniHeadline"></h3>
+                    <h3 id="featuredAlumniQuote"></h3>
+                    <p class="alumni-story" id="featuredAlumniStory"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="alumni-controls">
+              <select class="sort-alumni" id="alumniSort" aria-label="Sort alumni stories">
+                <option value="newest">Sort by Newest</option>
+                <option value="oldest">Sort by Oldest</option>
+                <option value="a-z">Sort A-Z</option>
+                <option value="z-a">Sort Z-A</option>
+              </select>
+            </div>
+
+            <div class="alumni-btn-layout" id="alumniList"></div>
+
+             <div
+              class="nav-wrapper"
+              data-alumni-pagination
+            >
+
+              <button
+                type="button"
+                class="pagination-arrow pagination-prev"
+                id="alumniPrevious"
+                aria-label="Previous alumni stories"
+              >
+                <i class="bi bi-chevron-left"></i>
+              </button>
+
+              <div class="dot-pagination" id="alumniDots"></div>
+
+              <button
+                type="button"
+                class="pagination-arrow pagination-next"
+                id="alumniNext"
+                aria-label="Next alumni stories"
+              >
+                <i class="bi bi-chevron-right"></i>
+              </button>
+
+            </div>
+
+
+          </section>
+
+        </main>
+
+      </div>
+    </section>
+
+    
+    <!-- =======================================================
+        PROGRAM MODAL
+    ======================================================== -->
+      <div class="modal" id="programModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+        <button type="button" class="bi bi-x-lg x-modal" aria-label="Close program details"></button>
+        <div class="info-card" tabindex="-1">
+          <div class="info-card-contents">
+
+            <!--TITLE AND DESC-->
+            <div class="info-title-desc">
+              <h3 style="text-transform: uppercase;">BACHELOR OF SCIENCE IN COMPUTER SCIENCE</h3>
+              <p>This is a short course description. Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae pellentesque sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo eu aenean sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas. Iaculis massa nisl malesuada lacinia integer nunc posuere. </p>
+            </div>
+
+            <!--PROGRAM CURRICULA-->
+            <div class="curricula-wrapper">
+              <h4>Program Curricula | <span>72</span> units in total</h4>
+              
+              <div class="curricula-layout">
+
+                <!--Curricula card-->
+                <div class="curricula-card">
+
+                  <p class="curricula-title">GE COURSES</p>
+
+                  <div class="units">
+                    <h1>21</h1>
+                    <h6>units</h6>
+                  </div>
+
+                </div>
+
+                  <!--Curricula card-->
+                <div class="curricula-card">
+
+                  <p class="curricula-title">CORE COURSES</p>
+
+                  <div class="units">
+                    <h1>9</h1>
+                    <h6>units</h6>
+                  </div>
+
+                </div>
+
+                  <!--Curricula card-->
+                <div class="curricula-card">
+
+                  <p class="curricula-title">ELECTIVE COURSES</p>
+
+                  <div class="units">
+                    <h1>12</h1>
+                    <h6>units</h6>
+                  </div>
+
+                </div>
+
+                  <!--Curricula card-->
+                <div class="curricula-card">
+
+                  <p class="curricula-title">PE COURSES</p>
+
+                  <div class="units">
+                    <h1>3</h1>
+                    <h6>units</h6>
+                  </div>
+
+                </div>
+                  <!--Curricula card-->
+                <div class="curricula-card">
+
+                  <p class="curricula-title">NSTP COURSES</p>
+
+                  <div class="units">
+                    <h1>27</h1>
+                    <h6>units</h6>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+            
+
+            <!--ADMISSION REQUIREMENTS & COURSE OFFERINGS-->
+            <div class="adm-crs-wrapper">
+              <div class="admission-req">
+                <h4>Admission Requirements</h4>
+
+                <ul>
+                  <li>Must have a Senior High school diploma</li>
+                  <li>Consectetur adipiscing elit. Quisque faucibus ex sapien vitae</li>
+                  <li>Consectetur adipiscing elit. Quisque faucibus ex sapien vitae</li>
+                  <li>Lorem ipsum dolor sit amet.</li>
+                </ul>
+
+              </div>
+
+              <div class="course-offerings">
+                <h4>Course Offerings</h4>
+
+                <div class="course-off-wrapper">
+                  <div class="course-type-wrapper">
+                    <div class="course-type">
+                      <h6>GE COURSES</h6>
+
+                      <div class="course">
+                        <p class="course-name">Discrete Structures in Computer Organization & in Computer Architecture</p>
+                        <p class="course-unit"><span>3</span>units</p>
+                      </div>
+                      <div class="course">
+                        <p class="course-name">Discrete Structures in Computer Organization & in Computer Architecture</p>
+                        <p class="course-unit"><span>3</span>units</p>
+                      </div>
+                      <div class="course">
+                        <p class="course-name">Discrete Structures in Computer Organization</p>
+                        <p class="course-unit"><span>3</span>units</p>
+                      </div>
+                      <div class="course">
+                        <p class="course-name">Discrete Structures in Computer Organization & in Computer Architecture</p>
+                        <p class="course-unit"><span>3</span>units</p>
+                      </div>
+                    </div>
+
+                    <div class="course-type">
+                     <h6>GE COURSES</h6>
+
+                     <div class="course">
+                      <p class="course-name">Discrete Structures in Computer Organization & in Computer Architecture</p>
+                      <p class="course-unit"><span>3</span>units</p>
+                     </div>
+                    </div>
+
+                    <div class="course-type">
+                       <h6>GE COURSES</h6>
+
+                     <div class="course">
+                      <p class="course-name">Discrete Structures in Computer Organization & in Computer Architecture</p>
+                      <p class="course-unit"><span>3</span>units</p>
+                     </div>
+                    </div>
+                    
+
+                  </div>
+                 
+
+                </div>
+
+               
+
+              </div>
+            </div>
+           
+            <div class="career-prospects">
+              <h4>Career Prospects</h4>
+              <p>Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae pellentesque sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo eu aenean sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas. Iaculis massa nisl malesuada lacinia integer nunc posuere.</p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    <!-- =======================================================
+        END OF CODE FOR MODAL
+    ======================================================== -->
+
+    <!--FOOTER-->
+    <footer id="footer">
+        <div class="footer-content">
+            <div class="footer-sections">
+                <div class="ftr-plv">
+                    <p class="ftr-header">PLV</p>
+                    <p class="ftr-plv-desc">Pamantasan ng Lungsod ng Valenzuela is an institution of the City Government of Valenzuela, established to provide accessible, quality higher education to its residents.</p>
+                </div>
+                <div class="ftr-ql">
+                    <p class="ftr-header">QUICK LINKS</p>
+                    <div class="footer-links">
+                        <a href="/src/pages/admissions/admissions.html" class="footer-link">Admissions</a>
+                        <a href="" class="footer-link">Student Portal</a>
+                        <a href="/src/pages/academics/academics-academic-calendar.html" class="footer-link">Academic Calendar</a>
+                        <a href="/src/pages/studentservices/student-services.html" class="footer-link">Student Handbook</a>
+                    </div>  
+                </div>
+                <div class="ftr-ofcs">
+                    <p class="ftr-header">OFFICES</p>
+                    <div class="footer-links">
+                        <a href="/src/pages/academics/academics-faculty-directory.html" class="footer-link">Faculty</a>
+                        <a href="/src/pages/academics/academics-libraries-resources.html" class="footer-link">Library</a>
+                        <a href="/src/pages/studentservices/student-services.html" class="footer-link">Career Services</a>
+                    </div>
+                </div>
+                <div class="ftr-cnct">
+                    <p class="ftr-header">CONNECT</p>
+                    <div class="footer-links">
+                        <a href="/src/pages/contact/contact.html" class="footer-link">Office Directory</a>
+                        <i class="bi bi-facebook"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="ftr-copyright-wcag">
+                <p>© 2026 Pamantasan ng Lungsod ng Valenzuela City Government of Valenzuela</p>
+                <p class="ftr-wcag">WCAG 2.1.AA Data Privacy Act (RA 1017) compliant</p>
+            </div>
+           
+        </div>
+    </footer>
+
+    <script>
+      /* =======================================================
+         CMS CARD DATA
+      ======================================================== */
+
+      const pageData = {
+
+        bachelorPrograms: [
+          {
+            id: "bachelor-computer-science",
+            image: "https://plus.unsplash.com/premium_photo-1669652639337-c513cc42ead6?q=80&w=687&auto=format&fit=crop",
+            title: "Bachelor of Science in Computer Science",
+            desc: "Build strong foundations in software development, algorithms, data, and intelligent systems.",
+            linkText: "Apply Now",
+            link: "#"
+          },
+          {
+            id: "bachelor-information-technology",
+            image: "",
+            title: "Bachelor of Science in Information Technology",
+            desc: "Prepare for careers in systems development, networking, cybersecurity, and IT operations.",
+            linkText: "Apply Now",
+            link: "#"
+          },
+          {
+            id: "bachelor-business-administration",
+            image: "",
+            title: "Bachelor of Science in Business Administration",
+            desc: "Develop practical leadership, entrepreneurship, marketing, and management skills.",
+            linkText: "Apply Now",
+            link: "#"
+          },
+          {
+            id: "bachelor-accountancy",
+            image: "",
+            title: "Bachelor of Science in Accountancy",
+            desc: "Gain the accounting, auditing, taxation, and financial reporting skills needed in professional practice.",
+            linkText: "Apply Now",
+            link: "#"
+          },
+          {
+            id: "bachelor-education",
+            image: "",
+            title: "Bachelor of Secondary Education",
+            desc: "Learn evidence-based teaching practices and prepare to guide diverse secondary learners.",
+            linkText: "Apply Now",
+            link: "#"
+          },
+          {
+            id: "associate-computer-technology",
+            image: "",
+            title: "Associate in Computer Technology",
+            desc: "Complete a focused pathway in programming, computer systems, and technical support.",
+            linkText: "Apply Now",
+            link: "#"
+          }
+        ],
+
+        /*View Programs = link to the college/department page -> college-page.html*/
+        colleges: [
+          {
+            id: "college-1",
+            image: "https://plus.unsplash.com/premium_photo-1669652639337-c513cc42ead6?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+            title: "College of Computer Studies",
+            desc: "BSIT, BSCS, and Information Systems tracks built around real-city government systems work.",
+            linkText: "View Programs",
+            link: "/src/pages/academics/colleges/college-page.html"
+          },
+          {
+            id: "college-2",
+            image: "",
+            title: "College Title",
+            desc: "Short description here",
+            linkText: "View Programs",
+            link: "/src/pages/academics/colleges/college-page.html"
+          },
+          {
+            id: "college-3",
+            image: "",
+            title: "College Title",
+            desc: "Short description here",
+            linkText: "View Programs",
+            link: "/src/pages/academics/colleges/college-page.html"
+          },
+          {
+            id: "college-4",
+            image: "",
+            title: "College Title",
+            desc: "Short description here",
+            linkText: "View Programs",
+            link: "/src/pages/academics/colleges/college-page.html"
+          },
+          {
+            id: "college-5",
+            image: "",
+            title: "College Title",
+            desc: "Short description here",
+            linkText: "View Programs",
+            link: "/src/pages/academics/colleges/college-page.html"
+          },
+          {
+            id: "college-6",
+            image: "",
+            title: "College Title",
+            desc: "Short description here",
+            linkText: "View Programs",
+            link: "/src/pages/academics/colleges/college-page.html"
+          }
+        ],
+
+        graduateStudies: [
+          {
+            id: "graduate-1",
+            image: "",
+            title: "Graduate study title",
+            desc: "Short description here",
+            linkText: "View Programs",
+            link: "/src/pages/academics/colleges/college-page.html"
+          },
+          {
+            id: "graduate-2",
+            image: "",
+            title: "Graduate study title",
+            desc: "Short description here",
+            linkText: "View Programs",
+            link: "/src/pages/academics/colleges/college-page.html"
+          },
+          {
+            id: "graduate-3",
+            image: "",
+            title: "Graduate study title",
+            desc: "Short description here",
+            linkText: "View Programs",
+            link: "/src/pages/academics/colleges/college-page.html"
+          },
+          {
+            id: "graduate-4",
+            image: "",
+            title: "Graduate study title",
+            desc: "Short description here",
+            linkText: "View Programs",
+            link: "/src/pages/academics/colleges/college-page.html"
+          },
+          {
+            id: "graduate-5",
+            image: "",
+            title: "Graduate study title",
+            desc: "Short description here",
+            linkText: "View Programs",
+            link: "/src/pages/academics/colleges/college-page.html"
+          },
+          {
+            id: "graduate-6",
+            image: "",
+            title: "Graduate study title",
+            desc: "Short description here",
+            linkText: "View Programs",
+            link: "/src/pages/academics/colleges/college-page.html"
+          }
+        ],
+
+        academicDirectives: [
+          {
+            id: "academic-directive-1",
+            image: "",
+            title: "Academic Directive title",
+            desc: "Short description here",
+            linkText: "View Programs",
+            link: "/src/pages/academics/colleges/college-page.html"
+          },
+          {
+            id: "academic-directive-2",
+            image: "",
+            title: "Academic Directive title",
+            desc: "Short description here",
+            linkText: "View Programs",
+            link: "/src/pages/academics/colleges/college-page.html"
+          },
+          {
+            id: "academic-directive-3",
+            image: "",
+            title: "Academic Directive title",
+            desc: "Short description here",
+            linkText: "View Programs",
+            link: "/src/pages/academics/colleges/college-page.html"
+          },
+          {
+            id: "academic-directive-4",
+            image: "",
+           title: "Academic Directive title",
+            desc: "Short description here",
+            linkText: "View Programs",
+            link: "/src/pages/academics/colleges/college-page.html"
+          },
+          {
+            id: "academic-directive-5",
+            image: "",
+            title: "Academic Directive title",
+            desc: "Short description here",
+            linkText: "View Programs",
+            link: "/src/pages/academics/colleges/college-page.html"
+          },
+          {
+            id: "academic-directive-6",
+            image: "",
+            title: "Academic Directive title",
+            desc: "Short description here",
+            linkText: "View Programs",
+            link: "/src/pages/academics/colleges/college-page.html"
+          }
+        ],
+
+        nonAcademicDirectives: [
+          {
+            id: "non-academic-directive-1",
+            image: "",
+            title: "Non-Academic directive title",
+            desc: "Short description here",
+            linkText: "View Programs",
+            link: "/src/pages/academics/colleges/college-page.html"
+          },
+          {
+            id: "non-academic-directive-2",
+            image: "",
+            title: "Non-Academic directive title",
+            desc: "Short description here",
+            linkText: "View Programs",
+            link: "/src/pages/academics/colleges/college-page.html"
+          },
+          {
+            id: "non-academic-directive-3",
+            image: "",
+            title: "Non-Academic directive title",
+            desc: "Short description here",
+            linkText: "View Programs",
+            link: "/src/pages/academics/colleges/college-page.html"
+          },
+          {
+            id: "non-academic-directive-4",
+            image: "",
+            title: "Non-Academic directive title",
+            desc: "Short description here",
+            linkText: "View Programs",
+            link: "/src/pages/academics/colleges/college-page.html"
+          },
+          {
+            id: "non-academic-directive-5",
+            image: "",
+            title: "Non-Academic directive title",
+            desc: "Short description here",
+            linkText: "View Programs",
+            link: "/src/pages/academics/colleges/college-page.html"
+          },
+          {
+            id: "non-academic-directive-6",
+            image: "",
+            title: "Non-Academic directive title",
+            desc: "Short description here",
+            linkText: "View Programs",
+            link: "/src/pages/academics/colleges/college-page.html"
+          }
+        ]
+
+      };
+
+      const cardsLimit = 6;
+      const modalSections = new Set([
+        "bachelorPrograms",
+        "graduateStudies",
+        "academicDirectives",
+        "nonAcademicDirectives"
+      ]);
+
+     
+      function getCardDetails(item) {
+        const defaults = {
+          title: item.title,
+          description: item.desc,
+          totalUnits: 72,
+          curricula: [
+            { title: "GENERAL EDUCATION", units: 21 },
+            { title: "CORE COURSES", units: 27 },
+            { title: "ELECTIVE COURSES", units: 12 },
+            { title: "PE COURSES", units: 6 },
+            { title: "NSTP COURSES", units: 6 }
+          ],
+          requirements: [
+            "Completed application form",
+            "Senior High School diploma or equivalent credential",
+            "Official academic records",
+            "Other documents required by the Admissions Office"
+          ],
+          courseOfferings: [
+            { group: "FOUNDATION COURSES", name: `Introduction to ${item.title}`, units: 3 },
+            { group: "CORE COURSES", name: `${item.title} Principles and Practice`, units: 3 },
+            { group: "ELECTIVE COURSES", name: "Professional Elective", units: 3 }
+          ],
+          careerProspects: `Graduates and participants can apply the knowledge and competencies developed through ${item.title} in relevant professional, public-service, and community settings.`
+        };
+
+        return { ...defaults, ...(item.details || {}) };
+      }
+
+      const alumniData = [
+        {
+          id: "alumni-1",
+          name: "Juan Dela Cruz",
+          program: "Bachelor of Science in Computer Science",
+          headline:"Lore m ipsum dolor sit amet",
+          quote: "Lorem Ipsum Dolor Sit Amet.",
+          story: "Juan began as a student Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae pellentesque sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo eu aenean sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas. Iaculis massa nisl malesuada lacinia integer nunc posuere. ",
+          image: "https://media.istockphoto.com/id/1519543425/photo/convocation-ceremony-asian-dean-hand-over-graduation-university-student-graduation-scroll-on.webp?a=1&b=1&s=612x612&w=0&k=20&c=OyBFdibR-mO6pG1M6PmTPBC3hRkOUKt7zQzOWFAd7l0=",
+          publishedAt: "2026-05-18"
+        },
+        {
+          id: "alumni-2",
+            name: "Juan Dela Cruz",
+          program: "Bachelor of Science in Computer Science",
+          headline:"Lore m ipsum dolor sit amet",
+          quote: "Lorem Ipsum Dolor Sit Amet.",
+          story: "Juan began as a student Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae pellentesque sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo eu aenean sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas. Iaculis massa nisl malesuada lacinia integer nunc posuere. ",
+          image: "https://media.istockphoto.com/id/1519543425/photo/convocation-ceremony-asian-dean-hand-over-graduation-university-student-graduation-scroll-on.webp?a=1&b=1&s=612x612&w=0&k=20&c=OyBFdibR-mO6pG1M6PmTPBC3hRkOUKt7zQzOWFAd7l0=",
+          publishedAt: "2026-03-09"
+        },
+        {
+          id: "alumni-3",
+           name: "Juan Dela Cruz",
+          program: "Bachelor of Science in Computer Science",
+          headline:"Lore m ipsum dolor sit amet",
+          quote: "Lorem Ipsum Dolor Sit Amet.",
+          story: "Juan began as a student Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae pellentesque sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo eu aenean sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas. Iaculis massa nisl malesuada lacinia integer nunc posuere. ",
+          image: "https://media.istockphoto.com/id/1519543425/photo/convocation-ceremony-asian-dean-hand-over-graduation-university-student-graduation-scroll-on.webp?a=1&b=1&s=612x612&w=0&k=20&c=OyBFdibR-mO6pG1M6PmTPBC3hRkOUKt7zQzOWFAd7l0=",
+          publishedAt: "2025-12-14"
+        },
+        {
+          id: "alumni-4",
+          name: "Juan Dela Cruz",
+          program: "Bachelor of Science in Computer Science",
+          headline:"Lore m ipsum dolor sit amet",
+          quote: "Lorem Ipsum Dolor Sit Amet.",
+          story: "Juan began as a student Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae pellentesque sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo eu aenean sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas. Iaculis massa nisl malesuada lacinia integer nunc posuere. ",
+          image: "https://media.istockphoto.com/id/1519543425/photo/convocation-ceremony-asian-dean-hand-over-graduation-university-student-graduation-scroll-on.webp?a=1&b=1&s=612x612&w=0&k=20&c=OyBFdibR-mO6pG1M6PmTPBC3hRkOUKt7zQzOWFAd7l0=",
+          publishedAt: "2025-08-21"
+        },
+        {
+          id: "alumni-5",
+          name: "Juan Dela Cruz",
+          program: "Bachelor of Science in Computer Science",
+          headline:"Lore m ipsum dolor sit amet",
+          quote: "Lorem Ipsum Dolor Sit Amet.",
+          story: "Juan began as a student Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae pellentesque sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo eu aenean sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas. Iaculis massa nisl malesuada lacinia integer nunc posuere. ",
+          image: "https://media.istockphoto.com/id/1519543425/photo/convocation-ceremony-asian-dean-hand-over-graduation-university-student-graduation-scroll-on.webp?a=1&b=1&s=612x612&w=0&k=20&c=OyBFdibR-mO6pG1M6PmTPBC3hRkOUKt7zQzOWFAd7l0=",
+          publishedAt: "2025-04-03"
+        },
+      
+      ];
+
+      const alumniPageSize = 3;
+      let sortedAlumni = [...alumniData];
+      let alumniPage = 1;
+      let selectedAlumniId = alumniData[0].id;
+
+      /* =======================================================
+         MOBILE NAVIGATION
+      ======================================================== */
+
+      function toggleHomepageMobileNavigation() {
+
+        const mobileNavigation =
+          document.getElementById(
+            "homepageMobileNavigation"
+          );
+
+        const burgerButton =
+          document.querySelector(
+            ".homepage-navbar-burger"
+          );
+
+        if (!mobileNavigation) {
+          return;
+        }
+
+        const isOpen =
+          mobileNavigation.classList.toggle("open");
+
+        if (burgerButton) {
+
+          burgerButton.setAttribute(
+            "aria-expanded",
+            isOpen ? "true" : "false"
+          );
+
+          burgerButton.setAttribute(
+            "aria-label",
+            isOpen
+              ? "Close navigation menu"
+              : "Open navigation menu"
+          );
+
+          const icon =
+            burgerButton.querySelector("i");
+
+          if (icon) {
+
+            icon.className =
+              isOpen
+                ? "bi bi-x-lg"
+                : "bi bi-list";
+
+          }
+
+        }
+
+      }
+
+      /* =======================================================
+         CLOSE MOBILE NAVIGATION
+      ======================================================== */
+
+      function closeHomepageMobileNavigation() {
+
+        const mobileNavigation =
+          document.getElementById(
+            "homepageMobileNavigation"
+          );
+
+        const burgerButton =
+          document.querySelector(
+            ".homepage-navbar-burger"
+          );
+
+        if (mobileNavigation) {
+
+          mobileNavigation.classList.remove(
+            "open"
+          );
+
+        }
+
+        if (burgerButton) {
+
+          burgerButton.setAttribute(
+            "aria-expanded",
+            "false"
+          );
+
+          burgerButton.setAttribute(
+            "aria-label",
+            "Open navigation menu"
+          );
+
+          const icon =
+            burgerButton.querySelector("i");
+
+          if (icon) {
+
+            icon.className =
+              "bi bi-list";
+
+          }
+
+        }
+
+      }
+
+      /* =======================================================
+         MOBILE NAVIGATION LINKS
+      ======================================================== */
+
+      document
+        .querySelectorAll(
+          ".homepage-mobile-navigation-item"
+        )
+        .forEach(
+          (navigationItem) => {
+
+            navigationItem.addEventListener(
+              "click",
+              (event) => {
+
+                const href =
+                  navigationItem.getAttribute("href");
+
+                if (
+                  href === "#" ||
+                  navigationItem.classList.contains(
+                    "placeholder-link"
+                  )
+                ) {
+
+                  event.preventDefault();
+
+                }
+
+                closeHomepageMobileNavigation();
+
+              }
+            );
+
+          }
+        );
+
+      /* =======================================================
+         PLACEHOLDER LINKS
+      ======================================================== */
+
+      function handlePlaceholderNavigation() {
+        return;
+      }
+
+      document
+        .querySelectorAll(
+          ".placeholder-link"
+        )
+        .forEach(
+          (link) => {
+
+            link.addEventListener(
+              "click",
+              (event) => {
+
+                event.preventDefault();
+
+                closeHomepageMobileNavigation();
+
+              }
+            );
+
+          }
+        );
+
+      /* =======================================================
+         CLOSE MOBILE NAVIGATION WHEN CLICKING OUTSIDE
+      ======================================================== */
+
+      document.addEventListener(
+        "click",
+        (event) => {
+
+          const mobileNavigation =
+            document.getElementById(
+              "homepageMobileNavigation"
+            );
+
+          const burgerButton =
+            document.querySelector(
+              ".homepage-navbar-burger"
+            );
+
+          if (!mobileNavigation || !burgerButton) {
+            return;
+          }
+
+          const clickedInsideNavigation =
+            mobileNavigation.contains(event.target);
+
+          const clickedBurger =
+            burgerButton.contains(event.target);
+
+          if (
+            mobileNavigation.classList.contains("open") &&
+            !clickedInsideNavigation &&
+            !clickedBurger
+          ) {
+
+            closeHomepageMobileNavigation();
+
+          }
+
+        }
+      );
+
+      /* =======================================================
+         ESCAPE KEY
+      ======================================================== */
+
+      document.addEventListener(
+        "keydown",
+        (event) => {
+
+          if (event.key === "Escape") {
+            closeHomepageMobileNavigation();
+            closeProgramModal();
+          }
+
+        }
+      );
+
+      function escapeHtml(value) {
+        return String(value ?? "")
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#039;");
+      }
+
+      /* =======================================================
+         CMS-DRIVEN PROGRAM MODAL
+      ======================================================== */
+
+      const programModal = document.getElementById("programModal");
+      const modalCard = programModal.querySelector(".info-card");
+      const modalContent = programModal.querySelector(".info-card-contents");
+      const modalCloseButton = programModal.querySelector(".x-modal");
+      let modalTrigger = null;
+
+      function openProgramModal(item, sectionKey, trigger) {
+        if (!modalSections.has(sectionKey)) {
+          return;
+        }
+
+        const details = getCardDetails(item);
+        modalTrigger = trigger;
+
+        const curricula = details.curricula.map((course) => `
+          <div class="curricula-card">
+            <p class="curricula-title">${escapeHtml(course.title)}</p>
+            <div class="units">
+              <h1>${escapeHtml(course.units)}</h1>
+              <h6>units</h6>
+            </div>
+          </div>
+        `).join("");
+
+        const requirements = details.requirements
+          .map((requirement) => `<li>${escapeHtml(requirement)}</li>`)
+          .join("");
+
+        const courseGroups = details.courseOfferings.reduce((groups, course) => {
+          const groupName = course.group || "COURSES";
+          groups[groupName] = groups[groupName] || [];
+          groups[groupName].push(course);
+          return groups;
+        }, {});
+
+        const courseOfferings = Object.entries(courseGroups).map(([group, courses]) => `
+          <div class="course-type">
+            <h6>${escapeHtml(group)}</h6>
+            ${courses.map((course) => `
+              <div class="course">
+                <p class="course-name">${escapeHtml(course.name)}</p>
+                <p class="course-unit"><span>${escapeHtml(course.units)}</span> units</p>
+              </div>
+            `).join("")}
+          </div>
+        `).join("");
+
+        const applyLink = sectionKey === "bachelorPrograms"
+          ? `<a class="modal-apply-link" href="${escapeHtml(item.link || "#")}">Apply Now</a>`
+          : "";
+
+        modalContent.innerHTML = `
+          <div class="info-title-desc">
+            <h3 id="modalTitle" style="text-transform: uppercase;">${escapeHtml(details.title)}</h3>
+            <p>${escapeHtml(details.description)}</p>
+            ${applyLink}
+          </div>
+          <div class="curricula-wrapper">
+            <h4>Program Curricula | <span>${escapeHtml(details.totalUnits)}</span> units in total</h4>
+            <div class="curricula-layout">${curricula}</div>
+          </div>
+          <div class="adm-crs-wrapper">
+            <div class="admission-req">
+              <h4>Admission Requirements</h4>
+              <ul>${requirements}</ul>
+            </div>
+            <div class="course-offerings">
+              <h4>Course Offerings</h4>
+              <div class="course-off-wrapper">
+                <div class="course-type-wrapper">${courseOfferings}</div>
+              </div>
+            </div>
+          </div>
+          <div class="career-prospects">
+            <h4>Career Prospects</h4>
+            <p>${escapeHtml(details.careerProspects)}</p>
+          </div>
+        `;
+
+        const placeholderApplyLink = modalContent.querySelector('.modal-apply-link[href="#"]');
+        if (placeholderApplyLink) {
+          placeholderApplyLink.addEventListener("click", (event) => event.preventDefault());
+        }
+
+        programModal.setAttribute("aria-hidden", "false");
+        document.body.classList.add("modal-open");
+        modalCard.scrollTop = 0;
+        modalCloseButton.focus();
+      }
+
+      function closeProgramModal() {
+        if (!programModal || programModal.getAttribute("aria-hidden") === "true") {
+          return;
+        }
+
+        programModal.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("modal-open");
+        if (modalTrigger) {
+          modalTrigger.focus();
+        }
+      }
+
+      modalCloseButton.addEventListener("click", closeProgramModal);
+      programModal.addEventListener("click", (event) => {
+        if (event.target === programModal) {
+          closeProgramModal();
+        }
+      });
+
+      /* =======================================================
+         CARD
+      ======================================================== */
+
+      function createCard(item, sectionKey) {
+
+        const card =
+          document.createElement("article");
+
+        card.className =
+          "card";
+
+        card.setAttribute(
+          "data-card-id",
+          item.id
+        );
+
+        if (modalSections.has(sectionKey)) {
+          card.tabIndex = 0;
+          card.setAttribute("role", "button");
+          card.setAttribute("aria-label", `View details for ${item.title}`);
+          card.addEventListener("click", () => {
+            openProgramModal(item, sectionKey, card);
+          });
+          card.addEventListener("keydown", (event) => {
+            if (event.target.closest("a")) {
+              return;
+            }
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              openProgramModal(item, sectionKey, card);
+            }
+          });
+        }
+
+        if (item.image) {
+
+          card.style.backgroundImage =
+            `url("${item.image}")`;
+
+        }
+
+        const cardContent =
+          document.createElement("div");
+
+        cardContent.className =
+          "card-content";
+
+        if (item.title) {
+
+          const title =
+            document.createElement("h2");
+
+          title.className =
+            "card-title";
+
+          title.textContent =
+            item.title;
+
+          cardContent.appendChild(
+            title
+          );
+
+        }
+
+        if (item.desc) {
+
+          const description =
+            document.createElement("p");
+
+          description.className =
+            "card-description";
+
+          description.textContent =
+            item.desc;
+
+          cardContent.appendChild(
+            description
+          );
+
+        }
+
+        if (item.linkText) {
+
+          const link =
+            document.createElement("a");
+
+          link.className =
+            "card-link";
+
+          link.href =
+            item.link || "#";
+
+          link.addEventListener("click", (event) => {
+            event.stopPropagation();
+            if (sectionKey !== "bachelorPrograms") {
+              event.preventDefault();
+              openProgramModal(item, sectionKey, card);
+            } else if (!item.link || item.link === "#") {
+              event.preventDefault();
+            }
+          });
+
+          link.innerHTML =
+            `
+              <span>${item.linkText}</span>
+              <span class="view-arrow">⟶</span>
+            `;
+
+          cardContent.appendChild(
+            link
+          );
+
+        }
+
+        card.appendChild(
+          cardContent
+        );
+
+        return card;
+
+      }
+
+      /* =======================================================
+         RENDER PAGINATION
+      ======================================================== */
+
+      function renderPagination(
+        data,
+        pagesContainerId,
+        paginationKey
+      ) {
+
+        const pagesContainer =
+          document.getElementById(
+            pagesContainerId
+          );
+
+        if (!pagesContainer) {
+          return;
+        }
+
+        pagesContainer.innerHTML = "";
+
+        const totalPages =
+          Math.max(
+            1,
+            Math.ceil(
+              data.length / cardsLimit
+            )
+          );
+
+        for (
+          let pageIndex = 0;
+          pageIndex < totalPages;
+          pageIndex++
+        ) {
+
+          const start =
+            pageIndex * cardsLimit;
+
+          const end =
+            start + cardsLimit;
+
+          const pageItems =
+            data.slice(
+              start,
+              end
+            );
+
+          const page =
+            document.createElement("div");
+
+          page.className =
+            "pagination-page";
+
+          if (pageIndex === 0) {
+
+            page.classList.add(
+              "active-page"
+            );
+
+          }
+
+          page.dataset.page =
+            String(pageIndex + 1);
+
+          const grid =
+            document.createElement("div");
+
+          grid.className =
+            "grid-layout";
+
+          pageItems.forEach(
+            (item) => {
+
+              grid.appendChild(
+                createCard(item, paginationKey)
+              );
+
+            }
+          );
+
+          page.appendChild(grid);
+
+          pagesContainer.appendChild(page);
+
+        }
+
+        createPaginationDots(
+          paginationKey,
+          totalPages
+        );
+
+      }
+
+      /* =======================================================
+         PAGINATION DOTS
+      ======================================================== */
+
+      function createPaginationDots(
+        paginationKey,
+        totalPages
+      ) {
+
+        const paginationWrapper =
+          document.querySelector(
+            `.nav-wrapper[data-pagination="${paginationKey}"]`
+          );
+
+        if (!paginationWrapper) {
+          return;
+        }
+
+        const dotContainer =
+          paginationWrapper.querySelector(
+            ".dot-pagination"
+          );
+
+        if (!dotContainer) {
+          return;
+        }
+
+        dotContainer.innerHTML = "";
+
+        for (
+          let pageNumber = 1;
+          pageNumber <= totalPages;
+          pageNumber++
+        ) {
+
+          const dot =
+            document.createElement("button");
+
+          dot.type = "button";
+
+          dot.className = "dot";
+
+          if (pageNumber === 1) {
+
+            dot.classList.add("active");
+
+            dot.setAttribute(
+              "aria-current",
+              "page"
+            );
+
+          }
+
+          dot.dataset.page =
+            String(pageNumber);
+
+          dot.setAttribute(
+            "aria-label",
+            `${paginationKey} page ${pageNumber}`
+          );
+
+          dot.addEventListener(
+            "click",
+            () => {
+
+              setPaginationPage(
+                paginationWrapper,
+                pageNumber,
+                true
+              );
+
+            }
+          );
+
+          dotContainer.appendChild(dot);
+
+        }
+
+      }
+
+      /* =======================================================
+         SET PAGINATION PAGE
+      ======================================================== */
+
+      function setPaginationPage(
+        paginationWrapper,
+        pageNumber,
+        shouldScroll
+      ) {
+
+        if (!paginationWrapper) {
+          return;
+        }
+
+        const contentSection =
+          paginationWrapper.closest(
+            ".content-section"
+          );
+
+        if (!contentSection) {
+          return;
+        }
+
+        const pages =
+          contentSection.querySelectorAll(
+            ".pagination-page"
+          );
+
+        const dots =
+          paginationWrapper.querySelectorAll(
+            ".dot"
+          );
+
+        const previousButton =
+          paginationWrapper.querySelector(
+            ".pagination-prev"
+          );
+
+        const nextButton =
+          paginationWrapper.querySelector(
+            ".pagination-next"
+          );
+
+        const totalPages =
+          pages.length;
+
+        if (totalPages === 0) {
+          return;
+        }
+
+        let currentPage =
+          Number(pageNumber);
+
+        if (
+          Number.isNaN(currentPage) ||
+          currentPage < 1
+        ) {
+
+          currentPage = 1;
+
+        }
+
+        if (currentPage > totalPages) {
+
+          currentPage =
+            totalPages;
+
+        }
+
+        pages.forEach(
+          (page) => {
+
+            const pageValue =
+              Number(
+                page.dataset.page
+              );
+
+            page.classList.toggle(
+              "active-page",
+              pageValue === currentPage
+            );
+
+          }
+        );
+
+        dots.forEach(
+          (dot) => {
+
+            const dotPage =
+              Number(
+                dot.dataset.page
+              );
+
+            const isActive =
+              dotPage === currentPage;
+
+            dot.classList.toggle(
+              "active",
+              isActive
+            );
+
+            if (isActive) {
+
+              dot.setAttribute(
+                "aria-current",
+                "page"
+              );
+
+            } else {
+
+              dot.removeAttribute(
+                "aria-current"
+              );
+
+            }
+
+          }
+        );
+
+        if (previousButton) {
+
+          previousButton.disabled =
+            currentPage === 1;
+
+        }
+
+        if (nextButton) {
+
+          nextButton.disabled =
+            currentPage === totalPages;
+
+        }
+
+        if (shouldScroll) {
+
+          const title =
+            contentSection.querySelector(
+              ".title"
+            );
+
+          if (title) {
+
+            const titleTop =
+              title.getBoundingClientRect().top +
+              window.scrollY -
+              20;
+
+            window.scrollTo({
+              top: titleTop,
+              behavior: "smooth"
+            });
+
+          }
+
+        }
+
+      }
+
+      /* =======================================================
+         PAGINATION ARROWS
+      ======================================================== */
+
+      document
+        .querySelectorAll(
+          ".nav-wrapper[data-pagination]"
+        )
+        .forEach(
+          (paginationWrapper) => {
+
+            const previousButton =
+              paginationWrapper.querySelector(
+                ".pagination-prev"
+              );
+
+            const nextButton =
+              paginationWrapper.querySelector(
+                ".pagination-next"
+              );
+
+            if (previousButton) {
+
+              previousButton.addEventListener(
+                "click",
+                () => {
+
+                  const contentSection =
+                    paginationWrapper.closest(
+                      ".content-section"
+                    );
+
+                  const currentPageElement =
+                    contentSection.querySelector(
+                      ".pagination-page.active-page"
+                    );
+
+                  const currentPage =
+                    currentPageElement
+                      ? Number(
+                          currentPageElement.dataset.page
+                        )
+                      : 1;
+
+                  if (currentPage > 1) {
+
+                    setPaginationPage(
+                      paginationWrapper,
+                      currentPage - 1,
+                      true
+                    );
+
+                  }
+
+                }
+              );
+
+            }
+
+            if (nextButton) {
+
+              nextButton.addEventListener(
+                "click",
+                () => {
+
+                  const contentSection =
+                    paginationWrapper.closest(
+                      ".content-section"
+                    );
+
+                  const currentPageElement =
+                    contentSection.querySelector(
+                      ".pagination-page.active-page"
+                    );
+
+                  const currentPage =
+                    currentPageElement
+                      ? Number(
+                          currentPageElement.dataset.page
+                        )
+                      : 1;
+
+                  const totalPages =
+                    contentSection.querySelectorAll(
+                      ".pagination-page"
+                    ).length;
+
+                  if (
+                    currentPage < totalPages
+                  ) {
+
+                    setPaginationPage(
+                      paginationWrapper,
+                      currentPage + 1,
+                      true
+                    );
+
+                  }
+
+                }
+              );
+
+            }
+
+          }
+        );
+
+      /* =======================================================
+         ALUMNI STORIES
+      ======================================================== */
+
+      const alumniList = document.getElementById("alumniList");
+      const alumniSort = document.getElementById("alumniSort");
+      const alumniPrevious = document.getElementById("alumniPrevious");
+      const alumniNext = document.getElementById("alumniNext");
+      const alumniDots = document.getElementById("alumniDots");
+
+      function renderFeaturedAlumni(alumni) {
+        if (!alumni) {
+          return;
+        }
+
+        const picture = document.getElementById("featuredAlumniPicture");
+        picture.style.backgroundImage = `url("${alumni.image}")`;
+        picture.setAttribute("aria-label", `Portrait of ${alumni.name}`);
+        document.getElementById("featuredAlumniName").textContent = alumni.name;
+        document.getElementById("featuredAlumniProgram").textContent = alumni.program;
+        document.getElementById("featuredAlumniHeadline").textContent = alumni.headline;
+        document.getElementById("featuredAlumniQuote").textContent = `"${alumni.quote}"`;
+        document.getElementById("featuredAlumniStory").textContent = alumni.story;
+      }
+
+      function selectAlumni(alumniId) {
+        const alumni = alumniData.find((item) => item.id === alumniId);
+        if (!alumni) {
+          return;
+        }
+
+        selectedAlumniId = alumni.id;
+        renderFeaturedAlumni(alumni);
+        alumniList.querySelectorAll(".alumni-btn").forEach((button) => {
+          button.setAttribute(
+            "aria-pressed",
+            button.dataset.alumniId === selectedAlumniId ? "true" : "false"
+          );
+        });
+      }
+
+      function renderAlumniPage() {
+        const totalPages = Math.max(1, Math.ceil(sortedAlumni.length / alumniPageSize));
+        alumniPage = Math.min(Math.max(alumniPage, 1), totalPages);
+        const pageStart = (alumniPage - 1) * alumniPageSize;
+        const pageItems = sortedAlumni.slice(pageStart, pageStart + alumniPageSize);
+
+        alumniList.innerHTML = "";
+        pageItems.forEach((alumni) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "alumni-btn";
+          button.dataset.alumniId = alumni.id;
+          button.setAttribute("aria-pressed", alumni.id === selectedAlumniId ? "true" : "false");
+          button.innerHTML = `
+            <div class="alumni-btn-pic" role="img" aria-label="Portrait of ${escapeHtml(alumni.name)}" style="background-image: url('${escapeHtml(alumni.image)}');"></div>
+            <div class="alumni-info-container">
+              <h3>${escapeHtml(alumni.name)}</h3>
+              <h5 class="alumni-program">${escapeHtml(alumni.program)}</h5>
+              <h2>${escapeHtml(alumni.headline)}</h2>
+            </div>
+          `;
+          button.addEventListener("click", () => selectAlumni(alumni.id));
+          alumniList.appendChild(button);
+        });
+
+        alumniDots.innerHTML = "";
+        for (let pageNumber = 1; pageNumber <= totalPages; pageNumber += 1) {
+          const dot = document.createElement("button");
+          dot.type = "button";
+          dot.className = `dot${pageNumber === alumniPage ? " active" : ""}`;
+          dot.setAttribute("aria-label", `Alumni page ${pageNumber}`);
+          if (pageNumber === alumniPage) {
+            dot.setAttribute("aria-current", "page");
+          }
+          dot.addEventListener("click", () => {
+            alumniPage = pageNumber;
+            renderAlumniPage();
+          });
+          alumniDots.appendChild(dot);
+        }
+
+        alumniPrevious.disabled = alumniPage === 1;
+        alumniNext.disabled = alumniPage === totalPages;
+      }
+
+      alumniPrevious.addEventListener("click", () => {
+        if (alumniPage > 1) {
+          alumniPage -= 1;
+          renderAlumniPage();
+        }
+      });
+
+      alumniNext.addEventListener("click", () => {
+        const totalPages = Math.ceil(sortedAlumni.length / alumniPageSize);
+        if (alumniPage < totalPages) {
+          alumniPage += 1;
+          renderAlumniPage();
+        }
+      });
+
+      alumniSort.addEventListener("change", () => {
+        sortedAlumni = [...alumniData].sort((a, b) => {
+          if (alumniSort.value === "oldest") {
+            return new Date(a.publishedAt) - new Date(b.publishedAt);
+          }
+          if (alumniSort.value === "a-z") {
+            return a.name.localeCompare(b.name);
+          }
+          if (alumniSort.value === "z-a") {
+            return b.name.localeCompare(a.name);
+          }
+          return new Date(b.publishedAt) - new Date(a.publishedAt);
+        });
+
+        alumniPage = 1;
+        selectedAlumniId = sortedAlumni[0].id;
+        renderFeaturedAlumni(sortedAlumni[0]);
+        renderAlumniPage();
+      });
+
+      /* =======================================================
+         SIDEBAR / CONTENT TABS
+      ======================================================== */
+
+      const sidebarItems =
+        document.querySelectorAll(
+          ".side-bar-item"
+        );
+
+      const contentSections =
+        document.querySelectorAll(
+          ".content-section"
+        );
+
+      sidebarItems.forEach(
+        (sidebarItem) => {
+
+          sidebarItem.addEventListener(
+            "click",
+            () => {
+
+              const sectionId =
+                sidebarItem.dataset.section;
+
+              sidebarItems.forEach(
+                (item) => {
+
+                  item.classList.remove(
+                    "active"
+                  );
+
+                }
+              );
+
+              sidebarItem.classList.add(
+                "active"
+              );
+
+              contentSections.forEach(
+                (section) => {
+
+                  section.classList.remove(
+                    "active-section"
+                  );
+
+                  section.setAttribute(
+                    "aria-hidden",
+                    "true"
+                  );
+
+                }
+              );
+
+              const selectedSection =
+                document.getElementById(
+                  sectionId
+                );
+
+              if (selectedSection) {
+
+                selectedSection.classList.add(
+                  "active-section"
+                );
+
+                selectedSection.setAttribute(
+                  "aria-hidden",
+                  "false"
+                );
+
+                const paginationWrapper =
+                  selectedSection.querySelector(
+                    ".nav-wrapper"
+                  );
+
+                if (paginationWrapper) {
+
+                  setPaginationPage(
+                    paginationWrapper,
+                    1,
+                    false
+                  );
+
+                }
+
+                window.scrollTo({
+                  top: 0,
+                  behavior: "smooth"
+                });
+
+              }
+
+            }
+          );
+
+        }
+      );
+
+      /* =======================================================
+         INITIALIZE ALL SECTIONS
+      ======================================================== */
+
+      renderPagination(
+        pageData.bachelorPrograms,
+        "bachelorProgramsPages",
+        "bachelorPrograms"
+      );
+
+      renderPagination(
+        pageData.colleges,
+        "collegePages",
+        "colleges"
+      );
+
+      renderPagination(
+        pageData.graduateStudies,
+        "graduateStudiesPages",
+        "graduateStudies"
+      );
+
+      renderPagination(
+        pageData.academicDirectives,
+        "academicDirectivesPages",
+        "academicDirectives"
+      );
+
+      renderPagination(
+        pageData.nonAcademicDirectives,
+        "nonAcademicDirectivesPages",
+        "nonAcademicDirectives"
+      );
+
+      renderFeaturedAlumni(sortedAlumni[0]);
+      renderAlumniPage();
+
+      /* =======================================================
+         INITIALIZE PAGINATION
+      ======================================================== */
+
+      document
+        .querySelectorAll(
+          ".nav-wrapper[data-pagination]"
+        )
+        .forEach(
+          (paginationWrapper) => {
+
+            setPaginationPage(
+              paginationWrapper,
+              1,
+              false
+            );
+
+          }
+        );
+
+      /* =======================================================
+         RESIZE
+      ======================================================== */
+
+      window.addEventListener(
+        "resize",
+        () => {
+
+          if (window.innerWidth >= 1200) {
+
+            closeHomepageMobileNavigation();
+
+          }
+
+        }
+      );
+
+      /*SEARCH PANEL*/
+        const searchPanel = document.querySelector("#searchPanel");
+        const searchInput = document.querySelector("#siteSearchInput");
+        const searchAction = document.querySelector("#searchAction");
+        const searchResults = document.querySelector("#searchResults");
+        const searchCaption = document.querySelector("#searchCaption");
+        const searchItems = [
+          "How to apply online?", "How to apply onsite?", "How to pay for tuition online?",
+          "Start of school year 2027-2028", "Start of Prelim examinations?", "Programs offered",
+          "Basic Education", "Academic Calendar", "Admissions", "Student Services",
+          "Faculty Directory", "Libraries & Resources"
+        ];
+        function renderSearch() {
+          const query = searchInput.value.trim().toLowerCase();
+          const matches = query ? searchItems.filter((item) => item.toLowerCase().includes(query)) : searchItems.slice(0, 6);
+          searchCaption.textContent = query ? "Suggestions" : "Frequently Searched for";
+          searchResults.innerHTML = matches.length
+            ? matches.map((item) => `<li><button class="search-result" type="button">${escapeHtml(item)}</button></li>`).join("")
+            : '<li class="event-empty">No results found.</li>';
+        }
+        function closeSearch() {
+          searchPanel.classList.remove("open");
+          searchPanel.setAttribute("aria-hidden", "true");
+        }
+        document.querySelector(".homepage-navbar-search").addEventListener("click", () => {
+          searchPanel.classList.add("open");
+          searchPanel.setAttribute("aria-hidden", "false");
+          searchInput.focus();
+          renderSearch();
+        });
+        searchInput.addEventListener("input", renderSearch);
+        searchAction.addEventListener("click", () => {
+          if (searchInput.value) {
+            searchInput.value = "";
+            renderSearch();
+            searchInput.focus();
+          }
+        });
+        searchPanel.addEventListener("click", (event) => {
+          if (event.target === searchPanel) closeSearch();
+        });
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape") closeSearch();
+        });
+    </script>
+  </body>
+</html>

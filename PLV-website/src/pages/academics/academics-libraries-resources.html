@@ -1,0 +1,3047 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"/>
+    <link rel="icon" type="image/svg+xml" href="/src/assets/plv_logo.png"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Akatab:wght@400;500;600;700;800;900&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap" rel="stylesheet"/>
+
+    <title>Academics — Libraries &amp; Resources</title>
+
+    <style>
+      /* Global styles */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        width: 100%;
+        min-height: 100%;
+        margin: 0;
+        padding: 0;
+        background: #ffffff;
+        border: none;
+        color: #0f172a;
+        font-family: "Akatab", sans-serif;
+        font-weight: 400;
+        font-style: normal;
+        overflow-x: hidden;
+        place-items: center;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      h1 {
+        font-family: "Radley", serif;
+        font-optical-sizing: auto;
+        font-style: normal;
+        font-weight: normal;
+        position: relative;
+        color: #0C2659;
+      }
+     
+      a,
+      i,
+      button {
+        cursor: pointer;
+      }
+
+      button {
+        font-family: inherit;
+      }
+
+      body::-webkit-scrollbar {
+        display: none;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      input[type="search"],
+      input[type="date"] {
+        border-radius: 4px;
+        border: solid 0.5px #1d31564f;
+        padding: 4px;
+        width: 100%;
+      }
+
+      /* =========================================================
+         NAVBAR
+      ========================================================= */
+
+      .homepage-navbar {
+        position: relative;
+        top: 0;
+        left: 0;
+        z-index: 200;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        color: #0c2659;
+      }
+
+      .homepage-navbar-contents {
+        position: relative;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        width: 100%;
+        max-width: 1720px;
+        padding: 16px 32px;
+        gap: 32px;
+        color: #0c2659;
+        text-decoration: none;
+      }
+
+      .homepage-navbar-logo-container {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        flex-shrink: 0;
+        color: #0c2659;
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 1.15;
+        text-decoration: none;
+      }
+
+      .homepage-navbar-logo {
+        width: 44px;
+        height: 44px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        background-color: #ffffff;
+        background-image: url("/src/assets/plv_logo.png");
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+        overflow: hidden;
+      }
+
+      .homepage-navbar-logo-name {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        white-space: nowrap;
+      }
+
+      .homepage-navbar-links {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 28px;
+        margin-left: auto;
+      }
+
+      .homepage-navbar-item {
+        position: relative;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        min-height: 32px;
+        color: #0c2659;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+        text-decoration: none;
+        text-shadow: 0 0 0 currentColor;
+        transition: color 0.25s ease, text-shadow 0.25s ease;
+      }
+
+      .homepage-navbar-item:hover {
+        color: #0c2659;
+        text-shadow: 0 0 0.65px #ffffff, 0 0 0.65px #ffffff;
+      }
+
+      .homepage-navbar-dropdown-parent {
+        position: relative;
+      }
+
+      .homepage-navbar-dropdown {
+        position: absolute;
+        top: calc(100% + 2px);
+        left: -16px;
+        z-index: 250;
+        display: none;
+        flex-direction: column;
+        min-width: 260px;
+        padding: 18px 16px;
+        gap: 14px;
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.98);
+        color: #0c2659;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+        text-decoration: none;
+      }
+
+      .homepage-navbar-dropdown-parent:hover .homepage-navbar-dropdown {
+        display: flex;
+      }
+
+      .homepage-navbar-dropdown-item {
+        display: block;
+        color: #0c2659;
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 1.4;
+        text-shadow: none;
+        text-decoration: none;
+        transition: color 0.2s ease, padding-left 0.2s ease;
+      }
+
+      .homepage-navbar-dropdown-item:hover {
+        color: #183a7a;
+        padding-left: 4px;
+      }
+
+      .homepage-navbar-actions {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 22px;
+        flex-shrink: 0;
+        margin-left: 8px;
+      }
+
+      .homepage-navbar-student-portal {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 7px 14px;
+        border: 1px solid #183a7a;
+        border-radius: 3px;
+        background: #183a7a;
+        color: #ffffff;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+        opacity: 90%;
+        text-decoration: none;
+        transition: background 0.2s ease, color 0.2s ease;
+      }
+
+      .homepage-navbar-student-portal:hover {
+        background: transparent;
+        color: #183a7a;
+        opacity: 100%;
+      }
+
+      .homepage-navbar-search {
+        border: none;
+        outline: none;
+        background: transparent;
+        color: #183a7a;
+        font-size: 18px;
+        line-height: 1;
+      }
+
+      .homepage-navbar-search:hover {
+        color: #f5c518;
+      }
+
+      .homepage-navbar-burger {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        padding: 0;
+        border: none;
+        background: transparent;
+        color: #183a7a;
+        font-size: 26px;
+        line-height: 1;
+      }
+
+      /* =========================================================
+         MOBILE NAVIGATION
+      ========================================================= */
+
+      .homepage-mobile-navigation {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        z-index: 190;
+        display: none;
+        width: 100%;
+        max-height: calc(100vh - 70px);
+        overflow-y: auto;
+        background: #ffffff;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+      }
+
+      .homepage-mobile-navigation.open {
+        display: block;
+      }
+
+      .homepage-mobile-navigation-items {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .homepage-mobile-navigation-item {
+        display: block;
+        width: 100%;
+        padding: 14px 24px;
+        border: none;
+        background: transparent;
+        color: #183a7a;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.03em;
+        text-decoration: none;
+        transition: background 0.2s ease;
+      }
+
+      .homepage-mobile-navigation-item:hover {
+        background: #f4f6fa;
+      }
+
+      .homepage-mobile-navigation-subitem {
+        padding-left: 42px;
+        background: #fafafa;
+        font-size: 12px;
+        font-weight: 500;
+      }
+
+      .search-panel {
+        width: 254px;
+        position: absolute;
+        right: 24px;
+        top: -10px;
+        bottom: 0px;
+        z-index: 500;
+        display: none;
+        padding: 86px 18px 18px;
+      }
+      .search-panel.open {
+        display: block;
+      }
+     .search-dialog {
+        width: 254px;
+        min-height: 310px;
+        margin: 0 auto;
+        padding: 20px;
+        border-radius: 4px;
+        background: #fff;
+        box-shadow: 0 10px 35px #0c26591a;
+      }
+      .search-field {
+        display: flex;
+        align-items: center;
+        border: 1px solid #9ca3af;
+        border-radius: 3px;
+      }
+      .search-field input {
+        width: 100%;
+        padding: 10px;
+        border: 0;
+        outline: 0;
+        font: inherit;
+      }
+      .search-field button {
+        width: 42px;
+        border: 0;
+        background: transparent;
+        color: #0c2659;
+      }
+      .search-caption {
+        margin: 10px 2px 6px;
+        color: #8a8f98;
+        font-size: 10px;
+      }
+      .search-results {
+        list-style: none;
+      }
+      .search-result {
+        display: block;
+        width: 100%;
+        padding: 5px 2px;
+        border: 0;
+        background: transparent;
+        color: #20242b;
+        text-align: left;
+      }
+      .search-result:hover,
+      .search-result:focus-visible {
+        color: #0c2659;
+        text-decoration: underline;
+      }
+   
+      /* =========================================================
+         MAIN PAGE
+      ========================================================= */
+
+      .libraries-resources {
+        width: 100%;
+        max-width: 1720px;
+        min-height: 100vh;
+        padding: 0;
+      }
+
+      .libraries-resources-contents {
+        display: flex;
+        flex-direction: row;
+        align-items: stretch;
+        justify-content: center;
+        width: 100%;
+        min-height: calc(100vh - 76px);
+      }
+
+      /* =========================================================
+         SIDEBAR
+      ========================================================= */
+
+      .side-bar {
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+        width: 16%;
+        min-width: 190px;
+        min-height: 100vh;
+        padding: 40px 24px;
+        border-right: 1px solid rgba(99, 89, 137, 0.19);
+      }
+
+      .side-bar p {
+        font-weight: 600;
+        margin: 8px 0;
+      }
+
+      .filter-wrapper {
+        margin: 8px;
+      }
+
+      .checkbox-filter-wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .date-label {
+        font-size: small;
+      }
+
+      input {
+        color: #0C2659;
+      }
+
+      input[type="date"] {
+        margin-bottom: 8px;
+        color: #0C2659;
+      }
+
+      .filter {
+        display: flex;
+        align-items: flex-start;
+        gap: 7px;
+        font-size: small;
+      }
+
+      .filter input {
+        margin-top: 5px;
+        flex-shrink: 0;
+        accent-color: #183a7a;
+      }
+
+      .filter label {
+        cursor: pointer;
+        font-size: medium;
+      }
+
+      .side-bar-item {
+        appearance: none;
+        -webkit-appearance: none;
+        width: 100%;
+        padding: 0;
+        margin: 0;
+        border: none;
+        outline: none;
+        background: transparent;
+        color: #0c2659;
+        font-family: "Akatab", sans-serif;
+        font-size: small;
+        font-weight: 600;
+        text-align: left;
+        cursor: pointer;
+        opacity: 50%;
+        transition: all 0.2s ease;
+      }
+
+      .side-bar-item:hover {
+        opacity: 100%;
+      }
+
+      .side-bar-item.active {
+        opacity: 100%;
+        color: #183a7a;
+        font-weight: 800;
+        scale: 1.05;
+      }
+
+      /* =========================================================
+         MAIN CONTENT
+      ========================================================= */
+
+      .main-content {
+        flex: 1;
+        min-width: 0;
+        padding: 0 40px 48px;
+      }
+
+      .content-section {
+        display: none;
+        width: 100%;
+        text-align: center;
+      }
+
+      .content-section.active-section {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+      }
+
+      .title {
+        position: relative;
+        width: 100%;
+        margin-bottom: 56px;
+        margin: 24px 0 36px;
+        color: #0c2659;
+        font-size: 92px;
+        font-weight: 400;
+        line-height: 1;
+        text-align: center;
+      }
+
+      .main-content h1 {
+        position: relative;
+        text-align: center;
+      }
+
+      .title-wrapper {
+        position: relative;
+        width: 100%;
+      }
+
+      /* Libraries and Resources container */
+      .libraries-resources-container {
+        position: relative;
+        width: 100%;
+      }
+
+      /* Results stay above the upper-left corner of the card grid. */
+      .results {
+        display: block;
+        position: relative;
+        width: 100%;
+        margin: 0;
+        color: #0c2659;
+        font-size: 14px;
+        text-align: left;
+      }
+
+      .no-results {
+        width: 100%;
+        padding: 36px 16px;
+        color: #0c2659;
+        font-size: 15px;
+        text-align: center;
+      }
+
+      /* =========================================================
+         CARD GRID
+      ========================================================= */
+
+      .grid-layout {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(220px, 270px));
+        justify-content: center;
+        align-items: start;
+        column-gap: clamp(24px, 4vw, 64px);
+        row-gap: clamp(32px, 5vw, 64px);
+        width: 100%;
+        max-width: 1140px;
+        margin: 0 auto;
+        margin-top: 12px;
+      }
+
+      /* =========================================================
+         CARDS
+      ========================================================= */
+
+      .card {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 0.68;
+        min-height: 360px;
+        max-height: 430px;
+        border-radius: 14px;
+        background-color: #dfe3e8;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+        border: 1px solid rgba(12, 38, 89, 0.08);
+        box-shadow: 0 5px 18px rgba(12, 38, 89, 0.10);
+        overflow: hidden;
+        opacity: 0.96;
+        user-select: none;
+        cursor: pointer;
+        transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+      }
+
+      .card:hover {
+        opacity: 1;
+        transform: scale(1.007);
+        box-shadow: 0 12px 28px rgba(12, 38, 89, 0.16);
+      }
+
+      .card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: linear-gradient(
+          to bottom,
+          #f1f5f91d 0%,
+          #cbd5e174 25%,
+          #0c2659a9 64%,
+          #0c2659 100%
+        );
+        pointer-events: none;
+      }
+
+      .card-content {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 26px 18px 17px;
+        color: #ffffff;
+        text-align: left;
+      }
+
+      .card-title {
+        width: 100%;
+        margin: 0 0 5px;
+        color: #ffffff;
+        font-family: "Fraunces", serif;
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 1.05;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+      }
+
+      .card-author {
+        opacity: 90%;
+        font-weight: 500;
+      }
+
+      .card-description {
+        width: 100%;
+        margin: 0;
+        color: rgba(255, 255, 255, 0.92);
+        font-size: 11px;
+        font-weight: 400;
+        line-height: 1.45;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+      }
+
+      .card-link {
+        opacity: 90%;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        margin-top: 12px;
+        color: #ffffff;
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 1;
+        text-decoration: none;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+        transition: all 0.2s ease, opacity 0.2s ease;
+      }
+
+      .card-link:hover {
+        opacity: 100%;
+      }
+
+      .card-link i {
+        font-size: 14px;
+      }
+
+      /* =========================================================
+         PAGINATION
+      ========================================================= */
+
+      .pagination-page {
+        display: none;
+        width: 100%;
+      }
+
+      .pagination-page.active-page {
+        display: block;
+      }
+
+      .nav-wrapper {
+        display: flex;
+        flex-direction: row;
+        gap: 12px;
+        align-items: center;
+        justify-content: center;
+        margin-top: 42px;
+        margin-bottom: 16px;
+      }
+
+      .pagination-arrow {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        border: none;
+        border-radius: 50%;
+        background: transparent;
+        color: #0c2659;
+        font-size: 16px;
+        transition: background 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+      }
+
+      .pagination-arrow:hover:not(:disabled) {
+        background: #183a7a;
+        color: #ffffff;
+      }
+
+      .pagination-arrow:disabled {
+        cursor: default;
+        opacity: 30%;
+      }
+      .page-no {
+        width: 8px;
+        height: 8px;
+        padding: 0;
+        border: none;
+        color: #8a8f98;
+       background-color: transparent;
+        cursor: pointer;
+        transition: transform 0.2s ease, background-color 0.2s ease;
+      }
+
+      .page-no:hover {
+        color: #183a7a;
+      }
+
+      .page-no.active {
+        color: #183a7a;
+        transform: scale(1.25);
+      }
+
+      /* =========================================================
+         TABLET
+      ========================================================= */
+
+      @media only screen and (min-width: 600px) {
+        .homepage-navbar {
+          background: transparent;
+        }
+
+        .homepage-navbar-contents {
+          padding: 16px 28px;
+        }
+
+        .homepage-navbar-links {
+          display: none;
+        }
+
+        .homepage-navbar-burger {
+          display: flex;
+        }
+
+        .homepage-navbar-actions {
+          margin-left: 4px;
+          position: absolute;
+          right: 24px;
+        }
+
+        .side-bar {
+          width: 190px;
+          min-width: 190px;
+        }
+
+        .main-content {
+          padding-left: 28px;
+          padding-right: 28px;
+        }
+
+        .title {
+          position: relative;
+          font-size: 72px;
+          margin-bottom: 36px;
+        }
+
+        .results {
+          position: relative;
+          margin-top: 0;
+        }
+
+        .grid-layout {
+          position: relative;
+          grid-template-columns: repeat(2, minmax(0, 280px));
+          column-gap: 40px;
+          row-gap: 48px;
+          max-width: 620px;
+        }
+
+        .card {
+          min-height: 360px;
+          max-height: 430px;
+        }
+
+        /* FOOTER */
+        footer {
+          display: flex;
+          width: 100%;
+          position: relative;
+          padding-top: 16px;
+          padding-bottom: 8px;
+          background-color: #0C2659;
+          color: #fafafa;
+          font-size: 14px;
+        }
+
+        .footer-content {
+          position: relative;
+          display: flex;
+          flex-direction: column;
+          width: 600px;
+          max-width: 100%;
+        }
+
+        .footer-sections {
+          display: flex;
+          flex-direction: column;
+          align-items: normal;
+          justify-content: normal;
+          gap: 72px;
+          margin: 32px;
+          width: calc(100% - 64px);
+        }
+
+        .ftr-header {
+          font-weight: bolder;
+        }
+
+        .ftr-plv {
+          display: flex;
+          flex-direction: column;
+          width: 80%;
+          text-align: justify;
+        }
+
+        .ftr-plv-desc {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          margin-top: 8px;
+          opacity: 90%;
+        }
+
+        .ftr-ql,
+        .ftr-ofcs,
+        .ftr-cnct {
+          display: flex;
+          flex-direction: column;
+          text-align: left;
+        }
+
+        .footer-links {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          margin-top: 8px;
+        }
+
+        .footer-link {
+          opacity: 80%;
+          text-decoration: none;
+          color: #fafafa;
+        }
+
+        .footer-link:hover {
+          text-decoration: underline;
+          text-underline-offset: 4px;
+          transition: all;
+          transition-duration: 0.1s;
+          opacity: 100%;
+        }
+
+        .bi-facebook {
+          opacity: 75%;
+        }
+
+        .bi-facebook:hover {
+          opacity: 100%;
+        }
+
+        .ftr-copyright-wcag {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-direction: column;
+          gap: 20px;
+          margin: 32px;
+          width: calc(100% - 64px);
+          opacity: 75%;
+          font-size: 14px;
+          text-align: center;
+        }
+
+        .ftr-wcag {
+          position: relative;
+          bottom: auto;
+        }
+      }
+
+      /* =========================================================
+         MEDIUM
+      ========================================================= */
+
+      @media only screen and (min-width: 768px) {
+        .homepage-navbar-contents {
+          padding: 16px 28px;
+        }
+
+        .title {
+          position: relative;
+          font-size: 78px;
+          margin-bottom: 36px;
+        }
+
+        .results {
+          position: relative;
+          margin-top: 0;
+        }
+
+        .grid-layout {
+          position: relative;
+          grid-template-columns: repeat(2, minmax(0, 285px));
+          column-gap: 48px;
+          row-gap: 56px;
+          max-width: 650px;
+        }
+
+        /* FOOTER */
+        footer {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 100%;
+          position: relative;
+          padding-top: 16px;
+          padding-bottom: 8px;
+          background-color: #0C2659;
+          color: #fafafa;
+          font-size: 12px;
+        }
+
+        .footer-content {
+          position: relative;
+          display: flex;
+          flex-direction: column;
+          width: 1720px;
+          max-width: 100%;
+        }
+
+        .footer-sections {
+          display: flex;
+          flex-direction: row;
+          align-items: normal;
+          justify-content: normal;
+          flex-wrap: wrap;
+          gap: 40px;
+          margin: 32px;
+          width: calc(100% - 64px);
+        }
+
+        .ftr-header {
+          font-weight: bolder;
+        }
+
+        .ftr-plv {
+          display: flex;
+          flex-direction: column;
+          width: 32%;
+          text-align: justify;
+        }
+
+        .ftr-plv-desc {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          margin-top: 8px;
+          opacity: 75%;
+        }
+
+        .ftr-ql,
+        .ftr-ofcs,
+        .ftr-cnct {
+          display: flex;
+          flex-direction: column;
+          text-align: left;
+        }
+
+        .footer-links {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          margin-top: 8px;
+        }
+
+        .footer-link {
+          opacity: 75%;
+          text-decoration: none;
+          color: #fafafa;
+        }
+
+        .footer-link:hover {
+          text-decoration: underline;
+          text-underline-offset: 4px;
+          transition: all;
+          transition-duration: 0.1s;
+          opacity: 100%;
+        }
+
+        .bi-facebook {
+          opacity: 75%;
+        }
+
+        .bi-facebook:hover {
+          opacity: 100%;
+        }
+
+        .ftr-copyright-wcag {
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+          gap: 24px;
+          margin: 32px;
+          width: calc(100% - 64px);
+          opacity: 75%;
+          font-size: 12px;
+          text-align: center;
+        }
+
+        .ftr-wcag {
+          position: relative;
+          bottom: auto;
+          right: auto;
+        }
+      }
+
+      /* =========================================================
+         DESKTOP
+      ========================================================= */
+
+      @media only screen and (min-width: 992px) {
+        .title {
+          font-size: 88px;
+          position: relative;
+        }
+
+        .results {
+          position: relative;
+          margin-top: 0;
+          left: 0px;
+        }
+
+        .grid-layout {
+          position: relative;
+          grid-template-columns: repeat(3, minmax(0, 260px));
+          column-gap: 48px;
+          row-gap: 56px;
+          max-width: 900px;
+        }
+
+        .card {
+          min-height: 370px;
+          max-height: 430px;
+        }
+
+        /* FOOTER */
+        footer {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 100%;
+          position: relative;
+          padding-top: 16px;
+          padding-bottom: 8px;
+          background-color: #0C2659;
+          color: #fafafa;
+          font-size: 12px;
+        }
+
+        .footer-content {
+          position: relative;
+          display: flex;
+          flex-direction: column;
+          width: 1720px;
+          max-width: 100%;
+        }
+
+        .footer-sections {
+          display: flex;
+          flex-direction: row;
+          align-items: normal;
+          justify-content: normal;
+          flex-wrap: nowrap;
+          gap: 72px;
+          margin: 32px;
+          width: calc(100% - 64px);
+        }
+
+        .ftr-header {
+          font-weight: bolder;
+        }
+
+        .ftr-plv {
+          display: flex;
+          flex-direction: column;
+          width: 32%;
+          text-align: justify;
+        }
+
+        .ftr-plv-desc {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          margin-top: 8px;
+          opacity: 75%;
+        }
+
+        .ftr-ql,
+        .ftr-ofcs,
+        .ftr-cnct {
+          display: flex;
+          flex-direction: column;
+          text-align: left;
+        }
+
+        .footer-links {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          margin-top: 8px;
+        }
+
+        .footer-link {
+          opacity: 75%;
+          text-decoration: none;
+          color: #fafafa;
+        }
+
+        .footer-link:hover {
+          text-decoration: underline;
+          text-underline-offset: 4px;
+          transition: all;
+          transition-duration: 0.1s;
+          opacity: 100%;
+        }
+
+        .bi-facebook {
+          opacity: 75%;
+        }
+
+        .bi-facebook:hover {
+          opacity: 100%;
+        }
+
+        .ftr-copyright-wcag {
+          display: flex;
+          flex-direction: row;
+          gap: 24px;
+          justify-content: space-between;
+          margin: 32px;
+          width: calc(100% - 64px);
+          opacity: 75%;
+          font-size: 12px;
+          text-align: center;
+        }
+
+        .ftr-wcag {
+          position: relative;
+          bottom: auto;
+          right: auto;
+        }
+      }
+
+      /* =========================================================
+         LARGE DESKTOP
+      ========================================================= */
+
+      @media only screen and (min-width: 1200px) {
+        .homepage-navbar {
+          display: flex;
+        }
+
+        .homepage-navbar-contents {
+          width: 1720px;
+          padding: 16px 32px;
+          gap: 70px;
+        }
+
+        .homepage-navbar-links {
+          display: flex;
+          gap: 28px;
+          margin-left: auto;
+        }
+
+        .homepage-navbar-actions {
+          position: initial;
+          gap: 22px;
+        }
+
+        .homepage-navbar-burger {
+          display: none;
+        }
+
+        .side-bar {
+          width: 16%;
+          min-width: 200px;
+        }
+
+        .main-content {
+          padding-left: 48px;
+          padding-right: 48px;
+        }
+
+        .title {
+          font-size: 92px;
+          position: relative;
+        }
+
+        .results {
+          position: relative;
+          margin-top: 0;
+          left:80px;
+        }
+
+        .grid-layout {
+          position: relative;
+          grid-template-columns: repeat(3, minmax(0, 270px));
+          column-gap: 64px;
+          row-gap: 64px;
+          max-width: 1050px;
+        }
+
+        .card {
+          min-height: 390px;
+          max-height: 450px;
+        }
+
+        .card-title {
+          font-size: 22px;
+        }
+
+        .card-description {
+          font-size: 11.5px;
+        }
+
+        /* FOOTER */
+        footer {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 100%;
+          position: relative;
+          padding-top: 16px;
+          padding-bottom: 8px;
+          background-color: #0C2659;
+          color: #fafafa;
+        }
+
+        .footer-content {
+          position: relative;
+          display: flex;
+          flex-direction: column;
+          width: 1720px;
+          max-width: 100%;
+        }
+
+        .footer-sections {
+          display: flex;
+          flex-direction: row;
+          align-items: normal;
+          justify-content: normal;
+          gap: 108px;
+          margin: 32px;
+          width: calc(100% - 64px);
+          font-size: 12px;
+        }
+
+        .ftr-header {
+          font-weight: bolder;
+        }
+
+        .ftr-plv {
+          display: flex;
+          flex-direction: column;
+          width: 32%;
+          text-align: justify;
+        }
+
+        .ftr-plv-desc {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          margin-top: 8px;
+          opacity: 75%;
+        }
+
+        .ftr-ql,
+        .ftr-ofcs,
+        .ftr-cnct {
+          display: flex;
+          flex-direction: column;
+          text-align: left;
+        }
+
+        .footer-links {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          margin-top: 8px;
+        }
+
+        .footer-link {
+          opacity: 80%;
+          text-decoration: none;
+          color: #fafafa;
+        }
+
+        .footer-link:hover {
+          text-decoration: underline;
+          text-underline-offset: 4px;
+          transition: all;
+          transition-duration: 0.1s;
+          opacity: 100%;
+        }
+
+        .bi-facebook {
+          opacity: 75%;
+        }
+
+        .bi-facebook:hover {
+          opacity: 100%;
+        }
+
+        .ftr-copyright-wcag {
+          display: flex;
+          flex-direction: row;
+          gap: 24px;
+          justify-content: space-between;
+          margin: 32px;
+          width: calc(100% - 64px);
+          opacity: 75%;
+          font-size: 12px;
+          text-align: center;
+        }
+
+        .ftr-wcag {
+          position: relative;
+          bottom: auto;
+          right: auto;
+        }
+      }
+
+      /* =========================================================
+         EXTRA SMALL DEVICES
+      ========================================================= */
+
+      @media only screen and (max-width: 599px) {
+        .homepage-navbar {
+          background: #edecf515;
+          backdrop-filter: blur(5px);
+          -webkit-backdrop-filter: blur(5px);
+        }
+
+        .homepage-navbar-contents {
+          justify-content: space-between;
+          padding: 12px 16px;
+        }
+
+        .homepage-navbar-logo-container {
+          gap: 8px;
+          font-size: 13px;
+        }
+
+        .homepage-navbar-logo {
+          width: 38px;
+          height: 38px;
+        }
+
+        .homepage-navbar-logo-name {
+          display: none;
+        }
+
+        .homepage-navbar-links {
+          display: none;
+        }
+
+        .homepage-navbar-actions {
+          position: absolute;
+          right: 16px;
+          margin-left: auto;
+          gap: 14px;
+        }
+
+        .homepage-navbar-student-portal {
+          display: none;
+        }
+
+        .homepage-navbar-search {
+          font-size: 17px;
+        }
+
+        .homepage-navbar-burger {
+          display: flex;
+        }
+
+        /* MAIN CONTENT MOBILE */
+        .libraries-resources-contents {
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .side-bar {
+          width: 100%;
+          min-width: 0;
+          min-height: auto;
+          padding: 24px 24px 22px;
+          border-right: none;
+          border-bottom: 1px solid rgba(99, 89, 137, 0.19);
+          gap: 16px;
+        }
+
+        .side-bar-item {
+          text-align: left;
+          font-size: 12px;
+        }
+
+        .side-bar-item.active {
+          transform: none;
+        }
+
+        .main-content {
+          width: 100%;
+          padding: 0 20px 40px;
+        }
+
+        .title {
+          width: 100%;
+          position: relative;
+          margin: 30px 0 20px;
+          text-align: left;
+          font-size: 40px;
+          line-height: 1.05;
+        }
+
+        .results {
+          position: relative;
+          display: block;
+          margin: 0;
+          font-size: 12px;
+          text-align: left;
+        }
+
+        .content-section {
+          width: 100%;
+          text-align: left;
+        }
+
+        .grid-layout {
+          position: relative;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          width: 100%;
+          max-width: 500px;
+          column-gap: 18px;
+          row-gap: 28px;
+          margin-top: 12px;
+        }
+
+        .card {
+          width: 100%;
+          min-height: 285px;
+          max-height: none;
+          border-radius: 10px;
+        }
+
+        .card-content {
+          padding: 22px 13px 14px;
+        }
+
+        .card-title {
+          font-size: 17px;
+          line-height: 1.05;
+        }
+
+        .card-description {
+          font-size: 9px;
+          line-height: 1.4;
+        }
+
+        .card-link {
+          margin-top: 9px;
+          font-size: 12px;
+        }
+
+        .card-link i {
+          font-size: 11px;
+        }
+
+        .nav-wrapper {
+          margin-top: 34px;
+          margin-bottom: 20px;
+        }
+
+        /* FOOTER */
+        footer {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 100%;
+          position: relative;
+          background-color: #0C2659;
+          color: #fafafa;
+          font-size: 14px;
+        }
+
+        .footer-content {
+          position: relative;
+          padding: 24px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-direction: column;
+          width: 100%;
+        }
+
+        .footer-sections {
+          display: flex;
+          align-items: normal;
+          justify-content: normal;
+          flex-direction: column;
+          gap: 72px;
+          margin: 32px 0;
+          width: 100%;
+        }
+
+        .ftr-header {
+          font-weight: bolder;
+        }
+
+        .ftr-plv {
+          display: flex;
+          flex-direction: column;
+          width: 100%;
+          text-align: justify;
+        }
+
+        .ftr-plv-desc {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          margin-top: 8px;
+          opacity: 90%;
+        }
+
+        .ftr-ql,
+        .ftr-ofcs,
+        .ftr-cnct {
+          display: flex;
+          flex-direction: column;
+          text-align: left;
+        }
+
+        .footer-links {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          margin-top: 8px;
+        }
+
+        .footer-link {
+          opacity: 80%;
+          text-decoration: none;
+          color: #fafafa;
+        }
+
+        .footer-link:hover {
+          text-decoration: underline;
+          text-underline-offset: 4px;
+          transition: all;
+          transition-duration: 0.1s;
+          opacity: 100%;
+        }
+
+        .bi-facebook {
+          opacity: 75%;
+        }
+
+        .bi-facebook:hover {
+          opacity: 100%;
+        }
+
+        .ftr-copyright-wcag {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-direction: column;
+          gap: 12px;
+          margin: 32px 0;
+          width: 100%;
+          opacity: 75%;
+          font-size: 14px;
+          text-align: center;
+        }
+
+        .ftr-wcag {
+          position: relative;
+          bottom: auto;
+        }
+      }
+
+      /* =========================================================
+         TINY DEVICES
+      ========================================================= */
+
+      @media only screen and (max-width: 380px) {
+        .main-content {
+          padding-left: 16px;
+          padding-right: 16px;
+        }
+
+        .grid-layout {
+          position: relative;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          column-gap: 14px;
+          row-gap: 24px;
+        }
+
+        .card {
+          min-height: 255px;
+          border-radius: 9px;
+        }
+
+        .card-content {
+          padding: 19px 11px 12px;
+        }
+
+        .card-title {
+          font-size: 15px;
+        }
+
+        .card-description {
+          font-size: 8px;
+        }
+
+        .card-link {
+          font-size: 12px;
+        }
+
+        .title {
+          font-size: 36px;
+          position: relative;
+        }
+
+        .results {
+          position: relative;
+          top: auto;
+          left: auto;
+          margin: 0;
+        }
+
+        /* FOOTER */
+        footer {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 100%;
+          position: relative;
+          background-color: #0C2659;
+          color: #fafafa;
+          font-size: 14px;
+        }
+
+        .footer-content {
+          position: relative;
+          padding: 24px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-direction: column;
+          width: 100%;
+        }
+
+        .footer-sections {
+          display: flex;
+          align-items: normal;
+          justify-content: normal;
+          flex-direction: column;
+          gap: 72px;
+          margin: 32px 0;
+          width: 100%;
+        }
+
+        .ftr-header {
+          font-weight: bolder;
+        }
+
+        .ftr-plv {
+          display: flex;
+          flex-direction: column;
+          width: 100%;
+          text-align: justify;
+        }
+
+        .ftr-plv-desc {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          margin-top: 8px;
+          opacity: 90%;
+        }
+
+        .ftr-ql,
+        .ftr-ofcs,
+        .ftr-cnct {
+          display: flex;
+          flex-direction: column;
+          text-align: left;
+        }
+
+        .footer-links {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          margin-top: 8px;
+          text-decoration: none;
+        }
+
+        .footer-link {
+          opacity: 80%;
+          text-decoration: none;
+          color: #fafafa;
+        }
+
+        .footer-link:hover {
+          text-decoration: underline;
+          text-underline-offset: 4px;
+          transition: all;
+          transition-duration: 0.1s;
+          opacity: 100%;
+        }
+
+        .bi-facebook {
+          opacity: 75%;
+        }
+
+        .bi-facebook:hover {
+          opacity: 100%;
+        }
+
+        .ftr-copyright-wcag {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-direction: column;
+          gap: 12px;
+          margin: 32px 0;
+          width: 100%;
+          opacity: 75%;
+          font-size: 14px;
+          text-align: center;
+        }
+
+        .ftr-wcag {
+          position: relative;
+          bottom: auto;
+        }
+      }
+
+      @media only screen and (max-width: 480px) {
+        .grid-layout {
+          grid-template-columns: minmax(0, 1fr);
+          max-width: 320px;
+        }
+
+        .card {
+          min-height: 360px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- =======================================================
+         NAVBAR
+    ======================================================== -->
+
+  <header class="homepage-navbar">
+
+    <div class="homepage-navbar-contents">
+
+      <a
+        href="/src/pages/index.html"
+        class="homepage-navbar-logo-container"
+        aria-label="Pamantasan ng Lungsod ng Valenzuela"
+      >
+
+        <div class="homepage-navbar-logo"></div>
+
+        <div class="homepage-navbar-logo-name">
+          <span>Pamantasan ng Lungsod</span>
+          <span>ng Valenzuela</span>
+        </div>
+
+      </a>
+
+
+      <nav
+        class="homepage-navbar-links"
+        aria-label="Main navigation"
+      >
+
+        <!-- ABOUT -->
+
+        <div
+          class="homepage-navbar-item homepage-navbar-dropdown-parent"
+        >
+
+          <span>
+            About
+            <i class="bi bi-chevron-down"></i>
+          </span>
+
+          <div class="homepage-navbar-dropdown">
+
+            <a
+              href="/src/pages/about us/abt-university-history.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              University History
+            </a>
+
+            <a
+              href="/src/pages/about us/abt-mission-vision-corevalues.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              Vision, Mission, and Core Values
+            </a>
+
+            <a
+              href="/src/pages/about us/abt-university-administration.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              University Administration
+            </a>
+
+            <a
+              href="/src/pages/about us/abt-campus-facilities.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              Campus Facilities
+            </a>
+
+            <a
+              href="/src/pages/about us/abt-accreditation-and-recognition.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              Accreditations and Recognitions
+            </a>
+
+          </div>
+
+        </div>
+
+
+        <!-- ACADEMICS -->
+
+        <div
+          class="homepage-navbar-item homepage-navbar-dropdown-parent"
+        >
+
+          <span>
+            Academics
+            <i class="bi bi-chevron-down"></i>
+          </span>
+
+          <div class="homepage-navbar-dropdown">
+
+            <a
+              href="/src/pages/academics/academics-colleges.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              Colleges
+            </a>
+
+            <a
+              href="/src/pages/academics/academics-faculty-directory.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              Faculty Directory
+            </a>
+
+            <a
+              href="/src/pages/academics/academics-academic-calendar.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              Academic Calendar
+            </a>
+
+            <a
+              href="/src/pages/academics/academics-libraries-resources.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              Libraries &amp; Resources
+            </a>
+
+          </div>
+
+        </div>
+
+
+        <a href="/src/pages/admissions/admissions.html" class="homepage-navbar-item">
+          Admissions
+        </a>
+
+        <a href="/src/pages/studentservices/student-services.html" class="homepage-navbar-item">
+          Student Services
+        </a>
+
+        <a href="/src/pages/research/research.html" class="homepage-navbar-item">
+          Research
+        </a>
+
+        <a href="/src/pages/contact/contact.html" class="homepage-navbar-item">
+          Contact
+        </a>
+
+        <a href="/src/pages/newsandevents/news-and-events.html" class="homepage-navbar-item">
+          News &amp; Events
+        </a>
+
+      </nav>
+
+
+      <!-- NAVBAR ACTIONS -->
+
+      <div class="homepage-navbar-actions">
+
+        <a
+          href="#"
+          class="homepage-navbar-student-portal"
+        >
+          STUDENT PORTAL
+        </a>
+
+        <button
+          class="homepage-navbar-search"
+          type="button"
+          aria-label="Search"
+        >
+          <i class="bi bi-search"></i>
+        </button>
+         <section class="search-panel" id="searchPanel" aria-hidden="true">
+          <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Site search">
+            <div class="search-field">
+              <input id="siteSearchInput" type="search" placeholder="Type to search..." autocomplete="off" />
+              <button id="searchAction" type="button" aria-label="Search">
+                <i class="bi bi-search"></i>
+              </button>
+            </div>
+            <p class="search-caption" id="searchCaption">Frequently Searched for</p>
+            <ul class="search-results" id="searchResults"></ul>
+          </div>
+        </section>
+
+        <button
+          class="homepage-navbar-burger"
+          type="button"
+          onclick="toggleHomepageMobileNavigation()"
+          aria-label="Open navigation menu"
+          aria-controls="homepageMobileNavigation"
+          aria-expanded="false"
+        >
+          <i class="bi bi-list"></i>
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- MOBILE NAVIGATION -->
+
+    <nav
+      id="homepageMobileNavigation"
+      class="homepage-mobile-navigation"
+      aria-label="Mobile navigation"
+    >
+
+      <div class="homepage-mobile-navigation-items">
+
+        <a
+          href="#"
+          class="homepage-mobile-navigation-item"
+        >
+          About
+        </a>
+
+        <a
+          href="/src/pages/about us/abt-university-history.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          University History
+        </a>
+
+        <a
+          href="/src/pages/about us/abt-mission-vision-corevalues.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          Vision, Mission, and Core Values
+        </a>
+
+        <a
+          href="/src/pages/about us/abt-campus-facilities.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          Campus Facilities
+        </a>
+
+        <a
+          href="/src/pages/about us/abt-accreditation-and-recognition.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          Accreditations and Recognitions
+        </a>
+
+        <a
+          href="#"
+          class="homepage-mobile-navigation-item"
+        >
+          Academics
+        </a>
+
+        <a
+          href="/src/pages/academics/academics-colleges.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          Colleges
+        </a>
+
+        <a
+          href="/src/pages/academics/academics-faculty-directory.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          Faculty Directory
+        </a>
+
+        <a
+          href="/src/pages/academics/academics-academic-calendar.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          Academic Calendar
+        </a>
+
+        <a
+          href="/src/pages/academics/academics-libraries-resources.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          Libraries &amp; Resources
+        </a>
+
+        <a
+          href="/src/pages/admissions/admissions.html"
+          class="homepage-mobile-navigation-item"
+        >
+          Admissions
+        </a>
+
+        <a
+          href="/src/pages/studentservices/student-services.html"
+          class="homepage-mobile-navigation-item"
+        >
+          Student Services
+        </a>
+
+        <!--STUDENT PORTAL LINK NEEDED-->
+        <a
+          href="#"
+          class="homepage-mobile-navigation-item"
+        >
+          Student Portal
+        </a>
+
+        <a
+          href="/src/pages/research/research.html"
+          class="homepage-mobile-navigation-item"
+        >
+          Research
+        </a>
+
+        <a
+          href="/src/pages/contact/contact.html"
+          class="homepage-mobile-navigation-item"
+        >
+          Contact
+        </a>
+
+        <a
+          href="/src/pages/newsandevents/news-and-events.html"
+          class="homepage-mobile-navigation-item"
+        >
+          News
+        </a>
+      </div>
+    </nav>
+  </header>
+
+
+    <!-- =======================================================
+         LIBRARIES AND RESOURCES CONTENT
+    ======================================================== -->
+
+    <section class="libraries-resources">
+      <div class="libraries-resources-contents">
+        <aside class="side-bar" aria-label="Library resource filters">
+          <div class="filter-wrapper">
+            <p>Search by keyword</p>
+            <input type="search" id="search" name="keyword" placeholder="Enter title, author, etc." aria-label="Search library resources by keyword">
+          </div>
+
+          <div class="filter-wrapper">
+            <p>Search by date range</p>
+
+            <label for="from-date" class="date-label">From</label><br>
+            <input type="date" id="from-date" name="from-date">
+            <br>
+
+            <label for="to-date" class="date-label">To</label><br>
+            <input type="date" id="to-date" name="to-date">
+          </div>
+
+          <div class="filter-wrapper">
+            <p>Filter by category</p>
+
+            <div class="checkbox-filter-wrapper">
+              <div class="filter">
+                <input type="checkbox" id="topic-local" name="topic" value="local">
+                <label for="topic-local">Local</label>
+              </div>
+
+              <div class="filter">
+                <input type="checkbox" id="topic-foreign" name="topic" value="foreign">
+                <label for="topic-foreign">Foreign</label>
+              </div>
+
+              <div class="filter">
+                <input type="checkbox" id="topic-plv" name="topic" value="plv">
+                <label for="topic-plv">PLV</label>
+              </div>
+
+              <div class="filter">
+                <input type="checkbox" id="topic-theology" name="topic" value="theology">
+                <label for="topic-theology">Theology &amp; Apologetics</label>
+              </div>
+
+              <div class="filter">
+                <input type="checkbox" id="topic-it" name="topic" value="it">
+                <label for="topic-it">IT</label>
+              </div>
+
+              <div class="filter">
+                <input type="checkbox" id="topic-accounting" name="topic" value="accounting">
+                <label for="topic-accounting">Accounting</label>
+              </div>
+
+              <div class="filter">
+                <input type="checkbox" id="topic-humanities" name="topic" value="humanities">
+                <label for="topic-humanities">Humanities</label>
+              </div>
+
+              <div class="filter">
+                <input type="checkbox" id="topic-biology" name="topic" value="biology">
+                <label for="topic-biology">Biology</label>
+              </div>
+
+              <div class="filter">
+                <input type="checkbox" id="topic-education" name="topic" value="education">
+                <label for="topic-education">Education</label>
+              </div>
+
+              <div class="filter">
+                <input type="checkbox" id="topic-mathematics" name="topic" value="mathematics">
+                <label for="topic-mathematics">Mathematics</label>
+              </div>
+
+              <div class="filter">
+                <input type="checkbox" id="topic-fiction" name="topic" value="fiction">
+                <label for="topic-fiction">Fiction</label>
+              </div>
+
+              <div class="filter">
+                <input type="checkbox" id="topic-non-fiction" name="topic" value="non-fiction">
+                <label for="topic-non-fiction">Non-fiction</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="filter-wrapper">
+            <p>Filter by material</p>
+
+            <div class="checkbox-filter-wrapper">
+              <div class="filter">
+                <input type="checkbox" id="material-ebook" name="material" value="e-book">
+                <label for="material-ebook">E-book</label>
+              </div>
+
+              <div class="filter">
+                <input type="checkbox" id="material-website" name="material" value="website">
+                <label for="material-website">Website</label>
+              </div>
+
+              <div class="filter">
+                <input type="checkbox" id="material-image" name="material" value="image">
+                <label for="material-image">Image</label>
+              </div>
+
+              <div class="filter">
+                <input type="checkbox" id="material-video" name="material" value="video">
+                <label for="material-video">Video</label>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <main class="main-content">
+          <section id="libraries-resources" class="content-section active-section" aria-hidden="false">
+            <div class="title-wrapper">
+              <h1 class="title">Libraries &amp; Resources</h1>
+            </div>
+
+            <div class="libraries-resources-container">
+              <span class="results" aria-live="polite">0 Results</span>
+              <div id="libraryResourcePages" class="dynamic-pagination-pages"></div>
+            </div>
+
+            <div class="nav-wrapper" data-pagination="libraries-resources">
+              <button type="button" class="pagination-arrow pagination-prev" aria-label="Previous library resources page">
+                <i class="bi bi-chevron-left"></i>
+              </button>
+
+              <div class="num-pagination">
+                <button class="page-no">1</button>
+                <button class="page-no">2</button>
+                <button class="page-no">3</button>
+              </div>
+
+              <button type="button" class="pagination-arrow pagination-next" aria-label="Next library resources page">
+                <i class="bi bi-chevron-right"></i>
+              </button>
+            </div>
+          </section>
+        </main>
+      </div>
+    </section>
+<!--FOOTER-->
+    <footer id="footer">
+        <div class="footer-content">
+            <div class="footer-sections">
+                <div class="ftr-plv">
+                    <p class="ftr-header">PLV</p>
+                    <p class="ftr-plv-desc">Pamantasan ng Lungsod ng Valenzuela is an institution of the City Government of Valenzuela, established to provide accessible, quality higher education to its residents.</p>
+                </div>
+                <div class="ftr-ql">
+                    <p class="ftr-header">QUICK LINKS</p>
+                    <div class="footer-links">
+                        <a href="/src/pages/admissions/admissions.html" class="footer-link">Admissions</a>
+                        <a href="" class="footer-link">Student Portal</a>
+                        <a href="/src/pages/academics/academics-academic-calendar.html" class="footer-link">Academic Calendar</a>
+                        <a href="/src/pages/studentservices/student-services.html" class="footer-link">Student Handbook</a>
+                    </div>  
+                </div>
+                <div class="ftr-ofcs">
+                    <p class="ftr-header">OFFICES</p>
+                    <div class="footer-links">
+                        <a href="/src/pages/academics/academics-faculty-directory.html" class="footer-link">Faculty</a>
+                        <a href="/src/pages/academics/academics-libraries-resources.html" class="footer-link">Library</a>
+                        <a href="/src/pages/studentservices/student-services.html" class="footer-link">Career Services</a>
+                    </div>
+                </div>
+                <div class="ftr-cnct">
+                    <p class="ftr-header">CONNECT</p>
+                    <div class="footer-links">
+                        <a href="/src/pages/contact/contact.html" class="footer-link">Office Directory</a>
+                        <i class="bi bi-facebook"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="ftr-copyright-wcag">
+                <p>© 2026 Pamantasan ng Lungsod ng Valenzuela City Government of Valenzuela</p>
+                <p class="ftr-wcag">WCAG 2.1.AA Data Privacy Act (RA 1017) compliant</p>
+            </div>
+           
+        </div>
+    </footer>
+    <script>
+      /* =======================================================
+         LIBRARY RESOURCE DATA
+         Date format -> YYYY-MM-DD.
+      ======================================================== */
+
+      const libraryResources = [
+        {
+          id: "material1",
+          image: "https://plus.unsplash.com/premium_photo-1669652639337-c513cc42ead6?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+          title: "Book of Computer Studies",
+          author: "Juan Cruz",
+          desc: "BSIT, BSCS, and Information Systems tracks built around real-city government systems work.",
+          linkText: "View material",
+          link: "#",
+          date: "2026-01-15",
+          topics: ["local", "plv", "it", "non-fiction"],
+          material: "e-book"
+        },
+        {
+          id: "material2",
+          image: "",
+          title: "Theology and Apologetics",
+          author: "Sam Shamoun",
+          desc: "Short Description here",
+          linkText: "View material",
+          link: "#",
+          date: "2026-03-05",
+          topics: ["foreign", "theology", "humanities", "non-fiction"],
+          material: "website"
+        },
+        {
+          id: "material3",
+          image: "",
+          title: "Data Algorithm and its application to the Modern World",
+          author: "Author's Name",
+          desc: "Short Description here",
+          linkText: "View material",
+          link: "#",
+          date: "2026-02-10",
+          topics: ["foreign", "it", "education", "non-fiction"],
+          material: "e-book"
+        },
+        {
+          id: "material4",
+          image: "",
+          title: "Accounting 101",
+          author: "Author's Name",
+          desc: "Short Description here",
+          linkText: "View material",
+          link: "#",
+          date: "2026-04-12",
+          topics: ["local", "accounting", "education", "non-fiction"],
+          material: "video"
+        },
+        {
+          id: "material5",
+          image: "",
+          title: "The Beauty of Biology",
+          author: "Author's Name",
+          desc: "Short Description here",
+          linkText: "View material",
+          link: "#",
+          date: "2026-05-20",
+          topics: ["foreign", "biology", "education", "non-fiction"],
+          material: "image"
+        },
+        {
+          id: "material6",
+          image: "",
+          title: "Contemporary Humanities",
+          author: "Author's Name",
+          desc: "Short Description here",
+          linkText: "View material",
+          link: "#",
+          date: "2026-06-18",
+          topics: ["humanities", "non-fiction"],
+          material: "e-book"
+        },
+        {
+          id: "material7",
+          image: "",
+          title: "Contemporary Humanities",
+          author: "Author's Name",
+          desc: "Short Description here",
+          linkText: "View material",
+          link: "#",
+          date: "2026-06-18",
+          topics: ["humanities", "non-fiction"],
+          material: "website"
+        },
+        {
+          id: "material8",
+          image: "",
+          title: "Contemporary Humanities",
+          author: "Author's Name",
+          desc: "Short Description here",
+          linkText: "View material",
+          link: "#",
+          date: "2026-06-18",
+          topics: ["humanities", "non-fiction"],
+          material: "image"
+        },
+        {
+          id: "material9",
+          image: "",
+          title: "Contemporary Humanities",
+          author: "Author's Name",
+          desc: "Short Description here",
+          linkText: "View material",
+          link: "#",
+          date: "2026-06-18",
+          topics: ["humanities", "non-fiction"],
+          material: "video"
+        }
+      ];
+
+      const cardsLimit = 100;
+
+      const paginationState = {
+        currentPage: 1,
+        filteredData: [...libraryResources]
+      };
+
+      /* =======================================================
+         MOBILE NAVIGATION
+      ======================================================== */
+
+      function toggleHomepageMobileNavigation() {
+        const mobileNavigation = document.getElementById("homepageMobileNavigation");
+        const burgerButton = document.querySelector(".homepage-navbar-burger");
+
+        if (!mobileNavigation) return;
+
+        const isOpen = mobileNavigation.classList.toggle("open");
+
+        if (burgerButton) {
+          burgerButton.setAttribute("aria-expanded", isOpen ? "true" : "false");
+          burgerButton.setAttribute(
+            "aria-label",
+            isOpen ? "Close navigation menu" : "Open navigation menu"
+          );
+
+          const icon = burgerButton.querySelector("i");
+
+          if (icon) {
+            icon.className = isOpen ? "bi bi-x-lg" : "bi bi-list";
+          }
+        }
+      }
+
+      function closeHomepageMobileNavigation() {
+        const mobileNavigation = document.getElementById("homepageMobileNavigation");
+        const burgerButton = document.querySelector(".homepage-navbar-burger");
+
+        if (mobileNavigation) {
+          mobileNavigation.classList.remove("open");
+        }
+
+        if (burgerButton) {
+          burgerButton.setAttribute("aria-expanded", "false");
+          burgerButton.setAttribute("aria-label", "Open navigation menu");
+
+          const icon = burgerButton.querySelector("i");
+
+          if (icon) {
+            icon.className = "bi bi-list";
+          }
+        }
+      }
+
+      function focusLibrarySearch() {
+        const libsearchInput = document.getElementById("search");
+
+        if (!libsearchInput) return;
+
+        libsearchInput.focus();
+
+        libsearchInput.scrollIntoView({
+          behavior: "smooth",
+          block: "center"
+        });
+      }
+
+      document.querySelectorAll(".homepage-mobile-navigation-item").forEach((navigationItem) => {
+        navigationItem.addEventListener("click", (event) => {
+          const href = navigationItem.getAttribute("href");
+
+          if (
+            href === "#" ||
+            navigationItem.classList.contains("placeholder-link")
+          ) {
+            event.preventDefault();
+          }
+
+          closeHomepageMobileNavigation();
+        });
+      });
+
+      document.querySelectorAll(".placeholder-link").forEach((link) => {
+        link.addEventListener("click", (event) => {
+          event.preventDefault();
+          closeHomepageMobileNavigation();
+        });
+      });
+
+      document.addEventListener("click", (event) => {
+        const mobileNavigation = document.getElementById("homepageMobileNavigation");
+        const burgerButton = document.querySelector(".homepage-navbar-burger");
+
+        if (!mobileNavigation || !burgerButton) return;
+
+        const clickedInsideNavigation = mobileNavigation.contains(event.target);
+        const clickedBurger = burgerButton.contains(event.target);
+
+        if (
+          mobileNavigation.classList.contains("open") &&
+          !clickedInsideNavigation &&
+          !clickedBurger
+        ) {
+          closeHomepageMobileNavigation();
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          closeHomepageMobileNavigation();
+        }
+      });
+
+      /* =======================================================
+         CREATE LIBRARY RESOURCE CARD
+      ======================================================== */
+
+      function createLibraryResourceCard(item) {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.setAttribute("data-card-id", item.id);
+        card.setAttribute("data-material", item.material || "");
+
+        if (item.image) {
+          card.style.backgroundImage = `url("${item.image}")`;
+        }
+
+        const cardContent = document.createElement("div");
+        cardContent.className = "card-content";
+
+        if (item.title) {
+          const title = document.createElement("h2");
+          title.className = "card-title";
+          title.textContent = item.title;
+          cardContent.appendChild(title);
+        }
+
+        if (item.author) {
+          const author = document.createElement("h4");
+          author.className = "card-author";
+          author.textContent = item.author;
+          cardContent.appendChild(author);
+        }
+
+        if (item.desc) {
+          const description = document.createElement("p");
+          description.className = "card-description";
+          description.textContent = item.desc;
+          cardContent.appendChild(description);
+        }
+
+        if (item.linkText) {
+          const link = document.createElement("a");
+          link.className = "card-link";
+          link.href = item.link || "#";
+
+          const linkText = document.createElement("span");
+          linkText.textContent = item.linkText;
+
+          const arrow = document.createElement("span");
+          arrow.className = "view-arrow";
+          arrow.textContent = "⟶";
+
+          link.append(linkText, arrow);
+          cardContent.appendChild(link);
+        }
+
+        card.appendChild(cardContent);
+
+        return card;
+      }
+
+      /* =======================================================
+         SEARCH AND FILTERS
+      ======================================================== */
+
+      const libsearchInput = document.getElementById("search");
+      const fromDateInput = document.getElementById("from-date");
+      const toDateInput = document.getElementById("to-date");
+
+      const topicCheckboxes = document.querySelectorAll('input[name="topic"]');
+      const materialCheckboxes = document.querySelectorAll('input[name="material"]');
+
+      function getSelectedFilters(checkboxes) {
+        return Array.from(checkboxes)
+          .filter((checkbox) => checkbox.checked)
+          .map((checkbox) => checkbox.value.toLowerCase());
+      }
+
+      function filterLibraryResources() {
+        const keyword = (libsearchInput?.value || "").trim().toLowerCase();
+        const fromDate = fromDateInput?.value || "";
+        const toDate = toDateInput?.value || "";
+
+        const selectedTopics = getSelectedFilters(topicCheckboxes);
+        const selectedMaterials = getSelectedFilters(materialCheckboxes);
+
+        if (fromDate && toDate && fromDate > toDate) {
+          toDateInput.setCustomValidity(
+            '"To" date must be on or after the "From" date.'
+          );
+          toDateInput.reportValidity();
+          return;
+        }
+
+        if (toDateInput) {
+          toDateInput.setCustomValidity("");
+        }
+
+        const filteredData = libraryResources.filter((item) => {
+          const searchableText = [
+            item.id,
+            item.title,
+            item.author,
+            item.desc,
+            item.linkText,
+            item.material,
+            ...(item.topics || [])
+          ].join(" ").toLowerCase();
+
+          const matchesKeyword =
+            !keyword || searchableText.includes(keyword);
+
+          const itemDate = item.date || "";
+
+          const matchesFromDate =
+            !fromDate || (itemDate && itemDate >= fromDate);
+
+          const matchesToDate =
+            !toDate || (itemDate && itemDate <= toDate);
+
+          const itemTopics = (item.topics || []).map((topic) =>
+            topic.toLowerCase()
+          );
+
+          const matchesTopics =
+            selectedTopics.length === 0 ||
+            selectedTopics.some((topic) => itemTopics.includes(topic));
+
+          const itemMaterial = (item.material || "").toLowerCase();
+
+          const matchesMaterials =
+            selectedMaterials.length === 0 ||
+            selectedMaterials.includes(itemMaterial);
+
+          return (
+            matchesKeyword &&
+            matchesFromDate &&
+            matchesToDate &&
+            matchesTopics &&
+            matchesMaterials
+          );
+        });
+
+        paginationState.filteredData = filteredData;
+        paginationState.currentPage = 1;
+
+        renderLibraryResourcePagination(
+          filteredData,
+          "libraryResourcePages"
+        );
+
+        updateResultsCount(filteredData.length);
+
+        const paginationWrapper = document.querySelector(
+          '.nav-wrapper[data-pagination="libraries-resources"]'
+        );
+
+        if (paginationWrapper) {
+          setPaginationPage(paginationWrapper, 1, false);
+        }
+      }
+
+      function updateResultsCount(count) {
+        const resultsElement = document.querySelector(
+          "#libraries-resources .results"
+        );
+
+        if (!resultsElement) return;
+
+        resultsElement.textContent =
+          `${count} ${count === 1 ? "Result" : "Results"}`;
+      }
+
+      if (libsearchInput) {
+        libsearchInput.addEventListener("input", filterLibraryResources);
+      }
+
+      if (fromDateInput) {
+        fromDateInput.addEventListener("change", filterLibraryResources);
+      }
+
+      if (toDateInput) {
+        toDateInput.addEventListener("change", filterLibraryResources);
+      }
+
+      topicCheckboxes.forEach((checkbox) => {
+        checkbox.addEventListener("change", filterLibraryResources);
+      });
+
+      materialCheckboxes.forEach((checkbox) => {
+        checkbox.addEventListener("change", filterLibraryResources);
+      });
+
+      /* =======================================================
+         RENDER LIBRARY RESOURCE PAGINATION
+      ======================================================== */
+
+      function renderLibraryResourcePagination(data, pagesContainerId) {
+        const pagesContainer = document.getElementById(pagesContainerId);
+
+        if (!pagesContainer) return;
+
+        pagesContainer.innerHTML = "";
+
+        const totalPages = Math.ceil(data.length / cardsLimit);
+
+        if (data.length === 0) {
+          const emptyState = document.createElement("p");
+          emptyState.className = "no-results";
+          emptyState.textContent =
+            "No library resources match your search or filters.";
+
+          pagesContainer.appendChild(emptyState);
+
+          createPaginationDots(totalPages);
+          setPaginationPage(
+            document.querySelector(
+              '.nav-wrapper[data-pagination="libraries-resources"]'
+            ),
+            1,
+            false
+          );
+          return;
+        }
+
+        for (let pageIndex = 0; pageIndex < totalPages; pageIndex++) {
+          const start = pageIndex * cardsLimit;
+          const end = start + cardsLimit;
+          const pageItems = data.slice(start, end);
+
+          const page = document.createElement("div");
+          page.className = "pagination-page";
+
+          if (pageIndex === 0) {
+            page.classList.add("active-page");
+          }
+
+          page.dataset.page = String(pageIndex + 1);
+
+          const grid = document.createElement("div");
+          grid.className = "grid-layout";
+
+          pageItems.forEach((item) => {
+            grid.appendChild(createLibraryResourceCard(item));
+          });
+
+          page.appendChild(grid);
+          pagesContainer.appendChild(page);
+        }
+
+        createPaginationDots(totalPages);
+      }
+
+      /* =======================================================
+         PAGINATION DOTS
+      ======================================================== */
+
+      function createPaginationDots(totalPages) {
+        const paginationWrapper = document.querySelector(
+          '.nav-wrapper[data-pagination="libraries-resources"]'
+        );
+
+        if (!paginationWrapper) return;
+
+        const dotContainer = paginationWrapper.querySelector(".dot-pagination");
+
+        if (!dotContainer) return;
+
+        dotContainer.innerHTML = "";
+
+        for (let pageNumber = 1; pageNumber <= totalPages; pageNumber++) {
+          const dot = document.createElement("button");
+          dot.type = "button";
+          dot.className = "dot";
+
+          if (pageNumber === 1) {
+            dot.classList.add("active");
+            dot.setAttribute("aria-current", "page");
+          }
+
+          dot.dataset.page = String(pageNumber);
+          dot.setAttribute(
+            "aria-label",
+            `Library resources page ${pageNumber}`
+          );
+
+          dot.addEventListener("click", () => {
+            setPaginationPage(paginationWrapper, pageNumber, true);
+          });
+
+          dotContainer.appendChild(dot);
+        }
+      }
+
+      /* =======================================================
+         SET PAGINATION PAGE
+      ======================================================== */
+
+      function setPaginationPage(paginationWrapper, pageNumber, shouldScroll) {
+        if (!paginationWrapper) return;
+
+        const contentSection = paginationWrapper.closest(".content-section");
+
+        if (!contentSection) return;
+
+        const pages = contentSection.querySelectorAll(".pagination-page");
+        const dots = paginationWrapper.querySelectorAll(".dot");
+        const previousButton = paginationWrapper.querySelector(".pagination-prev");
+        const nextButton = paginationWrapper.querySelector(".pagination-next");
+
+        const totalPages = pages.length;
+
+        paginationState.currentPage = totalPages
+          ? Math.min(Math.max(Number(pageNumber) || 1, 1), totalPages)
+          : 1;
+
+        if (totalPages === 0) {
+          if (previousButton) previousButton.disabled = true;
+          if (nextButton) nextButton.disabled = true;
+          return;
+        }
+
+        let currentPage = Number(pageNumber);
+
+        if (Number.isNaN(currentPage) || currentPage < 1) {
+          currentPage = 1;
+        }
+
+        if (currentPage > totalPages) {
+          currentPage = totalPages;
+        }
+
+        paginationState.currentPage = currentPage;
+
+        pages.forEach((page) => {
+          const pageValue = Number(page.dataset.page);
+
+          page.classList.toggle("active-page", pageValue === currentPage);
+        });
+
+        dots.forEach((dot) => {
+          const dotPage = Number(dot.dataset.page);
+          const isActive = dotPage === currentPage;
+
+          dot.classList.toggle("active", isActive);
+
+          if (isActive) {
+            dot.setAttribute("aria-current", "page");
+          } else {
+            dot.removeAttribute("aria-current");
+          }
+        });
+
+        if (previousButton) {
+          previousButton.disabled = currentPage === 1;
+        }
+
+        if (nextButton) {
+          nextButton.disabled = currentPage === totalPages;
+        }
+
+        if (shouldScroll) {
+          const title = contentSection.querySelector(".title");
+
+          if (title) {
+            const titleTop =
+              title.getBoundingClientRect().top +
+              window.scrollY -
+              20;
+
+            window.scrollTo({
+              top: titleTop,
+              behavior: "smooth"
+            });
+          }
+        }
+      }
+
+      /* =======================================================
+         PAGINATION ARROWS
+      ======================================================== */
+
+      document.querySelectorAll(
+        '.nav-wrapper[data-pagination="libraries-resources"]'
+      ).forEach((paginationWrapper) => {
+        const previousButton = paginationWrapper.querySelector(".pagination-prev");
+        const nextButton = paginationWrapper.querySelector(".pagination-next");
+
+        if (previousButton) {
+          previousButton.addEventListener("click", () => {
+            const currentPage = paginationState.currentPage;
+
+            if (currentPage > 1) {
+              setPaginationPage(
+                paginationWrapper,
+                currentPage - 1,
+                true
+              );
+            }
+          });
+        }
+
+        if (nextButton) {
+          nextButton.addEventListener("click", () => {
+            const currentPage = paginationState.currentPage;
+            const totalPages = paginationWrapper
+              .closest(".content-section")
+              .querySelectorAll(".pagination-page").length;
+
+            if (currentPage < totalPages) {
+              setPaginationPage(
+                paginationWrapper,
+                currentPage + 1,
+                true
+              );
+            }
+          });
+        }
+      });
+
+      /* =======================================================
+         INITIALIZE LIBRARIES AND RESOURCES
+      ======================================================== */
+
+      renderLibraryResourcePagination(
+        paginationState.filteredData,
+        "libraryResourcePages"
+      );
+
+      updateResultsCount(paginationState.filteredData.length);
+
+      document.querySelectorAll(
+        '.nav-wrapper[data-pagination="libraries-resources"]'
+      ).forEach((paginationWrapper) => {
+        setPaginationPage(paginationWrapper, 1, false);
+      });
+
+      /* =======================================================
+         RESIZE
+      ======================================================== */
+
+      window.addEventListener("resize", () => {
+        if (window.innerWidth >= 1200) {
+          closeHomepageMobileNavigation();
+        }
+      });
+
+         const searchPanel = document.querySelector("#searchPanel");
+        const searchInput = document.querySelector("#siteSearchInput");
+        const searchAction = document.querySelector("#searchAction");
+        const searchResults = document.querySelector("#searchResults");
+        const searchCaption = document.querySelector("#searchCaption");
+        const searchItems = [
+          "How to apply online?", "How to apply onsite?", "How to pay for tuition online?",
+          "Start of school year 2027-2028", "Start of Prelim examinations?", "Programs offered",
+          "Basic Education", "Academic Calendar", "Admissions", "Student Services",
+          "Faculty Directory", "Libraries & Resources"
+        ];
+        function renderSearch() {
+          const query = searchInput.value.trim().toLowerCase();
+          const matches = query ? searchItems.filter((item) => item.toLowerCase().includes(query)) : searchItems.slice(0, 6);
+          searchCaption.textContent = query ? "Suggestions" : "Frequently Searched for";
+          searchResults.innerHTML = matches.length
+            ? matches.map((item) => `<li><button class="search-result" type="button">${escapeHtml(item)}</button></li>`).join("")
+            : '<li class="event-empty">No results found.</li>';
+        }
+        function closeSearch() {
+          searchPanel.classList.remove("open");
+          searchPanel.setAttribute("aria-hidden", "true");
+        }
+        document.querySelector(".homepage-navbar-search").addEventListener("click", () => {
+          searchPanel.classList.add("open");
+          searchPanel.setAttribute("aria-hidden", "false");
+          searchInput.focus();
+          renderSearch();
+        });
+        searchInput.addEventListener("input", renderSearch);
+        searchAction.addEventListener("click", () => {
+          if (searchInput.value) {
+            searchInput.value = "";
+            renderSearch();
+            searchInput.focus();
+          }
+        });
+        searchPanel.addEventListener("click", (event) => {
+          if (event.target === searchPanel) closeSearch();
+        });
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape") closeSearch();
+        });
+    </script>
+  </body>
+</html>

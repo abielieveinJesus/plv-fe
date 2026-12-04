@@ -1,0 +1,3253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <link rel="icon" type="image/svg+xml" href="/src/assets/plv_logo.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Akatab:wght@400;500;600;700;800;900&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap" rel="stylesheet">
+  <title>Pamantasan ng Lungsod ng Valenzuela</title>
+  <style>
+   /*Global styles*/
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html,
+    body {
+      width: 100%;
+      min-height: 100%;
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+      color: #0f172a;
+      font-family: "Akatab", sans-serif;
+      font-weight: 400;
+      font-style: normal;
+      overflow-x: hidden;
+      align-items: center;
+      justify-content: center;
+    }
+    h1,h2,h3,h4{
+      color: #0C2659;
+    }
+    body::-webkit-scrollbar {
+      display: none;
+    }
+    a,
+    button,
+    i {
+      cursor: pointer;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    button {
+      font-family: inherit;
+    }
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .radley-regular {
+      font-family: "Radley", serif;
+      font-weight: 400;
+      font-style: normal;
+    }
+
+    .radley-regular-italic {
+      font-family: "Radley", serif;
+      font-weight: 400;
+      font-style: italic;
+    }
+    /* =========================================================
+       NAVBAR
+    ========================================================= */
+    .homepage-navbar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      color: #ffffff;
+    }
+    .homepage-navbar-contents {
+      position: relative;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      width: 100%;
+      max-width: 1720px;
+      padding: 16px 32px;
+      gap: 32px;
+    }
+    .homepage-navbar-logo-container {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-shrink: 0;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .homepage-navbar-logo {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background-color: #ffffff;
+      background-image: url("/src/assets/plv_logo.png");
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      overflow: hidden;
+    }
+    .homepage-navbar-logo-name {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      white-space: nowrap;
+    }
+    .homepage-navbar-links {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      margin-left: auto;
+    }
+    .homepage-navbar-item {
+      position: relative;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      min-height: 32px;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      text-shadow: 0 0 0 currentColor;
+      transition:
+        color 0.25s ease,
+        text-shadow 0.25s ease;
+    }
+    .homepage-navbar-item:hover {
+      color: #ffffff;
+      text-shadow:
+        0 0 0.65px #ffffff,
+        0 0 0.65px #ffffff;
+    }
+    .homepage-navbar-dropdown-parent {
+      position: relative;
+    }
+    .homepage-navbar-dropdown {
+      position: absolute;
+      top: calc(100% + 2px);
+      left: -16px;
+      z-index: 250;
+      display: none;
+      flex-direction: column;
+      min-width: 260px;
+      padding: 18px 16px;
+      gap: 14px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.98);
+      color: #0c2659;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+    }
+
+    .homepage-navbar-dropdown-parent:hover .homepage-navbar-dropdown {
+      display: flex;
+    }
+    .homepage-navbar-dropdown-item {
+      display: block;
+      color: #0c2659;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.4;
+      text-shadow: none;
+      transition:
+        color 0.2s ease,
+        padding-left 0.2s ease;
+    }
+    .homepage-navbar-dropdown-item:hover {
+      color: #183a7a;
+      padding-left: 4px;
+    }
+    .homepage-navbar-actions {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      flex-shrink: 0;
+      margin-left: 8px;
+    }
+    .homepage-navbar-student-portal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 14px;
+      border: 1px solid #ffffff;
+      border-radius: 3px;
+      background: #ffffff;
+      color: #183a7a;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      transition:
+        background 0.2s ease,
+        color 0.2s ease;
+    }
+    .homepage-navbar-student-portal:hover {
+      background: transparent;
+      color: #ffffff;
+    }
+    .homepage-navbar-search {
+      border: none;
+      outline: none;
+      background: transparent;
+      color: #ffffff;
+      font-size: 18px;
+      line-height: 1;
+    }
+    .homepage-navbar-search:hover {
+      color: #f5c518;
+    }
+    .homepage-navbar-burger {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      color: #ffffff;
+      font-size: 26px;
+      line-height: 1;
+    }
+    .homepage-mobile-navigation {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      z-index: 190;
+      display: none;
+      width: 100%;
+      background: #ffffff;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+    }
+    .homepage-mobile-navigation.open {
+      display: block;
+    }
+    .homepage-mobile-navigation-items {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+    }
+    .homepage-mobile-navigation-item {
+      display: block;
+      width: 100%;
+      padding: 14px 24px;
+      color: #183a7a;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+    }
+    .homepage-mobile-navigation-item:hover {
+      background: #f4f6fa;
+    }
+    .homepage-mobile-navigation-subitem {
+      padding-left: 42px;
+      background: #fafafa;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .search-panel {
+        position: absolute;
+        right: 24px;
+        top: -10px;
+        bottom: 0px;
+        z-index: 500;
+        display: none;
+        padding: 86px 18px 18px;
+      }
+      .search-panel.open {
+        display: block;
+      }
+     .search-dialog {
+        width: 254px;
+        min-height: 310px;
+        margin: 0 auto;
+        padding: 20px;
+        border-radius: 4px;
+        background: #fff;
+        box-shadow: 0 10px 35px #0c26591a;
+      }
+      .search-field {
+        display: flex;
+        align-items: center;
+        border: 1px solid #9ca3af;
+        border-radius: 3px;
+      }
+      .search-field input {
+        width: 100%;
+        padding: 10px;
+        border: 0;
+        outline: 0;
+        font: inherit;
+      }
+      .search-field button {
+        width: 42px;
+        border: 0;
+        background: transparent;
+        color: #0c2659;
+      }
+      .search-caption {
+        margin: 10px 2px 6px;
+        color: #8a8f98;
+        font-size: 10px;
+      }
+      .search-results {
+        list-style: none;
+      }
+      .search-result {
+        display: block;
+        width: 100%;
+        padding: 5px 2px;
+        border: 0;
+        background: transparent;
+        color: #20242b;
+        text-align: left;
+      }
+      .search-result:hover,
+      .search-result:focus-visible {
+        color: #0c2659;
+        text-decoration: underline;
+      }
+    /* =========================================================
+       HERO CAROUSEL
+    ========================================================= */
+
+    .homepage-hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 600px;
+      background: #0d1b2e;
+    }
+    .homepage-carousel {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    .homepage-carousel-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 0.7s ease;
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+    .homepage-carousel-slide.active {
+      opacity: 1;
+    }
+    .homepage-carousel-slide--welcome {
+      background-image:
+        linear-gradient(
+          to right,
+          rgba(13, 27, 46, 0.75) 45%,
+          rgba(13, 27, 46, 0.2) 100%
+        ),
+        url("https://images.unsplash.com/photo-1613876519051-99ecba151c6a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=1080");
+    }
+
+    .homepage-carousel-slide--education {
+      background-image:
+        linear-gradient(
+          to right,
+          rgba(13, 27, 46, 0.75) 45%,
+          rgba(13, 27, 46, 0.2) 100%
+        ),
+        url("https://images.unsplash.com/photo-1613687414234-67a456c71a54?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=1080");
+    }
+
+    .homepage-carousel-slide--leaders {
+      background-image:
+        linear-gradient(
+          to right,
+          rgba(13, 27, 46, 0.75) 45%,
+          rgba(13, 27, 46, 0.2) 100%
+        ),
+        url("https://images.unsplash.com/photo-1758270704763-22072a90d3b6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=1080");
+    }
+
+    .homepage-carousel-content {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      width: 100%;
+      max-width: 1720px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 24px 32px;
+    }
+
+    .homepage-hero-text {
+      position: absolute;
+      bottom: 64px;
+      z-index: 2;
+      width: 100%;
+      margin-top: 40px;
+      margin-left: 24px;
+    }
+    .homepage-hero-title {
+      width: 50%;
+      margin-bottom: 16px;
+      color: #ffffff;
+      font-family: "Radley", serif;
+      font-size: 72px;
+      font-weight: 400;
+      line-height: 1.15;
+    }
+    .homepage-hero-highlight {
+      color: #f5c518;
+    }
+    .homepage-hero-description {
+      width: 40%;
+      margin-bottom: 28px;
+      color: #cdd5e0;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+    .homepage-hero-action {
+      display: inline-block;
+      padding: 11px 26px;
+      border-radius: 4px;
+      background: #183a7a;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      transition:
+        background 0.2s ease,
+        color 0.2s ease;
+    }
+    .homepage-hero-action:hover {
+      background: #ffffff;
+      color: #183a7a;
+    }
+    .homepage-carousel-control {
+      position: absolute;
+      top: 48%;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      transform: translateY(-50%);
+      border: 2px solid rgba(255, 255, 255, 0.7);
+      border-radius: 50%;
+      background: transparent;
+      color: #ffffff;
+      font-size: 18px;
+      transition: background 0.2s ease;
+    }
+    .homepage-carousel-control:hover {
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    .homepage-carousel-control--previous {
+      left: 14px;
+    }
+
+    .homepage-carousel-control--next {
+      right: 14px;
+    }
+
+    .homepage-carousel-indicators {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transform: translateX(-50%);
+    }
+    .homepage-carousel-indicator {
+      width: 10px;
+      height: 10px;
+      padding: 0;
+      border: none;
+      border-radius: 50%;
+      background: #b0bec5;
+      transition: background 0.3s ease;
+    }
+    .homepage-carousel-indicator.active {
+      background: #1a3a6c;
+    }
+    /* SHARED SECTION STYLES */
+    .homepage-section-container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .homepage-section-title {
+      margin-bottom: 20px;
+      padding-left: 12px;
+      border-left: 4px solid #1a3a6c;
+      color: #1a3a6c;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.3;
+      text-transform: uppercase;
+    }
+
+    .homepage-section-title--light {
+      border-left-color: #f5c518;
+      color: #ffffff;
+    }
+    /* NEWS SECTION */
+    .homepage-news-section {
+      padding: 24px 24px;
+      background: #ffffff;
+    }
+
+    .homepage-news-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .homepage-news-feature {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      overflow: hidden;
+      border-radius: 0px;
+    }
+    .homepage-news-feature-image {
+      width: 100%;
+      height: 100%;
+      min-height: 280px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .homepage-news-feature-content {
+      position: relative;
+      height: 208px;
+      padding-top: 8px;
+      height: 100%;
+    }
+    .homepage-news-feature-title {
+      margin-bottom: 4px;
+      color: #1a1a1a;
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .homepage-news-date {
+      margin-bottom: 10px;
+      color: #555555;
+      font-size: 12px;
+      font-weight: 400;
+    }
+    .homepage-news-description {
+      margin-bottom: 16px;
+      color: #302c2c;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.7;
+      text-align: justify;
+    }
+    .homepage-news-read-more {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      display: inline-block;
+      padding: 7px 18px;
+      border: 1px solid #183a7a;
+      border-radius: 3px;
+      color: #183a7a;
+      font-size: 12px;
+      font-weight: 700;
+      transition:
+        background 0.2s ease,
+        color 0.2s ease;
+    }
+    .homepage-news-read-more:hover {
+      background: #1a3a6c;
+      color: #ffffff;
+    }
+    .homepage-news-secondary {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .homepage-news-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+    .homepage-news-card-image {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .homepage-news-card-content {
+      padding: 12px;
+    }
+    .homepage-news-card-title {
+      margin-bottom: 4px;
+      color: #1a1a1a;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .homepage-news-actions {
+      display: flex;
+      justify-content: flex-end;
+    }
+    .homepage-news-all-link {
+      display: inline-block;
+      padding: 8px 20px;
+      border: 1px solid #183a7a;
+      border-radius: 3px;
+      background: #183a7a;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      transition:
+        background 0.2s ease,
+        color 0.2s ease;
+    }
+    .homepage-news-all-link:hover {
+      background: transparent;
+      color: #183a7a;
+    }
+
+   /*EVENTS SECTION*/
+
+    .homepage-events-section {
+     padding: 48px 24px;
+      background: #183a7a;
+      width: 100%;
+    }
+
+    .homepage-events-layout {
+      
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      height: 516px;
+    }
+
+    .homepage-event-card {
+      overflow: hidden;
+      border-radius: 8px;
+    }
+
+    .homepage-event-image {
+      width: 100%;
+      height: 64%;
+      object-fit: cover;
+    }
+
+    .homepage-event-details {
+      display: flex;
+      gap: 16px;
+      padding: 16px;
+      color: #ffffff;
+    }
+
+    .homepage-event-date {
+      min-width: 52px;
+      flex-shrink: 0;
+      color: #ffffff;
+      text-align: center;
+    }
+    .homepage-event-month,
+    .homepage-event-day {
+      font-size: 24px;
+      font-weight: 600;
+    }
+    .homepage-event-day {
+      line-height: 1;
+    }
+    .homepage-event-divider {
+      width: 1px;
+      height: 64px;
+      margin: 0;
+      border: 0;
+      background: rgba(255, 255, 255, 0.7);
+    }
+    .homepage-event-content {
+      min-width: 0;
+    }
+    .homepage-event-title {
+      margin-bottom: 6px;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .homepage-event-description {
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 12px;
+      line-height: 1.6;
+      text-align: justify;
+    }
+    .homepage-events-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 20px;
+    }
+    .homepage-events-more-link {
+      padding: 7px 18px;
+      border: 1px solid #ffffff;
+      border-radius: 3px;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      transition:
+        background 0.2s ease,
+        color 0.2s ease;
+    }
+    .homepage-events-more-link:hover {
+      background: #ffffff;
+      color: #183a7a;
+    }
+  /*FEATURED PROGRAMS*/
+    .homepage-programs-section {
+      background: #f4f6fa;
+      width: 100%;
+      padding: 48px 24px;
+    }
+    .homepage-featured-program {
+
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      border-radius: 8px;
+      background: #183a7a;
+      box-shadow: 0 4px 18px rgba(26, 58, 108, 0.18);
+    }
+    .homepage-featured-program-content {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 36px 32px;
+    }
+    .homepage-featured-program-title {
+      margin-bottom: 14px;
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .homepage-featured-program-description {
+      margin-bottom: 24px;
+      color: #b8c8e8;
+      font-size: 13px;
+      line-height: 1.8;
+      text-align: justify;
+    }
+    .homepage-featured-program-link-container {
+      position: absolute;
+      right: 24px;
+      bottom: 24px;
+    }
+    .homepage-featured-program-link {
+      display: inline-block;
+      width: 80px;
+      padding: 6px 16px;
+      border: 1px solid #ffffff;
+      border-radius: 3px;
+      background: transparent;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      transition:
+        background 0.2s ease,
+        color 0.2s ease;
+    }
+    .homepage-featured-program-link:hover {
+      background: #ffffff;
+      color: #183a7a;
+    }
+    .homepage-featured-program-image-container {
+      min-height: 240px;
+      overflow: hidden;
+    }
+    .homepage-featured-program-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    /*UNIVERSITY TOUR*/
+
+    .homepage-tour-section {
+      background: #183a7a;
+      width: 100%;
+      padding: 48px 24px;
+    }
+    .homepage-tour-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      
+      width: 100%;
+    }
+    .homepage-tour-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .homepage-tour-image {
+      display: block;
+      width: 100%;
+      height: 340px;
+      object-fit: cover;
+    }
+
+    .homepage-tour-play-button {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 80px;
+      height: 56px;
+      transform: translate(-50%, -50%);
+      border-radius: 12px;
+      background: #ff0000;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    }
+    .homepage-tour-play-icon {
+      width: 40px;
+      height: 40px;
+    }
+    .homepage-tour-label {
+      padding: 12px 16px;
+      background: #183a7a;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    /*TESTIMONIALS*/
+
+    .homepage-testimonials-section {
+      padding: 48px 24px; 
+    }
+
+    .homepage-testimonials-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 20px;
+    }
+
+    .homepage-testimonial-card {
+      position: relative;
+      min-height: 448px;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+
+    .homepage-testimonial-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .homepage-testimonial-overlay {
+      position: absolute;
+      inset: 0;
+      background:transparent ;
+      background-image: linear-gradient(#9688816a 0%, rgba(11, 48, 101, 0.611) 48%, rgba(11, 48, 101, 0.951)  100%);
+      transition: all;
+      transition-duration: 0.3s;
+    }
+    .homepage-testimonial-overlay:hover {
+      position: absolute;
+      inset: 0;
+      background:rgba(1, 5, 11, 0.516) 0%;
+      background-image: linear-gradient(#ffffff6a 0%, rgba(11, 48, 101, 0.611) 0%, rgba(11, 48, 101, 0.793)  0%);
+      transition: all;
+      transition-duration: 0.3s; 
+    }
+    .homepage-testimonial-content {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      height: 100%;
+      min-height: 280px;
+      padding: 20px;
+    }
+
+    .homepage-testimonial-title {
+      margin-bottom: 8px;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .homepage-testimonial-description {
+      margin-bottom: 14px;
+      color: #b8c8e8;
+      font-size: 12px;
+      line-height: 1.65;
+      text-align: justify;
+    }
+
+    .homepage-testimonial-link {
+      display: inline-block;
+      align-self: flex-start;
+      width: 80px;
+      padding: 6px 16px;
+      border: 1px solid #ffffff;
+      border-radius: 3px;
+      background: #ffffff;
+      color: #1a5fb4;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      transition:
+        background 0.2s ease,
+        color 0.2s ease;
+    }
+
+    .homepage-testimonial-link:hover {
+      background: transparent;
+      color: #ffffff;
+    }
+
+    .homepage-testimonial-image-card {
+      overflow: hidden;
+      border-radius: 8px;
+      min-height: 448px;
+    }
+
+    .homepage-testimonial-image-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+
+    /* =========================================================
+       EXTRA SMALL DEVICES 600px AND DOWN
+    ========================================================= */
+
+    @media only screen and (max-width: 600px) {
+
+      .homepage-navbar {
+        background:#edecf515;
+        backdrop-filter: blur(5px);
+        -webkit-backdrop-filter: blur(5px); 
+      }
+      .homepage-navbar-contents {
+        justify-content: space-between;
+        padding: 12px 16px;
+      }
+      .homepage-navbar-logo-container {
+        gap: 8px;
+        font-size: 13px;
+      }
+      .homepage-navbar-logo {
+        width: 38px;
+        height: 38px;
+      }
+      .homepage-navbar-logo-name {
+        display: none;
+      }
+
+      .homepage-navbar-links {
+        display: none;
+      }
+
+      .homepage-navbar-actions {
+        position: absolute;
+        right: 24px;
+        margin-left: auto;
+        gap: 14px;
+      }
+
+      .homepage-navbar-student-portal {
+        display: none;
+      }
+
+      .homepage-navbar-search {
+        font-size: 17px;
+      }
+
+      .homepage-navbar-burger {
+        display: flex;
+      }
+
+      .homepage-hero {
+        height: 76vh;
+        min-height: 520px;
+      }
+
+      .homepage-carousel-content {
+        padding: 24px 20px;
+      }
+
+      .homepage-hero-text {
+        margin-top: 20px;
+      }
+
+      .homepage-hero-title {
+        width: 92%;
+        margin-bottom: 12px;
+        font-size: clamp(32px, 10vw, 46px);
+        line-height: 1.08;
+      }
+
+      .homepage-hero-description {
+        width:80%;
+        height: 100%;
+        margin-bottom: 20px;
+        font-size: 13px;
+        line-height: 1.55;
+      }
+
+      .homepage-hero-action {
+        padding: 9px 18px;
+        font-size: 11px;
+      }
+
+      .homepage-carousel-control {
+        width: 32px;
+        height: 32px;
+      }
+
+      .homepage-carousel-control--previous {
+        left: 8px;
+      }
+
+      .homepage-carousel-control--next {
+        right: 8px;
+      }
+
+      .homepage-carousel-indicators {
+        bottom: 14px;
+      }
+
+      .homepage-section-title {
+        margin-bottom: 18px;
+        font-size: 15px;
+      }
+
+      .homepage-news-section,
+      .homepage-events-section,
+      .homepage-programs-section,
+      .homepage-tour-section,
+      .homepage-testimonials-section {
+        padding: 36px 18px;
+      }
+
+      .homepage-news-layout,
+      .homepage-events-layout,
+      .homepage-featured-program,
+      .homepage-tour-layout,
+      .homepage-testimonials-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .homepage-news-feature-image {
+        height: 230px;
+        min-height: 0;
+      }
+
+      .homepage-news-feature-content {
+        height: auto;
+        padding-bottom: 52px;
+      }
+
+      .homepage-news-feature-title {
+        font-size: 25px;
+      }
+
+      .homepage-news-description {
+        font-size: 12px;
+      }
+
+      .homepage-news-read-more {
+        right: 0;
+        bottom: 0;
+      }
+
+      .homepage-news-card-image {
+        height: 190px;
+      }
+
+      .homepage-news-card-title {
+        font-size: 20px;
+      }
+
+      .homepage-events-layout {
+        height: auto;
+      }
+
+      .homepage-event-image {
+        height: 230px;
+      }
+
+      .homepage-event-details {
+        gap: 10px;
+        padding: 14px 4px;
+      }
+
+      .homepage-event-divider {
+        height: 58px;
+      }
+
+      .homepage-event-month,
+      .homepage-event-day {
+        font-size: 20px;
+      }
+
+      .homepage-featured-program-content {
+        min-height: 270px;
+        padding: 28px 22px 70px;
+      }
+
+      .homepage-featured-program-image-container {
+        min-height: 220px;
+      }
+
+      .homepage-tour-image {
+        height: 240px;
+      }
+
+      .homepage-testimonial-card,
+      .homepage-testimonial-image-card {
+        min-height: 400px;
+      }
+     .homepage-mobile-navigation-item {
+            padding: 13px 20px;
+            display: block;
+            width: 100%;
+            padding: 14px 24px;
+            color: #183a7a;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            text-decoration: none;
+        }
+/*FOOTER*/
+        footer{
+            display:flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            position: relative;
+            background-color: #0C2659;
+            color:#fafafa;
+            font-size: 14px;
+        }
+        .footer-content{
+            position: relative;
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            width:100%;
+        }
+        .footer-sections{
+            display: flex;
+            align-items: normal;
+            justify-content: normal;
+            flex-direction: column;
+            gap: 72px;
+            margin: 32px;
+            width:100%;
+        }
+        .ftr-header{
+            font-weight: bolder;
+        }
+        .ftr-plv{
+            display: flex;
+            flex-direction: column;
+            width:100%;
+            text-align: justify;
+        }
+        .ftr-plv-desc{
+            display:flex;
+            flex-direction: column;
+            gap:8px;
+            margin-top: 8px;
+            opacity:90%;
+        }
+        .ftr-ql{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+        .ftr-ofcs{
+            display: flex;
+            flex-direction: column;
+            text-align: left; 
+        } 
+        .ftr-cnct{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+        .footer-links{
+            display:flex;
+            flex-direction: column;
+            gap:8px;
+            margin-top: 8px;
+        }
+        .footer-link{
+            opacity:80%;
+        }
+        .footer-link:hover{
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            transition: all;
+            transition-duration: 0.1s;
+            opacity:100%;
+        }
+        .bi-facebook{
+            opacity:75%;
+        }
+        .bi-facebook:hover{
+            opacity:100%;
+        }
+        .ftr-copyright-wcag{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap:0px;
+            margin: 32px;
+            width:100%;
+            opacity: 75%;
+            font-size: 14px;
+            text-align: center;
+        }
+        .ftr-wcag{
+            position:absolute;
+            bottom:24px;
+        }
+    }
+
+    /* =========================================================
+       SMALL DEVICES  — 600px AND UP
+    ========================================================= */
+
+    @media only screen and (min-width: 600px) {
+
+      .homepage-navbar {
+        background: transparent;
+      }
+
+      .homepage-navbar-contents {
+        padding: 16px 28px;
+        position: relative;
+      }
+
+      .homepage-navbar-links {
+        display: none;
+        gap: 18px;
+      }
+
+      .homepage-navbar-burger {
+        display: flex;
+        
+        outline: none;
+        
+      }
+
+      .homepage-navbar-actions {
+        margin-left: 4px;
+        position: absolute;
+        right: 24px;
+      }
+
+      .homepage-hero {
+        min-height: 580px;
+      }
+
+      .homepage-carousel-content {
+        padding: 32px 30px;
+      }
+
+      .homepage-hero-title {
+        width: 75%;
+        font-size: clamp(42px, 7vw, 58px);
+      }
+
+      .homepage-hero-description {
+        width: 65%;
+        font-size: 14px;
+      }
+
+      .homepage-news-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .homepage-events-layout {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+
+      .homepage-featured-program {
+        grid-template-columns: 1fr;
+      }
+
+      .homepage-featured-program-image-container {
+        min-height: 280px;
+      }
+
+      .homepage-tour-layout {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .homepage-testimonials-layout {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .homepage-testimonial-card,
+      .homepage-testimonial-image-card {
+        min-height: 420px;
+      }
+/*FOOTER*/
+        footer{
+            display:flex;
+            width: 100%;
+            position: relative;
+            padding-top: 24px;
+            padding-bottom: 8px;
+            padding-top:16px;
+            background-color: #0C2659;
+            color:#fafafa;
+            font-size: 14px;
+        }
+        .footer-content{
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            width:600px;
+        }
+        .footer-sections{
+            display: flex;
+            flex-direction: column;
+            align-items: normal;
+            justify-content: normal;
+            gap: 72px;
+            margin: 32px;
+            width:100%;
+        }
+        .ftr-header{
+            font-weight: bolder;
+        }
+        .ftr-plv{
+            display: flex;
+            flex-direction: column;
+            width:80%;
+            text-align: justify;
+        }
+        .ftr-plv-desc{
+            display:flex;
+            flex-direction: column;
+            gap:8px;
+            margin-top: 8px;
+            opacity:90%;
+        }
+        .ftr-ql{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+        .ftr-ofcs{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+            
+        } .ftr-cnct{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+        .footer-links{
+            display:flex;
+            flex-direction: column;
+            gap:8px;
+            margin-top: 8px;
+        }
+        .footer-link{
+            opacity:80%;
+        }
+        .footer-link:hover{
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            transition: all;
+            transition-duration: 0.1s;
+            opacity:100%;
+        }
+        .bi-facebook{
+            opacity:75%;
+        }
+        .bi-facebook:hover{
+            opacity:100%;
+        }
+        .ftr-copyright-wcag{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap:540px;
+            margin: 32px;
+            width:100%;
+            opacity: 75%;
+            font-size: 14px;
+            text-align: center;
+        }
+        .ftr-wcag{
+            position:absolute;
+            bottom:0px;
+        }
+    }
+
+    /* =========================================================
+       MEDIUM DEVICES LANDSCAPE TABLETS — 768px AND UP
+    ========================================================= */
+
+    @media only screen and (min-width: 768px) {
+      .homepage-navbar {
+        background: transparent;
+      }
+
+      .homepage-navbar-contents {
+        padding: 16px 28px;
+        position: relative;
+      }
+
+      .homepage-navbar-links {
+        display: none;
+        gap: 18px;
+      }
+
+      .homepage-navbar-burger {
+        display: flex;
+      }
+
+      .homepage-navbar-actions {
+        margin-left: 4px;
+        position: absolute;
+        right: 24px;
+      }
+
+      .homepage-hero {
+        height: 92vh;
+      }
+
+      .homepage-carousel-content {
+        padding: 40px 40px;
+      }
+
+      .homepage-hero-title {
+        width: 58%;
+        font-size: clamp(58px, 5.5vw, 70px);
+      }
+
+      .homepage-hero-description {
+        width: 48%;
+        font-size: 15px;
+      }
+
+      .homepage-news-section,
+      .homepage-events-section,
+      .homepage-programs-section,
+      .homepage-tour-section,
+      .homepage-testimonials-section {
+        padding-top: 48px;
+        padding-bottom: 48px;
+      }
+
+      .homepage-events-layout {
+        height: 516px;
+      }
+
+      .homepage-featured-program-image-container {
+        min-height: 300px;
+      }
+      /*FOOTER*/
+        footer{
+            display:flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            position: relative;
+            padding-top: 24px;
+            padding-bottom: 8px;
+            padding-top:16px;
+            background-color: #0C2659;
+            color:#fafafa;
+            font-size: 12px;
+        }
+        .footer-content{
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            width:1720px;
+        }
+        .footer-sections{
+            display: flex;
+            flex-direction: row;
+            align-items: normal;
+            justify-content: normal;
+            gap: 40px;
+            margin: 32px;
+            width:100%;
+        }
+        .ftr-header{
+            font-weight: bolder;
+        }
+        .ftr-plv{
+            display: flex;
+            flex-direction: column;
+            width:32%;
+            text-align: justify;
+        }
+        .ftr-plv-desc{
+            display:flex;
+            flex-direction: column;
+            gap:8px;
+            margin-top: 8px;
+            opacity:75%;
+        }
+        .ftr-ql{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+        .ftr-ofcs{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+            
+        } .ftr-cnct{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+        .footer-links{
+            display:flex;
+            flex-direction: column;
+            gap:8px;
+            margin-top: 8px;
+        }
+        .footer-link{
+            opacity:75%;
+        }
+        .footer-link:hover{
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            transition: all;
+            transition-duration: 0.1s;
+            opacity:100%;
+        }
+        .bi-facebook{
+            opacity:75%;
+        }
+        .bi-facebook:hover{
+            opacity:100%;
+        }
+        .ftr-copyright-wcag{
+            display: flex;
+            flex-direction: row;
+            align-items: normal;
+            justify-content: normal;
+            gap:540px;
+            margin: 32px;
+            width:100%;
+            opacity: 75%;
+            font-size:12px;
+            text-align: center;
+            
+        }
+        .ftr-wcag{
+            position:absolute;
+            bottom:32px;
+            right:32px;
+        }
+    }
+
+
+    /* =========================================================
+       LARGE DEVICES - 992px AND UP
+    ========================================================= */
+
+    @media only screen and (min-width: 992px) {
+
+      .homepage-navbar {
+        background: transparent;
+      }
+
+      .homepage-navbar-contents {
+        padding: 16px 28px;
+        position: relative;
+      }
+
+      .homepage-navbar-links {
+        display: none;
+        gap: 18px;
+      }
+
+      .homepage-navbar-burger {
+        display: flex;
+      }
+
+      .homepage-navbar-actions {
+        margin-left: 4px;
+        position: absolute;
+        right: 24px;
+      }
+
+      .homepage-hero {
+        height: 92vh;
+      }
+
+      .homepage-carousel-content {
+        padding: 40px 40px;
+      }
+
+      .homepage-hero-title {
+        width: 58%;
+        font-size: clamp(58px, 5.5vw, 70px);
+      }
+
+      .homepage-hero-description {
+        width: 48%;
+        font-size: 15px;
+      }
+
+       .homepage-news-layout {
+        grid-template-columns: 1fr 1fr;
+      }
+
+       .homepage-events-layout {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .homepage-featured-program {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .homepage-tour-layout {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .homepage-testimonials-layout {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+      .homepage-events-layout {
+        height: 516px;
+      }
+      .homepage-featured-program-image-container {
+        min-height: 300px;
+      }
+
+      /*FOOTER*/
+        footer{
+            display:flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            position: relative;
+            padding-top: 24px;
+            padding-bottom: 8px;
+            padding-top:16px;
+            background-color: #0C2659;
+            color:#fafafa;
+            font-size: 12px;
+        }
+        .footer-content{
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            width:1720px;
+        }
+        .footer-sections{
+            display: flex;
+            flex-direction: row;
+            align-items: normal;
+            justify-content: normal;
+            gap: 72px;
+            margin: 32px;
+            width:100%;
+        }
+        .ftr-header{
+            font-weight: bolder;
+        }
+        .ftr-plv{
+            display: flex;
+            flex-direction: column;
+            width:32%;
+            text-align: justify;
+        }
+        .ftr-plv-desc{
+            display:flex;
+            flex-direction: column;
+            gap:8px;
+            margin-top: 8px;
+            opacity:75%;
+        }
+        .ftr-ql{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+          .ftr-ofcs{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+            
+        } .ftr-cnct{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+        .footer-links{
+            display:flex;
+            flex-direction: column;
+            gap:8px;
+            margin-top: 8px;
+        }
+        .footer-link{
+            opacity:75%;
+        }
+        .footer-link:hover{
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            transition: all;
+            transition-duration: 0.1s;
+            opacity:100%;
+        }
+        .bi-facebook{
+            opacity:75%;
+        }
+        .bi-facebook:hover{
+            opacity:100%;
+        }
+        .ftr-copyright-wcag{
+            display: flex;
+            flex-direction: row;
+            gap:540px;
+            margin: 32px;
+            width:100%;
+            opacity: 75%;
+            font-size: 12px;
+            text-align: center;
+            
+        }
+        .ftr-wcag{
+            position:absolute;
+            bottom:32px;
+            right:32px;
+            
+        }
+    }
+    /* =========================================================
+      EXTRA LARGE DEVICES
+    ========================================================= */
+
+    @media only screen and (min-width: 1200px) {
+
+      .homepage-navbar {
+        display: flex;
+      }
+
+      .homepage-navbar-contents {
+        width: 1720px;
+        padding: 16px 32px;
+        gap: 70px;
+      }
+
+      .homepage-navbar-logo-container {
+        margin-left: 0;
+      }
+
+      .homepage-navbar-logo {
+        width: 44px;
+        height: 44px;
+      }
+
+      .homepage-navbar-links {
+        display: flex;
+        gap: 28px;
+        margin-left: auto;
+      }
+
+      .homepage-navbar-actions {
+        position: initial;
+        gap: 22px;
+      }
+
+      .homepage-navbar-burger {
+        display: none;
+      }
+
+      .homepage-hero {
+        height: 100vh;
+      }
+
+      .homepage-carousel-content {
+        width: 1720px;
+        padding: 40px 32px;
+      }
+
+      .homepage-hero-title {
+        width: 50%;
+        font-size: 72px;
+      }
+
+      .homepage-hero-description {
+        width: 40%;
+        font-size: 16px;
+      }
+
+      .homepage-news-layout {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .homepage-events-layout {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .homepage-featured-program {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .homepage-tour-layout {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .homepage-testimonials-layout {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+  /*FOOTER*/
+        footer{
+            display:flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            position: relative;
+            padding-top: 24px;
+            padding-bottom: 8px;
+            padding-top:16px;
+            background-color: #0C2659;
+            color:#fafafa;
+            
+        }
+        .footer-content{
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            width:1720px;
+        }
+        .footer-sections{
+            display: flex;
+            flex-direction: row;
+            align-items: normal;
+            justify-content: normal;
+            gap: 108px;
+            margin: 32px;
+            width:100%;
+            font-size: 12px;
+        }
+        .ftr-header{
+            font-weight: bolder;
+        }
+        .ftr-plv{
+            display: flex;
+            flex-direction: column;
+            width:32%;
+            text-align: justify;
+        }
+        .ftr-plv-desc{
+            display:flex;
+            flex-direction: column;
+            gap:8px;
+            margin-top: 8px;
+            opacity:75%;
+        }
+        .ftr-ql{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+          .ftr-ofcs{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        } .ftr-cnct{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+        .footer-links{
+            display:flex;
+            flex-direction: column;
+            gap:8px;
+            margin-top: 8px;
+        }
+        .footer-link{
+            opacity:80%;
+        }
+        .footer-link:hover{
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            transition: all;
+            transition-duration: 0.1s;
+            opacity:100%;
+        }
+        .bi-facebook{
+            opacity:75%;
+        }
+        .bi-facebook:hover{
+            opacity:100%;
+        }
+        .ftr-copyright-wcag{
+            display: flex;
+            flex-direction: row;
+            gap:540px;
+            margin: 32px;
+            width:100%;
+            opacity: 75%;
+            font-size: 12px;
+            text-align: center;
+            
+        }
+        .ftr-wcag{
+            position:absolute;
+            bottom:32px;
+            right:32px;
+        }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  
+  <!-- =======================================================
+       NAVBAR
+  ======================================================== -->
+
+  <header class="homepage-navbar">
+
+    <div class="homepage-navbar-contents">
+
+      <a
+        href="/src/pages/index.html"
+        class="homepage-navbar-logo-container"
+        aria-label="Pamantasan ng Lungsod ng Valenzuela"
+      >
+
+        <div class="homepage-navbar-logo"></div>
+
+        <div class="homepage-navbar-logo-name">
+          <span>Pamantasan ng Lungsod</span>
+          <span>ng Valenzuela</span>
+        </div>
+
+      </a>
+
+
+      <nav
+        class="homepage-navbar-links"
+        aria-label="Main navigation"
+      >
+
+        <!-- ABOUT -->
+
+        <div
+          class="homepage-navbar-item homepage-navbar-dropdown-parent"
+        >
+
+          <span>
+            About
+            <i class="bi bi-chevron-down"></i>
+          </span>
+
+          <div class="homepage-navbar-dropdown">
+
+            <a
+              href="/src/pages/about us/abt-university-history.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              University History
+            </a>
+
+            <a
+              href="/src/pages/about us/abt-mission-vision-corevalues.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              Vision, Mission, and Core Values
+            </a>
+
+            <a
+              href="/src/pages/about us/abt-university-administration.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              University Administration
+            </a>
+
+            <a
+              href="/src/pages/about us/abt-campus-facilities.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              Campus Facilities
+            </a>
+
+            <a
+              href="/src/pages/about us/abt-accreditation-and-recognition.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              Accreditations and Recognitions
+            </a>
+
+          </div>
+
+        </div>
+
+
+        <!-- ACADEMICS -->
+
+        <div
+          class="homepage-navbar-item homepage-navbar-dropdown-parent"
+        >
+
+          <span>
+            Academics
+            <i class="bi bi-chevron-down"></i>
+          </span>
+
+          <div class="homepage-navbar-dropdown">
+
+            <a
+              href="/src/pages/academics/academics-colleges.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              Colleges
+            </a>
+
+            <a
+              href="/src/pages/academics/academics-faculty-directory.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              Faculty Directory
+            </a>
+
+            <a
+              href="/src/pages/academics/academics-academic-calendar.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              Academic Calendar
+            </a>
+
+            <a
+              href="/src/pages/academics/academics-libraries-resources.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              Libraries &amp; Resources
+            </a>
+
+          </div>
+
+        </div>
+
+
+        <a href="/src/pages/admissions/admissions.html" class="homepage-navbar-item">
+          Admissions
+        </a>
+
+        <a href="/src/pages/studentservices/student-services.html" class="homepage-navbar-item">
+          Student Services
+        </a>
+
+        <a href="/src/pages/research/research.html" class="homepage-navbar-item">
+          Research
+        </a>
+
+        <a href="/src/pages/contact/contact.html" class="homepage-navbar-item">
+          Contact
+        </a>
+
+        <a href="/src/pages/newsandevents/news-and-events.html" class="homepage-navbar-item">
+          News &amp; Events
+        </a>
+
+      </nav>
+
+
+      <!-- NAVBAR ACTIONS -->
+
+      <div class="homepage-navbar-actions">
+
+        <a
+          href="#"
+          class="homepage-navbar-student-portal"
+        >
+          STUDENT PORTAL
+        </a>
+
+        <button
+          class="homepage-navbar-search"
+          type="button"
+          aria-label="Search"
+        >
+          <i class="bi bi-search search-icon"></i>
+        </button>
+
+        <section class="search-panel" id="searchPanel" aria-hidden="true">
+          <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Site search">
+            <div class="search-field">
+              <input id="siteSearchInput" type="search" placeholder="Type to search..." autocomplete="off" />
+              <button id="searchAction" type="button" aria-label="Search">
+                <i class="bi bi-search"></i>
+              </button>
+            </div>
+            <p class="search-caption" id="searchCaption">Frequently Searched for</p>
+            <ul class="search-results" id="searchResults"></ul>
+          </div>
+        </section>
+
+        <button
+          class="homepage-navbar-burger"
+          type="button"
+          onclick="toggleHomepageMobileNavigation()"
+          aria-label="Open navigation menu"
+          aria-controls="homepageMobileNavigation"
+          aria-expanded="false"
+        >
+          <i class="bi bi-list"></i>
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- MOBILE NAVIGATION -->
+
+    <nav
+      id="homepageMobileNavigation"
+      class="homepage-mobile-navigation"
+      aria-label="Mobile navigation"
+    >
+
+      <div class="homepage-mobile-navigation-items">
+
+        <a
+          href="#"
+          class="homepage-mobile-navigation-item"
+        >
+          About
+        </a>
+
+        <a
+          href="/src/pages/about us/abt-university-history.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          University History
+        </a>
+
+        <a
+          href="/src/pages/about us/abt-mission-vision-corevalues.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          Vision, Mission, and Core Values
+        </a>
+
+        <a
+          href="/src/pages/about us/abt-campus-facilities.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          Campus Facilities
+        </a>
+
+        <a
+          href="/src/pages/about us/abt-accreditation-and-recognition.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          Accreditations and Recognitions
+        </a>
+
+        <a
+          href="#"
+          class="homepage-mobile-navigation-item"
+        >
+          Academics
+        </a>
+
+        <a
+          href="/src/pages/academics/academics-colleges.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          Colleges
+        </a>
+
+        <a
+          href="/src/pages/academics/academics-faculty-directory.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          Faculty Directory
+        </a>
+
+        <a
+          href="/src/pages/academics/academics-academic-calendar.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          Academic Calendar
+        </a>
+
+        <a
+          href="/src/pages/academics/academics-libraries-resources.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          Libraries &amp; Resources
+        </a>
+
+        <a
+          href="/src/pages/admissions/admissions.html"
+          class="homepage-mobile-navigation-item"
+        >
+          Admissions
+        </a>
+
+        <a
+          href="/src/pages/studentservices/student-services.html"
+          class="homepage-mobile-navigation-item"
+        >
+          Student Services
+        </a>
+
+        <!--STUDENT PORTAL LINK NEEDED-->
+        <a
+          href="#"
+          class="homepage-mobile-navigation-item"
+        >
+          Student Portal
+        </a>
+
+        <a
+          href="/src/pages/research/research.html"
+          class="homepage-mobile-navigation-item"
+        >
+          Research
+        </a>
+
+        <a
+          href="/src/pages/contact/contact.html"
+          class="homepage-mobile-navigation-item"
+        >
+          Contact
+        </a>
+
+        <a
+          href="/src/pages/newsandevents/news-and-events.html"
+          class="homepage-mobile-navigation-item"
+        >
+          News
+        </a>
+
+      </div>
+
+    </nav>
+
+  </header>
+
+  <!-- =======================================================
+       HERO CAROUSEL
+  ======================================================== -->
+
+  <section class="homepage-hero">
+
+    <div
+      class="homepage-carousel"
+      id="heroCarousel"
+    >
+
+      <!-- SLIDE 1 -->
+      <div
+        class="homepage-carousel-slide homepage-carousel-slide--welcome active"
+      >
+
+        <div class="homepage-carousel-content">
+
+          <div class="homepage-hero-text">
+
+            <h1 class="homepage-hero-title">
+              Be with a community that welcomes you.
+            </h1>
+
+            <p class="homepage-hero-description">
+              Belonging makes all the difference. You'll be part of a community that opens its doors, walks with you, and helps you become your best.
+            </p>
+
+            <a
+              href="#"
+              class="homepage-hero-action"
+            >
+              Read more
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- SLIDE 2 -->
+      <div
+        class="homepage-carousel-slide homepage-carousel-slide--education"
+      >
+
+        <div class="homepage-carousel-content">
+
+          <div class="homepage-hero-text">
+
+            <h1 class="homepage-hero-title">
+              Lorem Ipsum
+              <span class="homepage-hero-highlight">
+                Dolor
+              </span>
+              sit Amet
+            </h1>
+
+            <p class="homepage-hero-description">
+              lorem ipsum dolor sit amet.
+            </p>
+
+            <a
+              href="#"
+              class="homepage-hero-action"
+            >
+              Explore Programs
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- SLIDE 3 -->
+      <div
+        class="homepage-carousel-slide homepage-carousel-slide--leaders"
+      >
+
+        <div class="homepage-carousel-content">
+
+          <div class="homepage-hero-text">
+
+            <h1 class="homepage-hero-title">
+              Ave
+              <span class="homepage-hero-highlight">
+                Iesous Christus
+              </span>
+              Rex
+            </h1>
+
+            <p class="homepage-hero-description">
+              Tempus leo eu aenean sed diam urna tempor.
+            </p>
+
+            <a
+              href="#"
+              class="homepage-hero-action"
+            >
+              Apply Now
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- CAROUSEL PREVIOUS -->
+      <button
+        class="homepage-carousel-control homepage-carousel-control--previous"
+        onclick="changeHomepageSlide(-1)"
+        aria-label="Previous slide"
+      >
+        <i class="bi bi-chevron-left"></i>
+      </button>
+
+
+      <!-- CAROUSEL NEXT -->
+      <button
+        class="homepage-carousel-control homepage-carousel-control--next"
+        onclick="changeHomepageSlide(1)"
+        aria-label="Next slide"
+      >
+        <i class="bi bi-chevron-right"></i>
+      </button>
+
+
+      <!-- CAROUSEL INDICATORS -->
+      <div
+        class="homepage-carousel-indicators"
+        id="carouselDots"
+      >
+
+        <button
+          class="homepage-carousel-indicator active"
+          onclick="goToHomepageSlide(0)"
+          aria-label="Go to slide 1"
+        ></button>
+
+        <button
+          class="homepage-carousel-indicator"
+          onclick="goToHomepageSlide(1)"
+          aria-label="Go to slide 2"
+        ></button>
+
+        <button
+          class="homepage-carousel-indicator"
+          onclick="goToHomepageSlide(2)"
+          aria-label="Go to slide 3"
+        ></button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =======================================================
+       LATEST NEWS
+  ======================================================== -->
+
+  <section class="homepage-news-section">
+
+    <div class="homepage-section-container">
+
+      <h2 class="homepage-section-title">
+        Latest News
+      </h2>
+
+      <div class="homepage-news-layout">
+
+        <!-- FEATURED NEWS -->
+        <div class="homepage-news-feature">
+
+          <img
+            src="https://images.unsplash.com/photo-1758270704763-22072a90d3b6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=600"
+            alt="Students in lecture hall"
+            class="homepage-news-feature-image"
+          />
+
+          <div class="homepage-news-feature-content">
+            <h3 class="homepage-news-feature-title">
+              Lorem ipsum dolor sit amet
+            </h3>
+            <p class="homepage-news-date">
+              Published: August 23, 2026
+            </p>
+            <p class="homepage-news-description">
+              Sed nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+            </p>
+            <a
+              href="#"
+              class="homepage-news-read-more"
+            >
+              Read more
+            </a>
+          </div>
+        </div>
+
+
+        <!-- SECONDARY NEWS -->
+        <div class="homepage-news-secondary">
+
+          <div class="homepage-news-card">
+
+            <img
+              src="https://images.unsplash.com/photo-1758270705518-b61b40527e76?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=400"
+              alt="Students collaborating"
+              class="homepage-news-card-image"
+            />
+
+            <div class="homepage-news-card-content">
+
+              <h3 class="homepage-news-card-title">
+                Lorem ipsum dolor sit amet
+              </h3>
+
+              <p class="homepage-news-date">
+                Published: August 15, 2026
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <div class="homepage-news-card">
+
+            <img
+              src="https://images.unsplash.com/photo-1561089489-f13d5e730d72?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=400"
+              alt="Classroom"
+              class="homepage-news-card-image"
+            />
+
+            <div class="homepage-news-card-content">
+
+              <h3 class="homepage-news-card-title">
+                Lorem ipsum dolor sit amet
+              </h3>
+
+              <p class="homepage-news-date">
+                Published: August 15, 2026
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <div class="homepage-news-actions">
+
+            <a
+              href="#"
+              class="homepage-news-all-link"
+            >
+              See all news
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =======================================================
+       EVENTS AND ANNOUNCEMENTS
+  ======================================================== -->
+
+  <section class="homepage-events-section">
+
+    <div class="homepage-section-container">
+
+      <h2 class="homepage-section-title homepage-section-title--light">
+        Events and Announcements
+      </h2>
+
+      <div class="homepage-events-layout">
+
+        <!-- EVENT 1 -->
+        <div class="homepage-event-card">
+
+          <img
+            src="https://images.unsplash.com/photo-1781039229571-e61902de82c3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=600"
+            alt="Outdoor university event"
+            class="homepage-event-image"
+          />
+
+          <div class="homepage-event-details">
+
+            <div class="homepage-event-date">
+
+              <div class="homepage-event-month">
+                Aug
+              </div>
+
+              <div class="homepage-event-day">
+                23
+              </div>
+
+            </div>
+
+            <hr class="homepage-event-divider">
+
+            <div class="homepage-event-content">
+
+              <h3 class="homepage-event-title">
+                Lorem ipsum dolor sit amet
+              </h3>
+
+              <p class="homepage-event-description">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- EVENT 2 -->
+        <div class="homepage-event-card">
+          <img
+            src="https://images.unsplash.com/photo-1781038507066-d4c48b2588c4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=600"
+            alt="University signing event"
+            class="homepage-event-image"
+          />
+          <div class="homepage-event-details">
+
+            <div class="homepage-event-date">
+              <div class="homepage-event-month">
+                Aug
+              </div>
+              <div class="homepage-event-day">
+                23
+              </div>
+            </div>
+
+            <hr class="homepage-event-divider">
+
+            <div class="homepage-event-content">
+
+              <h3 class="homepage-event-title">
+                Lorem ipsum dolor sit amet
+              </h3>
+
+              <p class="homepage-event-description">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="homepage-events-actions">
+
+        <a
+          href="#"
+          class="homepage-events-more-link"
+        >
+          more events
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =======================================================
+       FEATURED PROGRAMS
+  ======================================================== -->
+
+  <section class="homepage-programs-section">
+
+    <div class="homepage-section-container">
+
+      <h2 class="homepage-section-title">
+        Featured Programs
+      </h2>
+
+      <div class="homepage-featured-program">
+
+        <div class="homepage-featured-program-content">
+
+          <h3 class="homepage-featured-program-title">
+            Lorem ipsum dolor sit amet
+          </h3>
+
+          <p class="homepage-featured-program-description">
+            Sed nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolor
+          </p>
+
+          <div class="homepage-featured-program-link-container">
+
+            <a
+              href="#"
+              class="homepage-featured-program-link"
+            >
+              more
+            </a>
+
+          </div>
+
+        </div>
+
+        <div class="homepage-featured-program-image-container">
+
+          <img
+            src="https://images.unsplash.com/photo-1758270704524-596810e891b5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=600"
+            alt="Students smiling"
+            class="homepage-featured-program-image"
+          />
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =======================================================
+       UNIVERSITY TOUR
+  ======================================================== -->
+
+  <section class="homepage-tour-section">
+
+    <div class="homepage-section-container">
+
+      <h2 class="homepage-section-title homepage-section-title--light">
+        University Tour
+      </h2>
+
+      <div class="homepage-tour-layout">
+
+        <!-- MAYSAN CAMPUS -->
+        <div
+          class="homepage-tour-card"
+          onclick="alert('Opening Maysan Campus virtual tour...')"
+        >
+
+          <img
+            src="https://images.unsplash.com/photo-1613876519051-99ecba151c6a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=600"
+            alt="Maysan Campus"
+            class="homepage-tour-image"
+          />
+
+          <div class="homepage-tour-play-button">
+
+            <svg
+              class="homepage-tour-play-icon"
+              viewBox="0 0 24 24"
+              fill="white"
+              aria-hidden="true"
+            >
+              <polygon points="8,5 19,12 8,19"></polygon>
+            </svg>
+
+          </div>
+
+          <div class="homepage-tour-label">
+            Maysan Campus
+          </div>
+
+        </div>
+
+
+        <!-- MALINTA ANNEX -->
+        <div
+          class="homepage-tour-card"
+          onclick="alert('Opening Malinta Annex Campus virtual tour...')"
+        >
+
+          <img
+            src="https://images.unsplash.com/photo-1613687414234-67a456c71a54?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=600"
+            alt="Malinta Annex Campus"
+            class="homepage-tour-image"
+          />
+
+          <div class="homepage-tour-play-button">
+
+            <svg
+              class="homepage-tour-play-icon"
+              viewBox="0 0 24 24"
+              fill="white"
+              aria-hidden="true"
+            >
+              <polygon points="8,5 19,12 8,19"></polygon>
+            </svg>
+
+          </div>
+
+          <div class="homepage-tour-label">
+            Malinta Annex Campus
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =======================================================
+       TESTIMONIALS
+  ======================================================== -->
+
+  <section class="homepage-testimonials-section">
+
+    <div class="homepage-section-container">
+
+      <h2 class="homepage-section-title">
+        Testimonials and Success Stories
+      </h2>
+
+      <div class="homepage-testimonials-layout">
+
+        <!-- TESTIMONIAL 1 -->
+        <div class="homepage-testimonial-card">
+
+          <img
+            src="https://media.istockphoto.com/id/1519543425/photo/convocation-ceremony-asian-dean-hand-over-graduation-university-student-graduation-scroll-on.webp?a=1&b=1&s=612x612&w=0&k=20&c=OyBFdibR-mO6pG1M6PmTPBC3hRkOUKt7zQzOWFAd7l0="
+            alt="PLV graduate"
+            class="homepage-testimonial-image"
+          />
+
+          <div class="homepage-testimonial-overlay">
+            <div class="homepage-testimonial-content">
+
+            <h3 class="homepage-testimonial-title">
+              Lorem ipsum dolor
+            </h3>
+
+            <p class="homepage-testimonial-description">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.
+            </p>
+
+            <a
+              href="#"
+              class="homepage-testimonial-link"
+            >
+                more
+            </a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- TESTIMONIAL 2 -->
+        <div class="homepage-testimonial-card">
+
+          <img
+            src="https://images.unsplash.com/photo-1758270702471-fc6fe6506afc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=400"
+            alt="Graduate in red toga and gown"
+            class="homepage-testimonial-image"
+          />
+
+          <div class="homepage-testimonial-overlay">
+            <div class="homepage-testimonial-content">
+
+            <h3 class="homepage-testimonial-title">
+              Lorem ipsum dolor
+            </h3>
+
+            <p class="homepage-testimonial-description">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.
+            </p>
+
+            <a
+              href="#"
+              class="homepage-testimonial-link"
+            >
+                more
+            </a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- TESTIMONIAL 3 -->
+        <div class="homepage-testimonial-card">
+
+           <img
+            src="https://images.unsplash.com/photo-1758270704524-596810e891b5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=400"
+            alt="Students in classroom"
+            class="homepage-testimonial-image"
+          />
+
+          <div class="homepage-testimonial-overlay">
+            <div class="homepage-testimonial-content">
+
+            <h3 class="homepage-testimonial-title">
+              Lorem ipsum dolor
+            </h3>
+
+            <p class="homepage-testimonial-description">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.
+            </p>
+
+            <a
+              href="#"
+              class="homepage-testimonial-link"
+            >
+                more
+            </a>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+  <script>
+
+    /* =======================================================
+       HERO CAROUSEL
+    ======================================================== */
+
+    let homepageCurrentSlide = 0;
+
+    const homepageSlides =
+      document.querySelectorAll(
+        ".homepage-carousel-slide"
+      );
+
+    const homepageIndicators =
+      document.querySelectorAll(
+        ".homepage-carousel-indicator"
+      );
+
+    let homepageCarouselTimer =
+      setInterval(
+        () => changeHomepageSlide(1),
+        5000
+      );
+
+
+    function goToHomepageSlide(index) {
+
+      if (!homepageSlides.length) {
+        return;
+      }
+
+      homepageSlides[
+        homepageCurrentSlide
+      ].classList.remove("active");
+
+      homepageIndicators[
+        homepageCurrentSlide
+      ].classList.remove("active");
+
+
+      homepageCurrentSlide = index;
+
+
+      homepageSlides[
+        homepageCurrentSlide
+      ].classList.add("active");
+
+      homepageIndicators[
+        homepageCurrentSlide
+      ].classList.add("active");
+
+
+      clearInterval(homepageCarouselTimer);
+
+      homepageCarouselTimer =
+        setInterval(
+          () => changeHomepageSlide(1),
+          5000
+        );
+    }
+
+
+    function changeHomepageSlide(direction) {
+
+      if (!homepageSlides.length) {
+        return;
+      }
+
+      const nextSlide =
+        (
+          homepageCurrentSlide +
+          direction +
+          homepageSlides.length
+        ) %
+        homepageSlides.length;
+
+      goToHomepageSlide(nextSlide);
+    }
+
+
+    /* =======================================================
+       MOBILE NAVIGATION
+    ======================================================== */
+
+    function toggleHomepageMobileNavigation() {
+
+      const mobileNavigation =
+        document.getElementById(
+          "homepageMobileNavigation"
+        );
+
+      const burgerButton =
+        document.querySelector(
+          ".homepage-navbar-burger"
+        );
+
+      const isOpen =
+        mobileNavigation.classList.toggle("open");
+
+
+      if (burgerButton) {
+
+        burgerButton.setAttribute(
+          "aria-expanded",
+          isOpen ? "true" : "false"
+        );
+
+        const icon =
+          burgerButton.querySelector("i");
+
+        if (icon) {
+
+          icon.className =
+            isOpen
+              ? "bi bi-x-lg"
+              : "bi bi-list";
+
+        }
+
+      }
+
+    }
+
+    /* Close mobile navigation when a mobile link is selected */
+
+    document
+      .querySelectorAll(
+        ".homepage-mobile-navigation-item"
+      )
+      .forEach(
+        (navigationItem) => {
+
+          navigationItem.addEventListener(
+            "click",
+            () => {
+
+              const mobileNavigation =
+                document.getElementById(
+                  "homepageMobileNavigation"
+                );
+
+              const burgerButton =
+                document.querySelector(
+                  ".homepage-navbar-burger"
+                );
+
+              mobileNavigation.classList.remove(
+                "open"
+              );
+
+              if (burgerButton) {
+
+                burgerButton.setAttribute(
+                  "aria-expanded",
+                  "false"
+                );
+
+                const icon =
+                  burgerButton.querySelector("i");
+
+                if (icon) {
+                  icon.className =
+                    "bi bi-list";
+                }
+
+              }
+
+            }
+          );
+
+        }
+      );
+
+
+    /* Close mobile menu if desktop layout becomes active */
+
+    window.addEventListener(
+      "resize",
+      () => {
+
+        if (window.innerWidth >= 768) {
+
+          const mobileNavigation =
+            document.getElementById(
+              "homepageMobileNavigation"
+            );
+
+          const burgerButton =
+            document.querySelector(
+              ".homepage-navbar-burger"
+            );
+
+          mobileNavigation.classList.remove(
+            "open"
+          );
+
+          if (burgerButton) {
+
+            burgerButton.setAttribute(
+              "aria-expanded",
+              "false"
+            );
+
+            const icon =
+              burgerButton.querySelector("i");
+
+            if (icon) {
+              icon.className =
+                "bi bi-list";
+            }
+
+          }
+
+        }
+
+      }
+    );
+    (() => {
+      const searchPanel = document.querySelector("#searchPanel");
+      const searchInput = document.querySelector("#siteSearchInput");
+      const searchAction = document.querySelector("#searchAction");
+      const searchResults = document.querySelector("#searchResults");
+      const searchCaption = document.querySelector("#searchCaption");
+      const searchItems = [
+        "How to apply online?", "How to apply onsite?", "How to pay for tuition online?",
+        "Start of school year 2027-2028", "Start of Prelim examinations?", "Programs offered",
+        "Basic Education", "Academic Calendar", "Admissions", "Student Services",
+        "Faculty Directory", "Libraries & Resources"
+      ];
+      function renderSearch() {
+        const query = searchInput.value.trim().toLowerCase();
+        const matches = query ? searchItems.filter((item) => item.toLowerCase().includes(query)) : searchItems.slice(0, 6);
+        searchCaption.textContent = query ? "Suggestions" : "Frequently Searched for";
+        searchResults.innerHTML = matches.length
+          ? matches.map((item) => `<li><button class="search-result" type="button">${escapeHtml(item)}</button></li>`).join("")
+          : '<li class="event-empty">No results found.</li>';
+        
+      }
+      function closeSearch() {
+        searchPanel.classList.remove("open");
+        searchPanel.setAttribute("aria-hidden", "true");
+      }
+      document.querySelector(".homepage-navbar-search").addEventListener("click", () => {
+        searchPanel.classList.add("open");
+        searchPanel.setAttribute("aria-hidden", "false");
+        searchInput.focus();
+        renderSearch();
+      });
+      searchInput.addEventListener("input", renderSearch);
+      searchAction.addEventListener("click", () => {
+        if (searchInput.value) {
+          searchInput.value = "";
+          renderSearch();
+          searchInput.focus();
+        }
+      });
+      searchPanel.addEventListener("click", (event) => {
+        if (event.target === searchPanel) closeSearch();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeSearch();
+      });
+    })();
+  </script>
+</body>
+<!--FOOTER-->
+    <footer id="footer">
+        <div class="footer-content">
+            <div class="footer-sections">
+                <div class="ftr-plv">
+                    <p class="ftr-header">PLV</p>
+                    <p class="ftr-plv-desc">Pamantasan ng Lungsod ng Valenzuela is an institution of the City Government of Valenzuela, established to provide accessible, quality higher education to its residents.</p>
+                </div>
+                <div class="ftr-ql">
+                    <p class="ftr-header">QUICK LINKS</p>
+                    <div class="footer-links">
+                        <a href="/src/pages/admissions/admissions.html" class="footer-link">Admissions</a>
+                        <a href="" class="footer-link">Student Portal</a>
+                        <a href="/src/pages/academics/academics-academic-calendar.html" class="footer-link">Academic Calendar</a>
+                        <a href="/src/pages/studentservices/student-services.html" class="footer-link">Student Handbook</a>
+                    </div>  
+                </div>
+                <div class="ftr-ofcs">
+                    <p class="ftr-header">OFFICES</p>
+                    <div class="footer-links">
+                        <a href="/src/pages/academics/academics-faculty-directory.html" class="footer-link">Faculty</a>
+                        <a href="/src/pages/academics/academics-libraries-resources.html" class="footer-link">Library</a>
+                        <a href="/src/pages/studentservices/student-services.html" class="footer-link">Career Services</a>
+                    </div>
+                </div>
+                <div class="ftr-cnct">
+                    <p class="ftr-header">CONNECT</p>
+                    <div class="footer-links">
+                        <a href="/src/pages/contact/contact.html" class="footer-link">Office Directory</a>
+                        <i class="bi bi-facebook"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="ftr-copyright-wcag">
+                <p>© 2026 Pamantasan ng Lungsod ng Valenzuela City Government of Valenzuela</p>
+                <p class="ftr-wcag">WCAG 2.1.AA Data Privacy Act (RA 1017) compliant</p>
+            </div>
+           
+        </div>
+    </footer>
+</html>

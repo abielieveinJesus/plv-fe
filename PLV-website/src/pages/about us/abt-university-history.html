@@ -1,0 +1,2098 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="icon" type="image/svg+xml" href="assets/plv_logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="icon" type="image/svg+xml" href="/src/assets/plv_logo.png" />
+    <link href="https://fonts.googleapis.com/css2?family=Akatab:wght@400;500;600;700;800;900&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap" rel="stylesheet">
+    <title>About Us — The PLV University History</title>
+    <style>
+        /*Global styles*/
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+        html,body{
+            width: 100%;
+            height:100%;
+            margin:0;
+            padding:0;
+            align-items: center;
+            justify-content: center;
+             background: #ffffff;
+            border: none;
+            color: #0f172a;
+            font-family: "Akatab", sans-serif;
+            font-weight: 400;
+            font-style: normal;
+            overflow-x: hidden; 
+        }
+        
+        .radley-regular {
+          font-family: "Radley", serif;
+          font-weight: 400;
+          font-style: normal;
+        }
+
+        .radley-regular-italic {
+          font-family: "Radley", serif;
+          font-weight: 400;
+          font-style: italic;
+        }
+        h1{
+            font-family: "Radley", serif;
+            font-optical-sizing: auto;
+            font-style: normal;
+            font-weight: normal;
+            font-size:92px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding:72px;
+            color: #0C2659;
+        }
+        h2,h3,h4{
+          color: #0C2659;
+        }
+         a,i,button{
+            cursor: pointer;
+            }
+        .chevron, i{
+            border:none;
+            background-color: transparent;
+        }
+         body::-webkit-scrollbar {
+            display: none; 
+        }
+         img {
+        display: block;
+        max-width: 100%;
+        }
+        @keyframes lightup {
+          from{background-color: gray;border-radius: 100%;rotate: 0deg;scale: 0.5;}
+          to{background-color: rgb(73, 95, 221);border-radius: 16%;rotate:45deg;scale:1.1;}
+        }
+        .point-wrapper{
+          display: flex;
+          position:absolute;
+          align-items: center;
+          justify-content: center;
+          background-color: antiquewhite;
+        }
+        .point{
+          z-index: 1;
+          position: absolute;
+          top:-180px;
+          height: 48px;
+          width: 48px;
+          animation-name: lightup;
+          animation-timeline: view();
+          animation-range-start: 1%;
+          animation-range-end: 100%;
+        }
+        .point-line1{
+          position: absolute;
+          top:-200px;
+          height: 3px;
+          width: 100px;
+          background-color: gray;
+          rotate: 90deg;
+        }
+        .point-line2{
+          position: absolute;
+          top:-100px;
+          height: 3px;
+          width: 100px;
+          background-color: gray;
+          rotate: 90deg;
+        }
+        
+    /* =========================================================
+         NAVBAR
+      ========================================================= */
+
+      .homepage-navbar {
+        position: relative;
+        top: 0;
+        left: 0;
+        z-index: 200;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 100%;
+
+        color: #0c2659;
+      }
+
+      .homepage-navbar-contents {
+        position: relative;
+
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+
+        width: 100%;
+        max-width: 1720px;
+
+        padding: 16px 32px;
+
+        gap: 32px;
+
+        color: #0c2659;
+        text-decoration: none;
+      }
+
+      .homepage-navbar-logo-container {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+
+        gap: 8px;
+
+        flex-shrink: 0;
+
+        color: #0c2659;
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 1.15;
+        text-decoration: none;
+      }
+
+      .homepage-navbar-logo {
+        width: 44px;
+        height: 44px;
+
+        flex-shrink: 0;
+
+        border-radius: 50%;
+
+        background-color: #ffffff;
+        background-image: url("/src/assets/plv_logo.png");
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+
+        overflow: hidden;
+      }
+
+      .homepage-navbar-logo-name {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+
+        white-space: nowrap;
+      }
+
+      .homepage-navbar-links {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+
+        gap: 28px;
+
+        margin-left: auto;
+      }
+
+      .homepage-navbar-item {
+        position: relative;
+
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+
+        min-height: 32px;
+
+        color: #0c2659;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+
+        white-space: nowrap;
+        text-decoration: none;
+
+        text-shadow: 0 0 0 currentColor;
+
+        transition:
+          color 0.25s ease,
+          text-shadow 0.25s ease;
+      }
+
+      .homepage-navbar-item:hover {
+        color: #0c2659;
+
+        text-shadow:
+          0 0 0.65px #ffffff,
+          0 0 0.65px #ffffff;
+      }
+
+      .homepage-navbar-dropdown-parent {
+        position: relative;
+      }
+
+      .homepage-navbar-dropdown {
+        position: absolute;
+
+        top: calc(100% + 2px);
+        left: -16px;
+
+        z-index: 250;
+
+        display: none;
+        flex-direction: column;
+
+        min-width: 260px;
+
+        padding: 18px 16px;
+
+        gap: 14px;
+
+        border-radius: 6px;
+
+        background: rgba(255, 255, 255, 0.98);
+        color: #0c2659;
+
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+
+        text-decoration: none;
+      }
+
+      .homepage-navbar-dropdown-parent:hover
+        .homepage-navbar-dropdown {
+        display: flex;
+      }
+
+      .homepage-navbar-dropdown-item {
+        display: block;
+
+        color: #0c2659;
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 1.4;
+
+        text-shadow: none;
+        text-decoration: none;
+
+        transition:
+          color 0.2s ease,
+          padding-left 0.2s ease;
+      }
+
+      .homepage-navbar-dropdown-item:hover {
+        color: #183a7a;
+        padding-left: 4px;
+      }
+
+      .homepage-navbar-actions {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+
+        gap: 22px;
+
+        flex-shrink: 0;
+
+        margin-left: 8px;
+      }
+
+      .homepage-navbar-student-portal {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        padding: 7px 14px;
+
+        border: 1px solid #183a7a;
+        border-radius: 3px;
+
+        background: #183a7a;
+        color: #ffffff;
+
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+
+        white-space: nowrap;
+
+        opacity: 90%;
+
+        text-decoration: none;
+
+        transition:
+          background 0.2s ease,
+          color 0.2s ease;
+      }
+
+      .homepage-navbar-student-portal:hover {
+        background: transparent;
+        color: #183a7a;
+        opacity: 100%;
+      }
+
+      .homepage-navbar-search {
+        border: none;
+        outline: none;
+
+        background: transparent;
+        color: #183a7a;
+
+        font-size: 18px;
+        line-height: 1;
+      }
+
+      .homepage-navbar-search:hover {
+        color: #f5c518;
+      }
+
+      .homepage-navbar-burger {
+        display: none;
+        align-items: center;
+        justify-content: center;
+
+        width: 38px;
+        height: 38px;
+
+        padding: 0;
+
+        border: none;
+
+        background: transparent;
+        color: #183a7a;
+
+        font-size: 26px;
+        line-height: 1;
+      }
+
+      /* =========================================================
+         MOBILE NAVIGATION
+      ========================================================= */
+
+      .homepage-mobile-navigation {
+        position: absolute;
+
+        top: 100%;
+        left: 0;
+
+        z-index: 190;
+
+        display: none;
+
+        width: 100%;
+
+        max-height: calc(100vh - 70px);
+        overflow-y: auto;
+
+        background: #ffffff;
+
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+      }
+
+      .homepage-mobile-navigation.open {
+        display: block;
+      }
+
+      .homepage-mobile-navigation-items {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .homepage-mobile-navigation-item {
+        display: block;
+
+        width: 100%;
+
+        padding: 14px 24px;
+
+        border: none;
+
+        background: transparent;
+
+        color: #183a7a;
+
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.03em;
+
+        text-decoration: none;
+
+        transition: background 0.2s ease;
+      }
+
+      .homepage-mobile-navigation-item:hover {
+        background: #f4f6fa;
+      }
+
+      .homepage-mobile-navigation-subitem {
+        padding-left: 42px;
+
+        background: #fafafa;
+
+        font-size: 12px;
+        font-weight: 500;
+      }
+       .search-panel {
+        position: absolute;
+        right: 24px;
+        top: -10px;
+        bottom: 0px;
+        z-index: 500;
+        display: none;
+        padding: 86px 18px 18px;
+      }
+      .search-panel.open {
+        display: block;
+      }
+     .search-dialog {
+        width: 254px;
+        min-height: 310px;
+        margin: 0 auto;
+        padding: 20px;
+        border-radius: 4px;
+        background: #fff;
+        box-shadow: 0 10px 35px #0c26591a;
+      }
+      .search-field {
+        display: flex;
+        align-items: center;
+        border: 1px solid #9ca3af;
+        border-radius: 3px;
+      }
+      .search-field input {
+        width: 100%;
+        padding: 10px;
+        border: 0;
+        outline: 0;
+        font: inherit;
+      }
+      .search-field button {
+        width: 42px;
+        border: 0;
+        background: transparent;
+        color: #0c2659;
+      }
+      .search-caption {
+        margin: 10px 2px 6px;
+        color: #8a8f98;
+        font-size: 10px;
+      }
+      .search-results {
+        list-style: none;
+      }
+      .search-result {
+        display: block;
+        width: 100%;
+        padding: 5px 2px;
+        border: 0;
+        background: transparent;
+        color: #20242b;
+        text-align: left;
+      }
+      .search-result:hover,
+      .search-result:focus-visible {
+        color: #0c2659;
+        text-decoration: underline;
+      }
+    /* EXTRA SMALL devices (phones, 600px and down) */
+      @media only screen and (max-width: 600px) {
+      .homepage-navbar {
+        background:#edecf515;
+        backdrop-filter: blur(5px);
+        -webkit-backdrop-filter: blur(5px); 
+      }
+      .homepage-navbar-contents {
+        justify-content: space-between;
+        padding: 12px 16px;
+      }
+      .homepage-navbar-logo-container {
+        gap: 8px;
+        font-size: 13px;
+      }
+      .homepage-navbar-logo {
+        width: 38px;
+        height: 38px;
+      }
+      .homepage-navbar-logo-name {
+        display: none;
+      }
+      .homepage-navbar-links {
+        display: none;
+      }
+      .homepage-navbar-actions {
+        position: absolute;
+        right: 24px;
+        margin-left: auto;
+        gap: 14px;
+      }
+      .homepage-navbar-student-portal {
+        display: none;
+      }
+      .homepage-navbar-search {
+        font-size: 17px;
+      }
+      .homepage-navbar-burger {
+        display: flex;
+      }
+      /*UNIVERSITY HISTORY (MAIN)*/
+        .university-history{
+            position: relative;
+            display:flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width:100%;
+        }
+        .university-history-contents{
+            display:flex;
+            flex-direction: column;
+            max-width: 1720px;
+            padding-left: 24px;
+            padding-right: 24px;
+        }
+        .university-history-title{
+            font-family: "Radley", serif;
+            font-weight: 400;
+            font-optical-sizing: auto;
+            font-size: 72px;
+            color: #0C2659; 
+            text-align: center;
+        }
+        .timepoint{
+            width:100%;
+            display: flex;
+            flex-direction: column;
+            gap:0px;
+            margin:0px;
+            padding:0px;
+            align-items: center;
+            justify-content: center;
+        }
+         .point{
+          top: -132px;
+          height: 40px;
+          width: 40px;
+         }
+        .point-line1{
+          position: absolute;
+          top:-140px;
+          width: 80px;
+          height: 3px;
+          background-color: gray;
+          rotate: 90deg;
+        }
+        .point-line2{
+          top:-92px;
+          width: 80px;
+        }
+        .year-desc{
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          height:720px;
+          width:100%;
+          padding:0px 0px;
+        }
+        .year-and-title{
+          position: relative;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .year{
+          position:relative;
+          font-size: 72px;
+          font-family: "Radley", serif;
+          font-optical-sizing: auto;
+          font-style: normal;
+          font-weight: normal;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .year-title{
+          position: absolute;
+          margin-top: 92px;
+          align-items: center;
+          justify-content: center;
+          font-weight:semi-bold;
+          font-size: 16px;
+        }
+        .year-story{
+          text-align: justify;
+          line-height: 24px;
+          text-indent: 32px;
+          font-size: 16px;
+          margin-top: 56px;
+          margin:40px;
+          color: #1a1a1a;
+        }
+        .year-pic{
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          height:720px;
+          width:100%;
+        }
+        /*FOOTER*/
+                footer{
+                    display:flex;
+                    align-items: center;
+                    justify-content: center;
+                    width: 100%;
+                    position: relative;
+                    background-color: #0C2659;
+                    color:#fafafa;
+                    font-size: 14px;
+                }
+                .footer-content{
+                    position: relative;
+                    padding: 24px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    flex-direction: column;
+                    width:100%;
+                }
+                .footer-sections{
+                    display: flex;
+                    align-items: normal;
+                    justify-content: normal;
+                    flex-direction: column;
+                    gap: 72px;
+                    margin: 32px;
+                    width:100%;
+                }
+                .ftr-header{
+                    font-weight: bolder;
+                }
+                .ftr-plv{
+                    display: flex;
+                    flex-direction: column;
+                    width:100%;
+                    text-align: justify;
+                }
+                .ftr-plv-desc{
+                    display:flex;
+                    flex-direction: column;
+                    gap:8px;
+                    margin-top: 8px;
+                    opacity:90%;
+                }
+                .ftr-ql{
+                    display: flex;
+                    flex-direction: column;
+                    text-align: left;
+                }
+                .ftr-ofcs{
+                    display: flex;
+                    flex-direction: column;
+                    text-align: left; 
+                } 
+                .ftr-cnct{
+                    display: flex;
+                    flex-direction: column;
+                    text-align: left;
+                }
+                .footer-links{
+                    display:flex;
+                    flex-direction: column;
+                    gap:8px;
+                    margin-top: 8px;
+                }
+                .footer-link{
+                    opacity:80%;
+                    text-decoration: none;
+                    color: #fafafa;
+                }
+                .footer-link:hover{
+                    text-decoration: underline;
+                    text-underline-offset: 4px;
+                    transition: all;
+                    transition-duration: 0.1s;
+                    opacity:100%;
+                }
+                .bi-facebook{
+                    opacity:75%;
+                }
+                .bi-facebook:hover{
+                    opacity:100%;
+                }
+                .ftr-copyright-wcag{
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    flex-direction: column;
+                    gap:0px;
+                    margin: 32px;
+                    width:100%;
+                    opacity: 75%;
+                    font-size: 14px;
+                    text-align: center;
+                }
+                .ftr-wcag{
+                    position:absolute;
+                    bottom:24px;
+                }
+            }
+            /*SMALL devices (portrait tablets and large phones, 600px and up) */
+            @media only screen and (min-width: 600px) {
+               .homepage-navbar {
+                    background: transparent;
+                }
+                .homepage-navbar-contents {
+                    padding: 16px 28px;
+                    position: relative;
+                }
+                .homepage-navbar-links {
+                    display: none;
+                    gap: 18px;
+                }
+                .homepage-navbar-burger {
+                    display: flex;
+                }
+                .homepage-navbar-actions {
+                    margin-left: 4px;
+                    position: absolute;
+                    right: 24px;
+                }
+                 /*UNIVERSITY HISTORY (MAIN)*/
+                .university-history{
+                    position: relative;
+                    display:flex;
+                    flex-direction: column;
+                    align-items: center;
+                    justify-content: center;
+                    width:100%;
+                }
+                .university-history-contents{
+                    display:flex;
+                    flex-direction: column;
+                    max-width: 1720px; 
+                }
+                .timepoint{
+                    width:100%;
+                    display: flex;
+                    flex-direction: column;
+                    gap:0px;
+                    margin:0px;
+                    padding:0px;
+                    align-items: center;
+                    justify-content: center;
+                }
+                
+                .year-desc{
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                        justify-content: center;
+                        height:720px;
+                        width:92%;
+                        background-color: transparent;
+                        padding-right:24px;
+                        padding-left: 24px;
+                }
+                .year-and-title{
+                        position: relative;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                 }
+                 .year{
+                        position:relative;
+                        font-size: 72px;
+                        font-family: "Radley", serif;
+                        font-optical-sizing: auto;
+                        font-style: normal;
+                        font-weight: normal;
+                        font-size:92px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                }
+                .year-title{
+                        position: absolute;
+                        margin-top: 108px;
+                        align-items: center;
+                        justify-content: center;
+                        font-weight:semi-bold;
+                }
+                .year-story{
+                        text-align: justify;
+                        line-height: 24px;
+                        text-indent: 32px;
+                        margin-top: 32px;
+                        color: #1a1a1a;
+                }
+                .year-pic{
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                        justify-content: center;
+                        height:720px;
+                        width:100%;
+                        background-color: white;
+                       
+                        background-color: gray;
+                 }
+               
+       /*FOOTER*/
+                footer{
+                    display:flex;
+                    width: 100%;
+                    position: relative;
+                    padding-top: 24px;
+                    padding-bottom: 8px;
+                    padding-top:16px;
+                    background-color: #0C2659;
+                    color:#fafafa;
+                    font-size: 14px;
+                }
+                .footer-content{
+                    position: relative;
+                    display: flex;
+                    flex-direction: column;
+                    width:600px;
+                }
+                .footer-sections{
+                    display: flex;
+                    flex-direction: column;
+                    align-items: normal;
+                    justify-content: normal;
+                    gap: 72px;
+                    margin: 32px;
+                    width:100%;
+                }
+                .ftr-header{
+                    font-weight: bolder;
+                }
+                .ftr-plv{
+                    display: flex;
+                    flex-direction: column;
+                    width:100%;
+                    text-align: justify;
+                }
+                .ftr-plv-desc{
+                    display:flex;
+                    flex-direction: column;
+                    gap:8px;
+                    margin-top: 8px;
+                    opacity:90%;
+                }
+                .ftr-ql{
+                    display: flex;
+                    flex-direction: column;
+                    text-align: left;
+                }
+                .ftr-ofcs{
+                    display: flex;
+                    flex-direction: column;
+                    text-align: left;
+                    
+                } .ftr-cnct{
+                    display: flex;
+                    flex-direction: column;
+                    text-align: left;
+                }
+                .footer-links{
+                    display:flex;
+                    flex-direction: column;
+                    gap:8px;
+                    margin-top: 8px;
+                }
+                .footer-link{
+                    opacity:80%;
+                    text-decoration: none;
+                    color: #fafafa;
+                }
+                .footer-link:hover{
+                    text-decoration: underline;
+                    text-underline-offset: 4px;
+                    transition: all;
+                    transition-duration: 0.1s;
+                    opacity:100%;
+                }
+                .bi-facebook{
+                    opacity:75%;
+                }
+                .bi-facebook:hover{
+                    opacity:100%;
+                }
+                .ftr-copyright-wcag{
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    flex-direction: column;
+                    gap:540px;
+                    margin: 32px;
+                    width:100%;
+                    opacity: 75%;
+                    font-size: 14px;
+                    text-align: center;
+                }
+                .ftr-wcag{
+                    position:absolute;
+                    bottom:0px;
+                }
+                    }
+
+            /* MEDIUM devices (landscape tablets, 768px and up) */
+            @media only screen and (min-width: 768px){
+                 
+                .homepage-navbar {
+                    background: transparent;
+                }
+
+                .homepage-navbar-contents {
+                    padding: 16px 28px;
+                    position: relative;
+                }
+
+                .homepage-navbar-links {
+                    display: none;
+                    gap: 18px;
+                }
+
+                .homepage-navbar-burger {
+                    display: flex;
+                }
+
+                .homepage-navbar-actions {
+                    margin-left: 4px;
+                    position: absolute;
+                    right: 24px;
+                }
+        
+                /*UNIVERSITY HISTORY (MAIN)*/
+                .university-history{
+                        display:flex;
+                        flex-direction: column;
+                        align-items: center;
+                        justify-content: center;
+                        width:100%;
+                }
+                .university-history-contents{
+                        display:flex;
+                        flex-direction: column;
+                        max-width: 1720px;
+                }
+                
+                      .timepoint{
+                        width:100%;
+                        display: flex;
+                        flex-direction: row;
+                        gap:0px;
+                        margin:0px;
+                        padding:0px;
+                        align-items: center;
+                        justify-content: center;
+                    }
+                    
+                    .year-desc{
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                        justify-content: center;
+                        height:720px;
+                        background-color: transparent;
+                        padding-right:24px;
+                        padding-left: 24px;
+                    }
+                    .year-and-title{
+                        position: relative;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                    }
+                    .year{
+                        position:relative;
+                        font-size: 72px;
+                        font-family: "Radley", serif;
+                        font-optical-sizing: auto;
+                        font-style: normal;
+                        font-weight: normal;
+                        font-size:92px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                    }
+                    .year-title{
+                        position: absolute;
+                       margin-top: 116px;
+                        align-items: center;
+                        justify-content: center;
+                        font-weight:semi-bold;
+                    }
+                    .year-story{
+                        text-align: justify;
+                        line-height: 24px;
+                        text-indent: 32px;
+                        margin-top: 32px;
+                        color: #1a1a1a;
+                    }
+                    .year-pic{
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                        justify-content: center;
+                        height:720px;
+                        width:100%;
+                    }
+       /*FOOTER*/
+                footer{
+                    display:flex;
+                    align-items: center;
+                    justify-content: center;
+                    width: 100%;
+                    position: relative;
+                    padding-top: 24px;
+                    padding-bottom: 8px;
+                    padding-top:16px;
+                    background-color: #0C2659;
+                    color:#fafafa;
+                    font-size: 12px;
+                }
+                .footer-content{
+                    position: relative;
+                    display: flex;
+                    flex-direction: column;
+                    width:1720px;
+                }
+                .footer-sections{
+                    display: flex;
+                    flex-direction: row;
+                    align-items: normal;
+                    justify-content: normal;
+                    gap: 40px;
+                    margin: 32px;
+                    width:100%;
+                }
+                .ftr-header{
+                    font-weight: bolder;
+                }
+                .ftr-plv{
+                    display: flex;
+                    flex-direction: column;
+                    width:32%;
+                    text-align: justify;
+                }
+                .ftr-plv-desc{
+                    display:flex;
+                    flex-direction: column;
+                    gap:8px;
+                    margin-top: 8px;
+                    opacity:75%;
+                }
+                .ftr-ql{
+                    display: flex;
+                    flex-direction: column;
+                    text-align: left;
+                }
+                .ftr-ofcs{
+                    display: flex;
+                    flex-direction: column;
+                    text-align: left;
+                    
+                } .ftr-cnct{
+                    display: flex;
+                    flex-direction: column;
+                    text-align: left;
+                }
+                .footer-links{
+                    display:flex;
+                    flex-direction: column;
+                    gap:8px;
+                    margin-top: 8px;
+                }
+                .footer-link{
+                    opacity:75%;
+                    text-decoration: none;
+                    color: #fafafa;
+                }
+                .footer-link:hover{
+                    text-decoration: underline;
+                    text-underline-offset: 4px;
+                    transition: all;
+                    transition-duration: 0.1s;
+                    opacity:100%;
+                }
+                .bi-facebook{
+                    opacity:75%;
+                }
+                .bi-facebook:hover{
+                    opacity:100%;
+                }
+                .ftr-copyright-wcag{
+                    display: flex;
+                    flex-direction: row;
+                    align-items: normal;
+                    justify-content: normal;
+                    gap:540px;
+                    margin: 32px;
+                    width:100%;
+                    opacity: 75%;
+                    font-size:12px;
+                    text-align: center;
+                   
+                }
+                .ftr-wcag{
+                    position:absolute;
+                    bottom:32px;
+                    right:32px;
+                }
+            }
+
+            /*LARGE devices (laptops/desktops, 992px and up) */
+            @media only screen and (min-width: 992px) {
+
+            
+      .homepage-navbar {
+        background: transparent;
+      }
+
+      .homepage-navbar-contents {
+        padding: 16px 28px;
+        position: relative;
+      }
+
+      .homepage-navbar-links {
+        display: none;
+        gap: 18px;
+      }
+
+      .homepage-navbar-burger {
+        display: flex;
+      }
+
+      .homepage-navbar-actions {
+        margin-left: 4px;
+        position: absolute;
+        right: 24px;
+      }
+        
+         /*FOOTER*/
+            footer{
+                display:flex;
+                align-items: center;
+                justify-content: center;
+                width: 100%;
+                position: relative;
+                padding-top: 24px;
+                padding-bottom: 8px;
+                padding-top:16px;
+                background-color: #0C2659;
+                color:#fafafa;
+                font-size: 12px;
+            }
+            .footer-content{
+                position: relative;
+                display: flex;
+                flex-direction: column;
+                width:1720px;
+            }
+            .footer-sections{
+                display: flex;
+                flex-direction: row;
+                align-items: normal;
+                justify-content: normal;
+                gap: 72px;
+                margin: 32px;
+                width:100%;
+            }
+            .ftr-header{
+                font-weight: bolder;
+            }
+            .ftr-plv{
+                display: flex;
+                flex-direction: column;
+                width:32%;
+                text-align: justify;
+            }
+            .ftr-plv-desc{
+                display:flex;
+                flex-direction: column;
+                gap:8px;
+                margin-top: 8px;
+                opacity:75%;
+            }
+            .ftr-ql{
+                display: flex;
+                flex-direction: column;
+                text-align: left;
+            }
+             .ftr-ofcs{
+                display: flex;
+                flex-direction: column;
+                text-align: left;
+                
+            } .ftr-cnct{
+                display: flex;
+                flex-direction: column;
+                text-align: left;
+            }
+            .footer-links{
+                display:flex;
+                flex-direction: column;
+                gap:8px;
+                margin-top: 8px;
+            }
+            .footer-link{
+                opacity:75%;
+                text-decoration: none;
+                color: #fafafa;
+            }
+            .footer-link:hover{
+                text-decoration: underline;
+                text-underline-offset: 4px;
+                transition: all;
+                transition-duration: 0.1s;
+                opacity:100%;
+            }
+            .bi-facebook{
+                opacity:75%;
+            }
+            .bi-facebook:hover{
+                opacity:100%;
+            }
+            .ftr-copyright-wcag{
+                display: flex;
+                flex-direction: row;
+                gap:540px;
+                margin: 32px;
+                width:100%;
+                opacity: 75%;
+                font-size: 12px;
+                text-align: center;
+               
+            }
+            .ftr-wcag{
+                position:absolute;
+                bottom:32px;
+                right:32px;
+                
+            }
+            }
+
+    /* EXTRA LARGE devices (large laptops and desktops, 1200px and up) */
+    @media only screen and (min-width: 1200px) {
+            
+      .homepage-navbar {
+        display: flex;
+      }
+
+      .homepage-navbar-contents {
+        width: 1720px;
+        padding: 16px 32px;
+        gap: 70px;
+      }
+
+      .homepage-navbar-logo-container {
+        margin-left: 0;
+      }
+
+      .homepage-navbar-logo {
+        width: 44px;
+        height: 44px;
+      }
+
+      .homepage-navbar-links {
+        display: flex;
+        gap: 28px;
+        margin-left: auto;
+      }
+
+      .homepage-navbar-actions {
+        position: initial;
+        gap: 22px;
+      }
+
+      .homepage-navbar-burger {
+        display: none;
+      }
+      /*UNIVERSITY HISTORY (MAIN)*/
+       .university-history{
+            display:flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width:100%;
+       }
+       .university-history-contents{
+            display:flex;
+            flex-direction: column;
+            max-width: 1720px;
+       }
+      
+        .timepoint{
+            width:100%;
+            display: flex;
+            flex-direction: row;
+            gap:0px;
+            margin:0px;
+            padding:0px;
+            align-items: center;
+            justify-content: center;
+        }
+        .year-desc{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height:720px;
+            width:100%;
+            background-color: transparent;
+            padding-right:24px;
+            padding-left: 24px;
+        }
+        .year-and-title{
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .year{
+            position:relative;
+            font-size: 72px;
+            font-family: "Radley", serif;
+            font-optical-sizing: auto;
+            font-style: normal;
+            font-weight: normal;
+            font-size:92px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .year-title{
+            position: absolute;
+            margin-top: 116px;
+            align-items: center;
+            justify-content: center;
+            font-weight:semi-bold;
+        }
+        .year-story{
+            text-align: justify;
+            line-height: 24px;
+            text-indent: 32px;
+            margin-top: 32px;
+              color: #1a1a1a;
+        }
+        .year-pic{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height:720px;
+            width:100%;
+        }
+           /*FOOTER*/
+            footer{
+                display:flex;
+                align-items: center;
+                justify-content: center;
+                width: 100%;
+                position: relative;
+                padding-top: 24px;
+                padding-bottom: 8px;
+                padding-top:16px;
+                background-color: #0C2659;
+                color:#fafafa;
+            }
+            .footer-content{
+                position: relative;
+                display: flex;
+                flex-direction: column;
+                width:1720px;
+            }
+            .footer-sections{
+                display: flex;
+                flex-direction: row;
+                align-items: normal;
+                justify-content: normal;
+                gap: 108px;
+                margin: 32px;
+                width:100%;
+                font-size: 12px;
+            }
+            .ftr-header{
+                font-weight: bolder;
+            }
+            .ftr-plv{
+                display: flex;
+                flex-direction: column;
+                width:32%;
+                text-align: justify;
+            }
+            .ftr-plv-desc{
+                display:flex;
+                flex-direction: column;
+                gap:8px;
+                margin-top: 8px;
+                opacity:75%;
+            }
+            .ftr-ql{
+                display: flex;
+                flex-direction: column;
+                text-align: left;
+            }
+             .ftr-ofcs{
+                display: flex;
+                flex-direction: column;
+                text-align: left;
+            } .ftr-cnct{
+                display: flex;
+                flex-direction: column;
+                text-align: left;
+            }
+            .footer-links{
+                display:flex;
+                flex-direction: column;
+                gap:8px;
+                margin-top: 8px;
+            }
+            .footer-link{
+                opacity:80%;
+                text-decoration: none;
+                color: #fafafa;
+            }
+            .footer-link:hover{
+                text-decoration: underline;
+                text-underline-offset: 4px;
+                transition: all;
+                transition-duration: 0.1s;
+                opacity:100%;
+            }
+            .bi-facebook{
+                opacity:75%;
+            }
+            .bi-facebook:hover{
+                opacity:100%;
+            }
+            .ftr-copyright-wcag{
+                display: flex;
+                flex-direction: row;
+                gap:540px;
+                margin: 32px;
+                width:100%;
+                opacity: 75%;
+                font-size: 12px;
+                text-align: center;
+                
+            }
+            .ftr-wcag{
+                position:absolute;
+                bottom:32px;
+                right:32px;
+                
+            }
+        }
+    </style>
+  </head>
+  <body>
+  
+  <!-- =======================================================
+       NAVBAR
+  ======================================================== -->
+
+  <header class="homepage-navbar">
+
+    <div class="homepage-navbar-contents">
+
+      <a
+        href="/src/pages/index.html"
+        class="homepage-navbar-logo-container"
+        aria-label="Pamantasan ng Lungsod ng Valenzuela"
+      >
+
+        <div class="homepage-navbar-logo"></div>
+
+        <div class="homepage-navbar-logo-name">
+          <span>Pamantasan ng Lungsod</span>
+          <span>ng Valenzuela</span>
+        </div>
+
+      </a>
+
+
+      <nav
+        class="homepage-navbar-links"
+        aria-label="Main navigation"
+      >
+
+        <!-- ABOUT -->
+
+        <div
+          class="homepage-navbar-item homepage-navbar-dropdown-parent"
+        >
+
+          <span>
+            About
+            <i class="bi bi-chevron-down"></i>
+          </span>
+
+          <div class="homepage-navbar-dropdown">
+
+            <a
+              href="/src/pages/about us/abt-university-history.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              University History
+            </a>
+
+            <a
+              href="/src/pages/about us/abt-mission-vision-corevalues.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              Vision, Mission, and Core Values
+            </a>
+
+            <a
+              href="/src/pages/about us/abt-university-administration.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              University Administration
+            </a>
+
+            <a
+              href="/src/pages/about us/abt-campus-facilities.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              Campus Facilities
+            </a>
+
+            <a
+              href="/src/pages/about us/abt-accreditation-and-recognition.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              Accreditations and Recognitions
+            </a>
+
+          </div>
+
+        </div>
+
+
+        <!-- ACADEMICS -->
+
+        <div
+          class="homepage-navbar-item homepage-navbar-dropdown-parent"
+        >
+
+          <span>
+            Academics
+            <i class="bi bi-chevron-down"></i>
+          </span>
+
+          <div class="homepage-navbar-dropdown">
+
+            <a
+              href="/src/pages/academics/academics-colleges.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              Colleges
+            </a>
+
+            <a
+              href="/src/pages/academics/academics-faculty-directory.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              Faculty Directory
+            </a>
+
+            <a
+              href="/src/pages/academics/academics-academic-calendar.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              Academic Calendar
+            </a>
+
+            <a
+              href="/src/pages/academics/academics-libraries-resources.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              Libraries &amp; Resources
+            </a>
+
+          </div>
+
+        </div>
+
+
+        <a href="/src/pages/admissions/admissions.html" class="homepage-navbar-item">
+          Admissions
+        </a>
+
+        <a href="/src/pages/studentservices/student-services.html" class="homepage-navbar-item">
+          Student Services
+        </a>
+
+        <a href="/src/pages/research/research.html" class="homepage-navbar-item">
+          Research
+        </a>
+
+        <a href="/src/pages/contact/contact.html" class="homepage-navbar-item">
+          Contact
+        </a>
+
+        <a href="/src/pages/newsandevents/news-and-events.html" class="homepage-navbar-item">
+          News &amp; Events
+        </a>
+
+      </nav>
+
+
+      <!-- NAVBAR ACTIONS -->
+
+      <div class="homepage-navbar-actions">
+
+        <a
+          href="#"
+          class="homepage-navbar-student-portal"
+        >
+          STUDENT PORTAL
+        </a>
+
+        <button
+          class="homepage-navbar-search"
+          type="button"
+          aria-label="Search"
+        >
+          <i class="bi bi-search"></i>
+        </button>
+          <section class="search-panel" id="searchPanel" aria-hidden="true">
+          <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Site search">
+            <div class="search-field">
+              <input id="siteSearchInput" type="search" placeholder="Type to search..." autocomplete="off" />
+              <button id="searchAction" type="button" aria-label="Search">
+                <i class="bi bi-search search-icon"></i>
+              </button>
+            </div>
+            <p class="search-caption" id="searchCaption">Frequently Searched for</p>
+            <ul class="search-results" id="searchResults"></ul>
+          </div>
+        </section>
+
+        <button
+          class="homepage-navbar-burger"
+          type="button"
+          onclick="toggleHomepageMobileNavigation()"
+          aria-label="Open navigation menu"
+          aria-controls="homepageMobileNavigation"
+          aria-expanded="false"
+        >
+          <i class="bi bi-list"></i>
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- MOBILE NAVIGATION -->
+
+    <nav
+      id="homepageMobileNavigation"
+      class="homepage-mobile-navigation"
+      aria-label="Mobile navigation"
+    >
+
+      <div class="homepage-mobile-navigation-items">
+
+        <a
+          href="#"
+          class="homepage-mobile-navigation-item"
+        >
+          About
+        </a>
+
+        <a
+          href="/src/pages/about us/abt-university-history.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          University History
+        </a>
+
+        <a
+          href="/src/pages/about us/abt-mission-vision-corevalues.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          Vision, Mission, and Core Values
+        </a>
+
+        <a
+          href="/src/pages/about us/abt-campus-facilities.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          Campus Facilities
+        </a>
+
+        <a
+          href="/src/pages/about us/abt-accreditation-and-recognition.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          Accreditations and Recognitions
+        </a>
+
+        <a
+          href="#"
+          class="homepage-mobile-navigation-item"
+        >
+          Academics
+        </a>
+
+        <a
+          href="/src/pages/academics/academics-colleges.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          Colleges
+        </a>
+
+        <a
+          href="/src/pages/academics/academics-faculty-directory.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          Faculty Directory
+        </a>
+
+        <a
+          href="/src/pages/academics/academics-academic-calendar.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          Academic Calendar
+        </a>
+
+        <a
+          href="/src/pages/academics/academics-libraries-resources.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          Libraries &amp; Resources
+        </a>
+
+        <a
+          href="/src/pages/admissions/admissions.html"
+          class="homepage-mobile-navigation-item"
+        >
+          Admissions
+        </a>
+
+        <a
+          href="/src/pages/studentservices/student-services.html"
+          class="homepage-mobile-navigation-item"
+        >
+          Student Services
+        </a>
+
+        <!--STUDENT PORTAL LINK NEEDED-->
+        <a
+          href="#"
+          class="homepage-mobile-navigation-item"
+        >
+          Student Portal
+        </a>
+
+        <a
+          href="/src/pages/research/research.html"
+          class="homepage-mobile-navigation-item"
+        >
+          Research
+        </a>
+
+        <a
+          href="/src/pages/contact/contact.html"
+          class="homepage-mobile-navigation-item"
+        >
+          Contact
+        </a>
+
+        <a
+          href="/src/pages/newsandevents/news-and-events.html"
+          class="homepage-mobile-navigation-item"
+        >
+          News
+        </a>
+
+      </div>
+
+    </nav>
+  </header>
+
+    <!--UNIVERSITY HISTORY-->
+    <section class="university-history">
+        <div class="university-history-contents">
+            <h1 class="university-history-title">University History</h1>
+            <div class="timeline-container">
+
+              <!--SCROLL DRIVEN TIMELINE-->
+              <div class="timeline">
+                    <div class="timepoint">
+                        <div class="year-desc">
+                            <div class="year-and-title">
+                                <div class="point-wrapper">
+                                  <div class="point"></div>
+                                  <div class="point-line2"></div>
+                                </div>
+                                <p class="year">2002</p>
+                                <span class="year-title">The Idea</span>
+                            </div>
+                            <p class="year-story">On June 5, 2002, the Council of Valenzuela approved Ordinance No. 14 that paved way for the establishment of the Pamantasan ng Lungsod ng Valenzuela (PLV). The university started humbly in a small but strategically situated edifice at the heart of the city. On June 24, 2002, the institution formally opened its doors to 500 students. The academic programs offered were Bachelor of Science in Business Administration Major in Management, Bachelor of Science in Electrical Engineering, Bachelor of Science in Secondary Education Major in English, Filipino, Science, and Mathematics, Bachelor in Elementary Education, and Bachelor of Science in Public Administration.</p>
+                        </div>
+                        <div class="year-pic">
+                          <!--image here-->
+                           <img
+                              src="https://images.unsplash.com/photo-1561089489-f13d5e730d72?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=400"
+                              alt="Classroom"
+                              style="height: 100%;width: 100%;object-fit:cover;"
+                            />
+
+                        </div>
+                    </div>
+                    <div class="timepoint">
+                     
+                        <div class="year-desc">
+                            <div class="year-and-title">
+                                <div class="point-wrapper">
+                                  <div class="point-line1"></div>
+                                  <div class="point"></div>
+                                  <div class="point-line2"></div>
+                                </div>
+                               
+                                <p class="year">2004</p>
+                                <span class="year-title">year title</span>
+                            </div>
+                            
+                            <p class="year-story"> In 2004, as former Mayor Sherwin Gatchalian – now Senator – assumed office, more vibrant plans were focused on education. Under the presidency of Dr. Nedeña C. Torralba, a new phase of development started. Additional programs were offered: Graduate Studies in Education and Public Administration, and Certificate in Teaching Program. Facilities and services for students were also developed.</p>
+                        </div>
+                        <div class="year-pic">
+                          <div class="year-pic">
+                          <!--image here-->
+                          <img
+                              src="https://images.unsplash.com/photo-1758270704763-22072a90d3b6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=600"
+                              alt="Students in lecture hall"
+                              style="height: 100%;width: 100%;object-fit:cover;"
+                            />
+                        </div>
+                        </div>
+                    </div>
+
+                    <div class="timepoint">
+                        <div class="year-desc">
+                            <div class="year-and-title">
+                                <div class="point-wrapper">
+                                  <div class="point-line1"></div>
+                                  <div class="point"></div>
+                                  <div class="point-line2"></div>
+                                </div>
+                               
+                                <p class="year">2009</p>
+                                <span class="year-title">year title</span>
+                            </div>
+                            <p class="year-story">In 2009, the surge in the number of qualified enrollees required the acquisition of an extension campus about 500 meters away from the main building. More facilities were constructed and enhanced like the Computer laboratory, Chemistry laboratory, Speech laboratory, gymnasium, dance studio, and etc.</p>
+                        </div>
+                        <div class="year-pic">
+                          <div class="year-pic">
+                          <!--image here-->
+                           <img
+                              src="https://images.unsplash.com/photo-1613687414234-67a456c71a54?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=600"
+                              alt="Malinta Annex Campus"
+                              style="height: 100%;width: 100%;object-fit:cover;"
+                            />
+                        </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+   <script>
+    /* =======================================================
+       MOBILE NAVIGATION
+    ======================================================== */
+    function toggleHomepageMobileNavigation() {
+
+      const mobileNavigation =
+        document.getElementById(
+          "homepageMobileNavigation"
+        );
+
+      const burgerButton =
+        document.querySelector(
+          ".homepage-navbar-burger"
+        );
+
+      const isOpen =
+        mobileNavigation.classList.toggle("open");
+
+
+      if (burgerButton) {
+
+        burgerButton.setAttribute(
+          "aria-expanded",
+          isOpen ? "true" : "false"
+        );
+
+        const icon =
+          burgerButton.querySelector("i");
+
+        if (icon) {
+
+          icon.className =
+            isOpen
+              ? "bi bi-x-lg"
+              : "bi bi-list";
+
+        }
+
+      }
+
+    }
+    /* Close mobile navigation when a mobile link is selected */
+
+    document
+      .querySelectorAll(
+        ".homepage-mobile-navigation-item"
+      )
+      .forEach(
+        (navigationItem) => {
+
+          navigationItem.addEventListener(
+            "click",
+            () => {
+
+              const mobileNavigation =
+                document.getElementById(
+                  "homepageMobileNavigation"
+                );
+
+              const burgerButton =
+                document.querySelector(
+                  ".homepage-navbar-burger"
+                );
+
+              mobileNavigation.classList.remove(
+                "open"
+              );
+
+              if (burgerButton) {
+
+                burgerButton.setAttribute(
+                  "aria-expanded",
+                  "false"
+                );
+
+                const icon =
+                  burgerButton.querySelector("i");
+
+                if (icon) {
+                  icon.className =
+                    "bi bi-list";
+                }
+
+              }
+
+            }
+          );
+
+        }
+      );
+        (() => {
+      const searchPanel = document.querySelector("#searchPanel");
+      const searchInput = document.querySelector("#siteSearchInput");
+      const searchAction = document.querySelector("#searchAction");
+      const searchResults = document.querySelector("#searchResults");
+      const searchCaption = document.querySelector("#searchCaption");
+      const searchItems = [
+        "How to apply online?", "How to apply onsite?", "How to pay for tuition online?",
+        "Start of school year 2027-2028", "Start of Prelim examinations?", "Programs offered",
+        "Basic Education", "Academic Calendar", "Admissions", "Student Services",
+        "Faculty Directory", "Libraries & Resources"
+      ];
+      function renderSearch() {
+        const query = searchInput.value.trim().toLowerCase();
+        const matches = query ? searchItems.filter((item) => item.toLowerCase().includes(query)) : searchItems.slice(0, 6);
+        searchCaption.textContent = query ? "Suggestions" : "Frequently Searched for";
+        searchResults.innerHTML = matches.length
+          ? matches.map((item) => `<li><button class="search-result" type="button">${escapeHtml(item)}</button></li>`).join("")
+          : '<li class="event-empty">No results found.</li>';
+        
+      }
+      function closeSearch() {
+        searchPanel.classList.remove("open");
+        searchPanel.setAttribute("aria-hidden", "true");
+      }
+      document.querySelector(".homepage-navbar-search").addEventListener("click", () => {
+        searchPanel.classList.add("open");
+        searchPanel.setAttribute("aria-hidden", "false");
+        searchInput.focus();
+        renderSearch();
+      });
+      searchInput.addEventListener("input", renderSearch);
+      searchAction.addEventListener("click", () => {
+        if (searchInput.value) {
+          searchInput.value = "";
+          renderSearch();
+          searchInput.focus();
+        }
+      });
+      searchPanel.addEventListener("click", (event) => {
+        if (event.target === searchPanel) closeSearch();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeSearch();
+      });
+    })();
+  </script>
+  </body>
+  <!--FOOTER-->
+    <footer id="footer">
+        <div class="footer-content">
+            <div class="footer-sections">
+                <div class="ftr-plv">
+                    <p class="ftr-header">PLV</p>
+                    <p class="ftr-plv-desc">Pamantasan ng Lungsod ng Valenzuela is an institution of the City Government of Valenzuela, established to provide accessible, quality higher education to its residents.</p>
+                </div>
+                <div class="ftr-ql">
+                    <p class="ftr-header">QUICK LINKS</p>
+                    <div class="footer-links">
+                        <a href="/src/pages/admissions/admissions.html" class="footer-link">Admissions</a>
+                        <a href="" class="footer-link">Student Portal</a>
+                        <a href="/src/pages/academics/academics-academic-calendar.html" class="footer-link">Academic Calendar</a>
+                        <a href="/src/pages/studentservices/student-services.html" class="footer-link">Student Handbook</a>
+                    </div>  
+                </div>
+                <div class="ftr-ofcs">
+                    <p class="ftr-header">OFFICES</p>
+                    <div class="footer-links">
+                        <a href="/src/pages/academics/academics-faculty-directory.html" class="footer-link">Faculty</a>
+                        <a href="/src/pages/academics/academics-libraries-resources.html" class="footer-link">Library</a>
+                        <a href="/src/pages/studentservices/student-services.html" class="footer-link">Career Services</a>
+                    </div>
+                </div>
+                <div class="ftr-cnct">
+                    <p class="ftr-header">CONNECT</p>
+                    <div class="footer-links">
+                        <a href="/src/pages/contact/contact.html" class="footer-link">Office Directory</a>
+                        <i class="bi bi-facebook"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="ftr-copyright-wcag">
+                <p>© 2026 Pamantasan ng Lungsod ng Valenzuela City Government of Valenzuela</p>
+                <p class="ftr-wcag">WCAG 2.1.AA Data Privacy Act (RA 1017) compliant</p>
+            </div>
+           
+        </div>
+    </footer>
+</html>

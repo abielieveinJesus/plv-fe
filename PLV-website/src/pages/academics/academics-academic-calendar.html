@@ -1,0 +1,3344 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"/>
+    <link rel="icon" type="image/svg+xml" href="/src/assets/plv_logo.png"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Akatab:wght@400;500;600;700;800;900&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap" rel="stylesheet"/>
+    <title>Academics — Academic Calendar</title>
+
+    <style>
+     /*Global styles*/
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html,
+    body {
+      width: 100%;
+      min-height: 100%;
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+      color: #0f172a;
+      font-family: "Akatab", sans-serif;
+      font-weight: 400;
+      font-style: normal;
+      overflow-x: hidden;
+      place-items: center;
+    }
+    body::-webkit-scrollbar {
+      display: none;
+    }
+     h1 {
+      font-family: "Radley", serif;
+      font-optical-sizing: auto;
+      font-style: normal;
+      font-weight: normal;
+     font-size: 92px;
+     color: #0C2659;
+    }
+    h2,h3,h4{
+      color: #0C2659;
+    }
+      a,
+      i,
+      button {
+        cursor: pointer;
+      }
+
+      button {
+        font-family: inherit;
+      }
+
+      body::-webkit-scrollbar {
+        display: none;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      /* =========================================================
+         NAVBAR
+      ========================================================= */
+
+      .homepage-navbar {
+        position: relative;
+        top: 0;
+        left: 0;
+        z-index: 200;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 100%;
+
+        color: #0c2659;
+      }
+      .search-icon{
+        position: relative;
+      }
+
+      .homepage-navbar-contents {
+        position: relative;
+
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+
+        width: 100%;
+        max-width: 1720px;
+
+        padding: 16px 32px;
+
+        gap: 32px;
+
+        color: #0c2659;
+        text-decoration: none;
+      }
+
+      .homepage-navbar-logo-container {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+
+        gap: 8px;
+
+        flex-shrink: 0;
+
+        color: #0c2659;
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 1.15;
+        text-decoration: none;
+      }
+
+      .homepage-navbar-logo {
+        width: 44px;
+        height: 44px;
+
+        flex-shrink: 0;
+
+        border-radius: 50%;
+
+        background-color: #ffffff;
+        background-image: url("/src/assets/plv_logo.png");
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+
+        overflow: hidden;
+      }
+
+      .homepage-navbar-logo-name {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+
+        white-space: nowrap;
+      }
+
+      .homepage-navbar-links {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+
+        gap: 28px;
+
+        margin-left: auto;
+      }
+
+      .homepage-navbar-item {
+        position: relative;
+
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+
+        min-height: 32px;
+
+        color: #0c2659;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+
+        white-space: nowrap;
+        text-decoration: none;
+
+        text-shadow: 0 0 0 currentColor;
+
+        transition:
+          color 0.25s ease,
+          text-shadow 0.25s ease;
+      }
+
+      .homepage-navbar-item:hover {
+        color: #0c2659;
+
+        text-shadow:
+          0 0 0.65px #ffffff,
+          0 0 0.65px #ffffff;
+      }
+
+      .homepage-navbar-dropdown-parent {
+        position: relative;
+      }
+
+      .homepage-navbar-dropdown {
+        position: absolute;
+
+        top: calc(100% + 2px);
+        left: -16px;
+
+        z-index: 250;
+
+        display: none;
+        flex-direction: column;
+
+        min-width: 260px;
+
+        padding: 18px 16px;
+
+        gap: 14px;
+
+        border-radius: 6px;
+
+        background: rgba(255, 255, 255, 0.98);
+        color: #0c2659;
+
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+
+        text-decoration: none;
+      }
+
+      .homepage-navbar-dropdown-parent:hover
+        .homepage-navbar-dropdown {
+        display: flex;
+      }
+
+      .homepage-navbar-dropdown-item {
+        display: block;
+
+        color: #0c2659;
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 1.4;
+
+        text-shadow: none;
+        text-decoration: none;
+
+        transition:
+          color 0.2s ease,
+          padding-left 0.2s ease;
+      }
+
+      .homepage-navbar-dropdown-item:hover {
+        color: #183a7a;
+        padding-left: 4px;
+      }
+
+      .homepage-navbar-actions {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+
+        gap: 22px;
+
+        flex-shrink: 0;
+
+        margin-left: 8px;
+      }
+
+      .homepage-navbar-student-portal {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        padding: 7px 14px;
+
+        border: 1px solid #183a7a;
+        border-radius: 3px;
+
+        background: #183a7a;
+        color: #ffffff;
+
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+
+        white-space: nowrap;
+
+        opacity: 90%;
+
+        text-decoration: none;
+
+        transition:
+          background 0.2s ease,
+          color 0.2s ease;
+      }
+
+      .homepage-navbar-student-portal:hover {
+        background: transparent;
+        color: #183a7a;
+        opacity: 100%;
+      }
+
+      .homepage-navbar-search {
+        border: none;
+        outline: none;
+
+        background: transparent;
+        color: #183a7a;
+
+        font-size: 18px;
+        line-height: 1;
+      }
+
+      .homepage-navbar-search:hover {
+        color: #f5c518;
+      }
+
+      .homepage-navbar-burger {
+        display: none;
+        align-items: center;
+        justify-content: center;
+
+        width: 38px;
+        height: 38px;
+
+        padding: 0;
+
+        border: none;
+
+        background: transparent;
+        color: #183a7a;
+
+        font-size: 26px;
+        line-height: 1;
+      }
+
+      /* =========================================================
+         MOBILE NAVIGATION
+      ========================================================= */
+
+      .homepage-mobile-navigation {
+        position: absolute;
+
+        top: 100%;
+        left: 0;
+
+        z-index: 190;
+
+        display: none;
+
+        width: 100%;
+
+        max-height: calc(100vh - 70px);
+        overflow-y: auto;
+
+        background: #ffffff;
+
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+      }
+
+      .homepage-mobile-navigation.open {
+        display: block;
+      }
+
+      .homepage-mobile-navigation-items {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .homepage-mobile-navigation-item {
+        display: block;
+
+        width: 100%;
+
+        padding: 14px 24px;
+
+        border: none;
+
+        background: transparent;
+
+        color: #183a7a;
+
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.03em;
+
+        text-decoration: none;
+
+        transition: background 0.2s ease;
+      }
+
+      .homepage-mobile-navigation-item:hover {
+        background: #f4f6fa;
+      }
+
+      .homepage-mobile-navigation-subitem {
+        padding-left: 42px;
+
+        background: #fafafa;
+
+        font-size: 12px;
+        font-weight: 500;
+      }
+
+      /* =========================================================
+         ACADEMIC CALENDAR
+      ========================================================= */
+      .academic-calendar {
+        display: flex;
+        flex-direction: row;
+        width: 100%;
+        max-width: 1720px;
+        min-height: 100vh;
+        padding: 8px;
+        margin: 32px 0px;
+      }
+      .ac-contents{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+      }
+      .main-contents{
+        display: flex;
+        flex-direction: row;
+        gap: 24px;
+         width: 100%;
+        height: 100%;
+        margin: 24px 0px;
+      }
+      .title{
+        margin: 0px 16px;
+        width: 100%;
+      }
+      .upcoming-wrapper{
+        border: #0c26594d 1px solid;
+        border-radius: 8px;
+        width: 32%;
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 0px;
+      }
+      .upcoming-contents{
+        margin: 24px 24px;
+      }
+      .event-wrapper{
+        position: relative;
+        margin-top: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .event-today{
+        position: relative;
+        background-color: #0C2659;
+        border-radius: 8px;
+        padding: 2px 8px;
+        font-weight: 600;
+        color: #fafafa;
+        cursor: pointer;
+      }
+      .event{
+        position: relative;
+        border-radius: 8px;
+        padding: 2px 8px;
+        font-weight: 600;
+        cursor:default;
+        transition: all 0.2s ease-in-out;
+        opacity: 80%;
+      }
+      .event:hover{
+        transition: all 0.2s ease-in-out;
+        opacity: 100%;
+      }
+      .e1{
+        background-color: #a487f277;
+      }
+      .e2{
+        background-color: #f287ce77;
+      }
+      .e3{
+         background-color: #f2e68777;
+      }
+      .e4{
+         background-color: #f2b58777;
+      }
+      .register-btn{
+        z-index: 100 !important;
+        width: 100%;
+        padding: 4px;
+        margin: 8px 0px;
+        border-radius: 4px;
+        border: solid 1px #0C2659;
+        background-color: #fafafa;
+        color: #0C2659;
+      }
+       .export-btn{
+        z-index: 100 !important;
+        width: 100%;
+        padding: 4px;
+        margin: 8px 0px;
+        margin-bottom: 24px;
+        border-radius: 4px;
+        border: solid 1px #0C2659;
+        background-color: #0C2659;
+        color: #fafafa;
+        transition: all 0.2s ease-in-out;
+      }
+       .export-btn:hover{
+        color: #0C2659;
+        border: solid 1px #0C2659;
+        background-color: #fafafa;
+        transition: all 0.2s ease-in-out;
+      }
+      .event-dets{
+        margin-left: 62px;
+      }
+      .event-dets span{
+        opacity: 80%;
+        font-weight: normal;
+      }
+      .event-dets p{
+        margin-top: 8px;
+        font-weight: normal;
+
+      }
+      .expand-btn{
+        position: absolute;
+        right: 8px;
+      }
+      .collapse-btn{
+        position: absolute;
+        right: 8px;
+      }
+
+      .year-wrapper{
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin:0px 24px;
+      }
+
+      .ac-year-wrapper{
+        margin-top: 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .academic-year{
+        border-radius: 8px;
+        padding: 2px 8px;
+        font-weight: 600;
+        cursor: pointer;
+        border-radius: 8px;
+        border: solid 1px #0C2659;
+        opacity:80%;
+        transition: all 0.2s ease-in-out;
+      }
+      .academic-year:hover{
+        transition: all 0.2s ease-in-out;
+        opacity:100%
+      }
+
+       .calendar-wrapper{
+        display: flex;
+
+        justify-content: center;
+         border: #0c26594d 1px solid;
+        border-radius: 8px;
+        width: 100%;
+        height: 100%;
+      }
+      .calendar-contents{
+        margin: 24px 24px;
+      }
+      .calendar-contents h2{
+        font-family: "Radley", serif;
+        font-optical-sizing: auto;
+        font-style: normal;
+        font-weight: normal;
+        font-size: 56px;
+      }
+      .month-nav{
+        display: flex;
+        flex-direction: row;
+        place-items: center;
+        gap:32px;
+      }
+      /* =========================================================
+         Small Devices
+      ========================================================= */
+      @media only screen and (min-width: 600px) {
+        .homepage-navbar {
+          background: transparent;
+        }
+
+        .homepage-navbar-contents {
+          padding: 16px 28px;
+        }
+
+        .homepage-navbar-links {
+          display: none;
+        }
+
+        .homepage-navbar-burger {
+          display: flex;
+        }
+
+        .homepage-navbar-actions {
+          margin-left: 4px;
+
+          position: absolute;
+          right: 24px;
+        }
+        .search-dialog {
+          width: 254px;
+          min-height: 310px;
+          margin: 0 auto;
+          padding: 20px;
+          border-radius: 4px;
+          background: #fff;
+          box-shadow: 0 10px 35px #0c26591a;
+        }
+        /*FOOTER*/
+        footer{
+            display:flex;
+            justify-content: center;
+            width: 100%;
+            position: relative;
+            padding-top: 24px;
+            padding-bottom: 8px;
+            padding-top:16px;
+            background-color: #0C2659;
+            color:#fafafa;
+            font-size: 14px;
+        }
+        .footer-content{
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            width:600px;
+        }
+        .footer-sections{
+            display: flex;
+            flex-direction: column;
+            align-items: normal;
+            justify-content: normal;
+            gap: 72px;
+            margin: 32px;
+            width:100%;
+        }
+        .ftr-header{
+            font-weight: bolder;
+        }
+        .ftr-plv{
+            display: flex;
+            flex-direction: column;
+            width:80%;
+            text-align: justify;
+        }
+        .ftr-plv-desc{
+            display:flex;
+            flex-direction: column;
+            gap:8px;
+            margin-top: 8px;
+            opacity:90%;
+        }
+        .ftr-ql{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+        .ftr-ofcs{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+            
+        } .ftr-cnct{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+        .footer-links{
+            display:flex;
+            flex-direction: column;
+            gap:8px;
+            margin-top: 8px;
+        }
+        .footer-link{
+            opacity:80%;
+            text-decoration: none;
+            color:#fafafa;
+        }
+        .footer-link:hover{
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            transition: all;
+            transition-duration: 0.1s;
+            opacity:100%;
+        }
+        .bi-facebook{
+            opacity:75%;
+        }
+        .bi-facebook:hover{
+            opacity:100%;
+        }
+        .ftr-copyright-wcag{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap:540px;
+           margin: 32px 0px;
+            width:100%;
+            opacity: 75%;
+            font-size: 14px;
+            text-align: center;
+        }
+        .ftr-wcag{
+            position:absolute;
+            bottom:0px;
+        }
+
+         /* =========================================================
+                ACADEMIC CALENDAR
+         ======================================================== */
+      .academic-calendar {
+        display: flex;
+        flex-direction: row;
+        width: 100%;
+        max-width: 1720px;
+        min-height: 100vh;
+        padding: 0;
+        margin: 32px 0px;
+      }
+
+      .ac-contents{
+         display: flex;
+         flex-direction: column;
+       justify-content: center;
+
+         width: 100%;
+        height: 100%;
+
+      }
+      .main-contents{
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+         width: 100%;
+        height: 100%;
+        margin: 24px 0px;
+        padding: 8px;
+      }
+
+      .title{
+        margin: 0px 16px;
+        width: 100%;
+      }
+
+      .upcoming-wrapper{
+        border: #0c26594d 1px solid;
+        border-radius: 8px;
+        width: 100%;
+        height: auto;
+         display: flex;
+        flex-direction: column;
+        gap: 0px;
+      }
+      .upcoming-contents{
+        margin: 24px 24px;
+      }
+      .event-wrapper{
+        position: relative;
+        margin-top: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .event-today{
+        position: relative;
+        background-color: #0C2659;
+       border-radius: 8px;
+        padding: 2px 8px;
+        font-weight: 600;
+        color: #fafafa;
+        cursor: pointer;
+      }
+
+      .event{
+        position: relative;
+        border-radius: 8px;
+        padding: 2px 8px;
+        font-weight: 600;
+      cursor:default;
+        transition: all 0.2s ease-in-out;
+        opacity: 80%;
+      }
+      .event:hover{
+        transition: all 0.2s ease-in-out;
+        opacity: 100%;
+      }
+      .e1{
+        background-color: #a487f277;
+      }
+      .e2{
+        background-color: #f287ce77;
+      }
+      .e3{
+         background-color: #f2e68777;
+      }
+      .e4{
+         background-color: #f2b58777;
+      }
+        .register-btn{
+        z-index: 100 !important;
+        width: 100%;
+        padding: 4px;
+        margin: 8px 0px;
+        border-radius: 4px;
+        border: solid 1px #0C2659;
+        background-color: #fafafa;
+        color: #0C2659;
+
+      }
+      .event-dets{
+        margin-left: 62px;
+      }
+      .event-dets span{
+        opacity: 80%;
+        font-weight: normal;
+      }
+      .event-dets p{
+        margin-top: 8px;
+        font-weight: normal;
+
+      }
+      .expand-btn{
+        position: absolute;
+        right: 8px;
+      }
+      .collapse-btn{
+        position: absolute;
+        right: 8px;
+      }
+
+      .year-wrapper{
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin:0px 24px;
+      }
+
+      .ac-year-wrapper{
+        margin-top: 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .academic-year{
+        border-radius: 8px;
+        padding: 2px 8px;
+        font-weight: 600;
+        cursor: pointer;
+        border-radius: 8px;
+        border: solid 1px #0C2659;
+        opacity:80%;
+        transition: all 0.2s ease-in-out;
+      }
+      .academic-year:hover{
+        transition: all 0.2s ease-in-out;
+        opacity:100%
+      }
+
+       .calendar-wrapper{
+        display: flex;
+
+        justify-content: center;
+         border: #0c26594d 1px solid;
+        border-radius: 8px;
+        width: 100%;
+        height: 100%;
+      }
+      .calendar-contents{
+        margin: 24px 24px;
+      }
+      .calendar-contents h2{
+        font-family: "Radley", serif;
+        font-optical-sizing: auto;
+        font-style: normal;
+        font-weight: normal;
+        font-size: 32px;
+      }
+      .month-nav{
+        display: flex;
+        flex-direction: row;
+        place-items: center;
+        gap:32px;
+      }
+
+  /*FOOTER*/
+        footer{
+            display:flex;
+            width: 100%;
+            position: relative;
+            padding-top: 24px;
+            padding-bottom: 8px;
+            padding-top:16px;
+            background-color: #0C2659;
+            color:#fafafa;
+            font-size: 14px;
+        }
+        .footer-content{
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            width:600px;
+        }
+        .footer-sections{
+            display: flex;
+            flex-direction: column;
+            align-items: normal;
+            justify-content: normal;
+            gap: 72px;
+            margin: 32px;
+            width:100%;
+        }
+        .ftr-header{
+            font-weight: bolder;
+        }
+        .ftr-plv{
+            display: flex;
+            flex-direction: column;
+            width:80%;
+            text-align: justify;
+        }
+        .ftr-plv-desc{
+            display:flex;
+            flex-direction: column;
+            gap:8px;
+            margin-top: 8px;
+            opacity:90%;
+        }
+        .ftr-ql{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+        .ftr-ofcs{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+
+        } .ftr-cnct{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+        .footer-links{
+            display:flex;
+            flex-direction: column;
+            gap:8px;
+            margin-top: 8px;
+        }
+        .footer-link{
+            opacity:80%;
+        }
+        .footer-link:hover{
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            transition: all;
+            transition-duration: 0.1s;
+            opacity:100%;
+        }
+        .bi-facebook{
+            opacity:75%;
+        }
+        .bi-facebook:hover{
+            opacity:100%;
+        }
+        .ftr-copyright-wcag{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap:540px;
+            margin: 32px;
+            width:100%;
+            opacity: 75%;
+            font-size: 14px;
+            text-align: center;
+        }
+        .ftr-wcag{
+            position:absolute;
+            bottom:0px;
+        }
+      }
+
+      /* =========================================================
+         MEDIUM
+      ========================================================= */
+
+      @media only screen and (min-width: 768px) {
+        .homepage-navbar-contents {
+          padding: 16px 28px;
+        }
+       
+  /*FOOTER*/
+        footer{
+            display:flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            position: relative;
+            padding-top: 24px;
+            padding-bottom: 8px;
+            padding-top:16px;
+            background-color: #0C2659;
+            color:#fafafa;
+            font-size: 12px;
+        }
+        .footer-content{
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            width:1720px;
+        }
+        .footer-sections{
+            display: flex;
+            flex-direction: row;
+            align-items: normal;
+            justify-content: normal;
+            gap: 40px;
+            margin: 32px;
+            width:100%;
+        }
+        .ftr-header{
+            font-weight: bolder;
+        }
+        .ftr-plv{
+            display: flex;
+            flex-direction: column;
+            width:32%;
+            text-align: justify;
+        }
+        .ftr-plv-desc{
+            display:flex;
+            flex-direction: column;
+            gap:8px;
+            margin-top: 8px;
+            opacity:75%;
+        }
+        .ftr-ql{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+        .ftr-ofcs{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+            
+        } .ftr-cnct{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+        .footer-links{
+            display:flex;
+            flex-direction: column;
+            gap:8px;
+            margin-top: 8px;
+        }
+        .footer-link{
+            opacity:75%;
+            text-decoration: none;
+            color:#fafafa;
+        }
+        .footer-link:hover{
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            transition: all;
+            transition-duration: 0.1s;
+            opacity:100%;
+        }
+        .bi-facebook{
+            opacity:75%;
+        }
+        .bi-facebook:hover{
+            opacity:100%;
+        }
+        .ftr-copyright-wcag{
+            display: flex;
+            flex-direction: row;
+            align-items: normal;
+            justify-content: normal;
+            gap:540px;
+            margin: 32px;
+            width:100%;
+            opacity: 75%;
+            font-size:12px;
+            text-align: center;
+            
+        }
+        .ftr-wcag{
+            position:absolute;
+            bottom:32px;
+            right:32px;
+        }
+      }
+      /* =========================================================
+         DESKTOP
+      ========================================================= */
+
+      @media only screen and (min-width: 992px) {
+           /* =========================================================
+         ACADEMIC CALENDAR
+      ========================================================= */
+
+      .academic-calendar {
+        display: flex;
+        flex-direction: row;
+        width: 100%;
+        max-width: 1720px;
+        min-height: 100vh;
+        padding: 8px;
+        margin: 32px 0px;
+      }
+
+      .ac-contents{
+         display: flex;
+         flex-direction: column;
+       justify-content: center;
+
+         width: 100%;
+        height: 100%;
+
+      }
+      .main-contents{
+        display: flex;
+        flex-direction: row;
+        gap: 24px;
+         width: 100%;
+        height: 100%;
+        margin: 24px 0px;
+      }
+
+      .title{
+        margin: 0px 16px;
+        width: 100%;
+      }
+
+      .upcoming-wrapper{
+        border: #0c26594d 1px solid;
+        border-radius: 8px;
+        width: 32%;
+        height: auto;
+         display: flex;
+        flex-direction: column;
+        gap: 0px;
+      }
+      .upcoming-contents{
+        margin: 24px 24px;
+      }
+      .event-wrapper{
+        position: relative;
+        margin-top: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .event-today{
+        position: relative;
+        background-color: #0C2659;
+       border-radius: 8px;
+        padding: 2px 8px;
+        font-weight: 600;
+        color: #fafafa;
+        cursor: pointer;
+      }
+
+      .event{
+        position: relative;
+        border-radius: 8px;
+        padding: 2px 8px;
+        font-weight: 600;
+      cursor:default;
+        transition: all 0.2s ease-in-out;
+        opacity: 80%;
+      }
+      .event:hover{
+        transition: all 0.2s ease-in-out;
+        opacity: 100%;
+      }
+      .e1{
+        background-color: #a487f277;
+      }
+      .e2{
+        background-color: #f287ce77;
+      }
+      .e3{
+         background-color: #f2e68777;
+      }
+      .e4{
+         background-color: #f2b58777;
+      }
+      .register-btn{
+        z-index: 100 !important;
+        width: 100%;
+        padding: 4px;
+        margin: 8px 0px;
+        border-radius: 4px;
+        border: solid 1px #0C2659;
+        background-color: #0C2659;
+        color: #fafafa;
+
+      }
+      .event-dets{
+        margin-left: 62px;
+      }
+      .event-dets span{
+        opacity: 80%;
+        font-weight: normal;
+      }
+      .event-dets p{
+        margin-top: 8px;
+        font-weight: normal;
+
+      }
+      .expand-btn{
+        position: absolute;
+        right: 8px;
+      }
+      .collapse-btn{
+        position: absolute;
+        right: 8px;
+      }
+
+      .year-wrapper{
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin:0px 24px;
+      }
+
+      .ac-year-wrapper{
+        margin-top: 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .academic-year{
+        border-radius: 8px;
+        padding: 2px 8px;
+        font-weight: 600;
+        cursor: pointer;
+        border-radius: 8px;
+        border: solid 1px #0C2659;
+        opacity:80%;
+        transition: all 0.2s ease-in-out;
+      }
+      .academic-year:hover{
+        transition: all 0.2s ease-in-out;
+        opacity:100%
+      }
+
+       .calendar-wrapper{
+        display: flex;
+
+        justify-content: center;
+         border: #0c26594d 1px solid;
+        border-radius: 8px;
+        width: 100%;
+        height: 100%;
+      }
+      .calendar-contents{
+        margin: 24px 24px;
+      }
+      .calendar-contents h2{
+        font-family: "Radley", serif;
+        font-optical-sizing: auto;
+        font-style: normal;
+        font-weight: normal;
+        font-size: 56px;
+      }
+      .month-nav{
+        display: flex;
+        flex-direction: row;
+        place-items: center;
+        gap:32px;
+      }
+   /*FOOTER*/
+        footer{
+            display:flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            position: relative;
+            padding-top: 24px;
+            padding-bottom: 8px;
+            padding-top:16px;
+            background-color: #0C2659;
+            color:#fafafa;
+            font-size: 12px;
+        }
+        .footer-content{
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            width:1720px;
+        }
+        .footer-sections{
+            display: flex;
+            flex-direction: row;
+            align-items: normal;
+            justify-content: normal;
+            gap: 72px;
+            margin: 32px;
+            width:100%;
+        }
+        .ftr-header{
+            font-weight: bolder;
+        }
+        .ftr-plv{
+            display: flex;
+            flex-direction: column;
+            width:32%;
+            text-align: justify;
+        }
+        .ftr-plv-desc{
+            display:flex;
+            flex-direction: column;
+            gap:8px;
+            margin-top: 8px;
+            opacity:75%;
+        }
+        .ftr-ql{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+          .ftr-ofcs{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+            
+        } .ftr-cnct{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+        .footer-links{
+            display:flex;
+            flex-direction: column;
+            gap:8px;
+            margin-top: 8px;
+        }
+        .footer-link{
+            opacity:75%;
+            text-decoration: none;
+            color:#fafafa;
+        }
+        .footer-link:hover{
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            transition: all;
+            transition-duration: 0.1s;
+            opacity:100%;
+        }
+        .bi-facebook{
+            opacity:75%;
+        }
+        .bi-facebook:hover{
+            opacity:100%;
+        }
+        .ftr-copyright-wcag{
+            display: flex;
+            flex-direction: row;
+            gap:540px;
+            margin: 32px;
+            width:100%;
+            opacity: 75%;
+            font-size: 12px;
+            text-align: center;
+            
+        }
+        .ftr-wcag{
+            position:absolute;
+            bottom:32px;
+            right:32px;
+            
+        }
+      }
+
+      /* =========================================================
+         Extra large desktop
+      ========================================================= */
+
+      @media only screen and (min-width: 1200px) {
+        .homepage-navbar {
+          display: flex;
+        }
+
+        .homepage-navbar-contents {
+          width: 1720px;
+          padding: 16px 32px;
+          gap: 70px;
+        }
+
+        .homepage-navbar-links {
+          display: flex;
+          gap: 28px;
+          margin-left: auto;
+        }
+
+        .homepage-navbar-actions {
+          position: initial;
+          gap: 22px;
+        }
+
+        .homepage-navbar-burger {
+          display: none;
+        }
+          .search-dialog {
+        width: min(654px,100%);
+        min-height: 310px;
+        margin: 0 auto;
+        padding: 20px;
+        border-radius: 4px;
+        background: #fff;
+        box-shadow: 0 10px 35px #0c26591a;
+      }
+
+           /* =========================================================
+         ACADEMIC CALENDAR
+      ========================================================= */
+
+      .academic-calendar {
+        display: flex;
+        flex-direction: row;
+        width: 100%;
+        max-width: 1720px;
+        min-height: 100vh;
+        padding: 8px;
+        margin: 32px 0px;
+      }
+
+      .ac-contents{
+         display: flex;
+         flex-direction: column;
+       justify-content: center;
+
+         width: 100%;
+        height: 100%;
+
+      }
+
+
+      .main-contents{
+        display: flex;
+        flex-direction: row;
+        gap: 24px;
+         width: 100%;
+        height: 100%;
+        margin: 24px 0px;
+      }
+
+      .title{
+        margin: 0px 16px;
+        width: 100%;
+      }
+
+      .upcoming-wrapper{
+        border: #0c26594d 1px solid;
+        border-radius: 8px;
+        width: 32%;
+        height: fit-content;
+         display: flex;
+        flex-direction: column;
+        gap: 0px;
+      }
+      .upcoming-contents{
+        margin: 24px 24px;
+      }
+      .event-wrapper{
+        position: relative;
+        margin-top: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .event-today{
+        position: relative;
+        background-color: #0C2659;
+       border-radius: 8px;
+        padding: 2px 8px;
+        font-weight: 600;
+        color: #fafafa;
+        cursor: pointer;
+      }
+
+      .event{
+        position: relative;
+        border-radius: 8px;
+        padding: 2px 8px;
+        font-weight: 600;
+      cursor:default;
+        transition: all 0.2s ease-in-out;
+        opacity: 80%;
+      }
+      .event:hover{
+        transition: all 0.2s ease-in-out;
+        opacity: 100%;
+      }
+      .e1{
+        background-color: #a487f277;
+      }
+      .e2{
+        background-color: #f287ce77;
+      }
+      .e3{
+         background-color: #f2e68777;
+      }
+      .e4{
+         background-color: #f2b58777;
+      }
+      .register-btn{
+        z-index: 100 !important;
+        width: 100%;
+        padding: 4px;
+        margin: 8px 0px;
+        border-radius: 4px;
+        border: solid 1px #0C2659;
+        background-color: #0C2659;
+        color: #fafafa;
+
+      }
+      .event-dets{
+        margin-left: 62px;
+      }
+      .event-dets span{
+        opacity: 80%;
+        font-weight: normal;
+      }
+      .event-dets p{
+        margin-top: 8px;
+        font-weight: normal;
+
+      }
+      .expand-btn{
+        position: absolute;
+        right: 8px;
+      }
+      .collapse-btn{
+        position: absolute;
+        right: 8px;
+      }
+
+      .year-wrapper{
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin:0px 24px;
+      }
+
+      .ac-year-wrapper{
+        margin-top: 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .academic-year{
+        border-radius: 8px;
+        padding: 2px 8px;
+        font-weight: 600;
+        cursor: pointer;
+        border-radius: 8px;
+        border: solid 1px #0C2659;
+        opacity:80%;
+        transition: all 0.2s ease-in-out;
+      }
+      .academic-year:hover{
+        transition: all 0.2s ease-in-out;
+        opacity:100%
+      }
+
+       .calendar-wrapper{
+        display: flex;
+
+        justify-content: center;
+         border: #0c26594d 1px solid;
+        border-radius: 8px;
+        width: 100%;
+        height: 100%;
+      }
+      .calendar-contents{
+        margin: 24px 24px;
+      }
+      .calendar-contents h2{
+        font-family: "Radley", serif;
+        font-optical-sizing: auto;
+        font-style: normal;
+        font-weight: normal;
+        font-size: 56px;
+      }
+      .month-nav{
+        display: flex;
+        flex-direction: row;
+        place-items: center;
+        gap:32px;
+      }
+ /*FOOTER*/
+        footer{
+            display:flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            position: relative;
+            padding-top: 24px;
+            padding-bottom: 8px;
+            padding-top:16px;
+            background-color: #0C2659;
+            color:#fafafa;
+            
+        }
+        .footer-content{
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            width:1720px;
+        }
+        .footer-sections{
+            display: flex;
+            flex-direction: row;
+            align-items: normal;
+            justify-content: normal;
+            gap: 108px;
+            margin: 32px;
+            width:100%;
+            font-size: 12px;
+        }
+        .ftr-header{
+            font-weight: bolder;
+        }
+        .ftr-plv{
+            display: flex;
+            flex-direction: column;
+            width:32%;
+            text-align: justify;
+        }
+        .ftr-plv-desc{
+            display:flex;
+            flex-direction: column;
+            gap:8px;
+            margin-top: 8px;
+            opacity:75%;
+        }
+        .ftr-ql{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+          .ftr-ofcs{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        } .ftr-cnct{
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+        .footer-links{
+            display:flex;
+            flex-direction: column;
+            gap:8px;
+            margin-top: 8px;
+        }
+        .footer-link{
+            opacity:80%;
+            text-decoration: none;
+            color:#fafafa;
+        }
+        .footer-link:hover{
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            transition: all;
+            transition-duration: 0.1s;
+            opacity:100%;
+        }
+        .bi-facebook{
+            opacity:75%;
+        }
+        .bi-facebook:hover{
+            opacity:100%;
+        }
+        .ftr-copyright-wcag{
+            display: flex;
+            flex-direction: row;
+            gap:540px;
+            margin: 32px;
+            width:100%;
+            opacity: 75%;
+            font-size: 12px;
+            text-align: center;
+            
+        }
+        .ftr-wcag{
+            position:absolute;
+            bottom:32px;
+            right:32px;
+        }
+      }
+
+
+      /* =========================================================
+        Extra small devices
+      ========================================================= */
+
+      @media only screen and (max-width: 599px) {
+        .homepage-navbar {
+          background: #edecf515;
+
+          backdrop-filter: blur(5px);
+          -webkit-backdrop-filter: blur(5px);
+        }
+
+        .homepage-navbar-contents {
+          justify-content: space-between;
+
+          padding: 12px 16px;
+        }
+
+        .homepage-navbar-logo-container {
+          gap: 8px;
+
+          font-size: 13px;
+        }
+
+        .homepage-navbar-logo {
+          width: 38px;
+          height: 38px;
+        }
+
+        .homepage-navbar-logo-name {
+          display: none;
+        }
+
+        .homepage-navbar-links {
+          display: none;
+        }
+
+        .homepage-navbar-actions {
+          position: absolute;
+
+          right: 16px;
+
+          margin-left: auto;
+
+          gap: 14px;
+        }
+
+        .homepage-navbar-student-portal {
+          display: none;
+        }
+
+        .homepage-navbar-search {
+          font-size: 17px;
+        }
+
+        .homepage-navbar-burger {
+          display: flex;
+        }
+        .title{
+          font-size: 40px;
+        }
+
+      /* =========================================================
+         ACADEMIC CALENDAR
+      ========================================================= */
+
+      .academic-calendar {
+        display: flex;
+        flex-direction: row;
+        width: 100%;
+        max-width: 1720px;
+        min-height: 100vh;
+        padding: 0;
+        margin: 32px 0px;
+      }
+
+      .ac-contents{
+         display: flex;
+         flex-direction: column;
+       justify-content: center;
+
+         width: 100%;
+        height: 100%;
+
+      }
+      .main-contents{
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+         width: 100%;
+        height: 100%;
+        margin: 24px 0px;
+        padding: 8px;
+      }
+
+      .title{
+        margin: 0px 0px;
+        width: 100%;
+        text-align: center;
+      }
+
+      .upcoming-wrapper{
+        border: #0c26594d 1px solid;
+        border-radius: 8px;
+        width: 100%;
+        height: auto;
+         display: flex;
+        flex-direction: column;
+        gap: 0px;
+      }
+      .upcoming-contents{
+        margin: 24px 24px;
+      }
+      .event-wrapper{
+        position: relative;
+        margin-top: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .event-today{
+        position: relative;
+        background-color: #0C2659;
+       border-radius: 8px;
+        padding: 2px 8px;
+        font-weight: 600;
+        color: #fafafa;
+        cursor: pointer;
+      }
+
+      .event{
+        position: relative;
+        border-radius: 8px;
+        padding: 2px 8px;
+        font-weight: 600;
+      cursor:default;
+        transition: all 0.2s ease-in-out;
+        opacity: 80%;
+      }
+      .event:hover{
+        transition: all 0.2s ease-in-out;
+        opacity: 100%;
+      }
+      .e1{
+        background-color: #a487f277;
+      }
+      .e2{
+        background-color: #f287ce77;
+      }
+      .e3{
+         background-color: #f2e68777;
+      }
+      .e4{
+         background-color: #f2b58777;
+      }
+      .register-btn{
+        z-index: 100 !important;
+        width: 100%;
+        padding: 4px;
+        margin: 8px 0px;
+        border-radius: 4px;
+        border: solid 1px #0C2659;
+        background-color: #fafafa;
+        color: #0C2659;
+      }
+      .event-dets{
+        margin-left: 62px;
+      }
+      .event-dets span{
+        opacity: 80%;
+        font-weight: normal;
+      }
+      .event-dets p{
+        margin-top: 8px;
+        font-weight: normal;
+
+      }
+      .expand-btn{
+        position: absolute;
+        right: 8px;
+      }
+      .collapse-btn{
+        position: absolute;
+        right: 8px;
+      }
+
+      .year-wrapper{
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin:0px 24px;
+      }
+
+      .ac-year-wrapper{
+        margin-top: 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .academic-year{
+        border-radius: 8px;
+        padding: 2px 8px;
+        font-weight: 600;
+        cursor: pointer;
+        border-radius: 8px;
+        border: solid 1px #0C2659;
+        opacity:80%;
+        transition: all 0.2s ease-in-out;
+      }
+      .academic-year:hover{
+        transition: all 0.2s ease-in-out;
+        opacity:100%
+      }
+
+       .calendar-wrapper{
+        display: flex;
+
+        justify-content: center;
+         border: #0c26594d 1px solid;
+        border-radius: 8px;
+        width: 100%;
+        height: 100%;
+      }
+      .calendar-contents{
+        margin: 24px 24px;
+      }
+      .calendar-contents h2{
+        font-family: "Radley", serif;
+        font-optical-sizing: auto;
+        font-style: normal;
+        font-weight: normal;
+        font-size: 32px;
+      }
+      .month-nav{
+        display: flex;
+        flex-direction: row;
+        place-items: center;
+        gap:32px;
+      }
+  /*FOOTER*/
+          footer{
+              display:flex;
+              align-items: center;
+              justify-content: center;
+              width: 100%;
+              position: relative;
+              background-color: #0C2659;
+              color:#fafafa;
+              font-size: 14px;
+          }
+          .footer-content{
+              position: relative;
+              padding: 24px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              flex-direction: column;
+              width:100%;
+          }
+          .footer-sections{
+              display: flex;
+              align-items: normal;
+              justify-content: normal;
+              flex-direction: column;
+              gap: 72px;
+              margin: 32px;
+              width:100%;
+          }
+          .ftr-header{
+              font-weight: bolder;
+          }
+          .ftr-plv{
+              display: flex;
+              flex-direction: column;
+              width:100%;
+              text-align: justify;
+          }
+          .ftr-plv-desc{
+              display:flex;
+              flex-direction: column;
+              gap:8px;
+              margin-top: 8px;
+              opacity:90%;
+          }
+          .ftr-ql{
+              display: flex;
+              flex-direction: column;
+              text-align: left;
+          }
+          .ftr-ofcs{
+              display: flex;
+              flex-direction: column;
+              text-align: left;
+          }
+          .ftr-cnct{
+              display: flex;
+              flex-direction: column;
+              text-align: left;
+          }
+          .footer-links{
+              display:flex;
+              flex-direction: column;
+              gap:8px;
+              margin-top: 8px;
+          }
+          .footer-link{
+              opacity:80%;
+          }
+          .footer-link:hover{
+              text-decoration: underline;
+              text-underline-offset: 4px;
+              transition: all;
+              transition-duration: 0.1s;
+              opacity:100%;
+          }
+          .bi-facebook{
+              opacity:75%;
+          }
+          .bi-facebook:hover{
+              opacity:100%;
+          }
+          .ftr-copyright-wcag{
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              flex-direction: column;
+              gap:0px;
+              margin: 32px;
+              width:100%;
+              opacity: 75%;
+              font-size: 14px;
+              text-align: center;
+          }
+          .ftr-wcag{
+              position:absolute;
+              bottom:24px;
+          }
+    }
+      .calendar-contents {
+        width: 100%;
+      }
+      .month-nav {
+        justify-content: center;
+      }
+      .month-nav-button,
+      .month-picker-button {
+        border: 0;
+        background: transparent;
+        color: #0c2659;
+      }
+      .month-nav-button {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        font-size: 20px;
+      }
+      .month-nav-button:hover,
+      .month-nav-button:focus-visible {
+        background: #f1f4f9;
+      }
+      .month-picker-button {
+        position: relative;
+      }
+      .month-picker-button h2 {
+        pointer-events: none;
+      }
+      .native-date-picker {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+        pointer-events: none;
+      }
+      .calendar-grid {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        margin-top: 18px;
+        border: 1px solid #0c265933;
+        border-radius: 6px;
+        overflow: visible;
+      }
+      .calendar-weekday {
+        padding: 9px 5px;
+        color: #0c2659;
+        font-size: 11px;
+        font-weight: 700;
+        text-align: center;
+      }
+      .calendar-day {
+        position: relative;
+        min-height: 112px;
+        padding: 9px;
+        border-top: 1px solid #0c265933;
+        border-right: 1px solid #0c26591f;
+        color: #34517f;
+      }
+      .calendar-day:nth-child(7n) {
+        border-right: 0;
+      }
+      .calendar-day.outside {
+        background: #f8f8f8;
+        color: #aab4c5;
+      }
+      .calendar-day.today {
+        background: #fbdfe2;
+      }
+      .calendar-day-number {
+        font-size: 14px;
+      }
+      .today-label {
+        margin-left: 5px;
+        color: #be4452;
+        font-size: 7px;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+      .day-event-dots {
+        position: absolute;
+        bottom: 10px;
+        left: 50%;
+        display: flex;
+        max-width: calc(100% - 10px);
+        align-items: center;
+        gap: 4px;
+        padding: 5px;
+        border: 0;
+        background: transparent;
+        transform: translateX(-50%);
+      }
+      .day-event-dots:focus-visible,
+      .multi-day-event:focus-visible {
+        outline: 2px solid #0c2659;
+        outline-offset: 2px;
+      }
+      .event-dot {
+        width: 10px;
+        height: 10px;
+        flex: 0 0 auto;
+        border: 0;
+        border-radius: 50%;
+      }
+      .more-events {
+        font-size: 10px;
+        white-space: nowrap;
+      }
+      .multi-day-event {
+        position: absolute;
+        bottom: 10px;
+        left: 10%;
+        z-index: 3;
+        height: 18px;
+        padding: 2px 9px;
+        overflow: hidden;
+        border: 0;
+        border-radius: 9px;
+        color: #fff;
+        font-size: 9px;
+        line-height: 14px;
+        text-align: left;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .event-popover {
+        position: fixed;
+        z-index: 1000;
+        display: none;
+        width: 210px;
+        padding: 12px;
+        border-radius: 8px;
+        background: #0c2659;
+        color: #fff;
+        box-shadow: 0 12px 30px #0c26594d;
+        font-size: 11px;
+        pointer-events: none;
+      }
+      .event-popover.visible {
+        display: block;
+      }
+      .popover-event + .popover-event {
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px solid #ffffff33;
+      }
+      .popover-title {
+        display: flex;
+        gap: 6px;
+        font-weight: 600;
+      }
+      .popover-color {
+        width: 9px;
+        height: 9px;
+        flex: 0 0 auto;
+        margin-top: 3px;
+        border-radius: 50%;
+      }
+      .popover-meta {
+        margin-left: 15px;
+        color: #dfe6f3;
+      }
+      .event-wrapper {
+        height: auto;
+        padding-right: 3px;
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #0c265966 transparent;
+      }
+      .event-card {
+        min-width: 0;
+        color: #0c2659;
+      }
+      .event-card.event-today {
+        color: #fafafa;
+      }
+      .event-summary {
+        display: grid;
+        grid-template-columns: auto auto minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 5px;
+        width: 100%;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        font-weight: inherit;
+        text-align: left;
+      }
+      .event-summary-label {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .event-summary i {
+        position: static;
+      }
+      .event-dets {
+        display: none;
+        margin: 10px 0 3px 62px;
+      }
+      .event-card.expanded .event-dets {
+        display: block;
+      }
+      .event-empty {
+        padding: 16px 8px;
+        color: #64748b;
+        font-size: 13px;
+      }
+      .academic-year {
+        background: #fff;
+        color: #0c2659;
+        text-align: left;
+      }
+      .academic-year.active {
+        background: #0c2659;
+        color: #fff;
+        opacity: 1;
+      }
+      .search-panel {
+        position: absolute;
+        right: 24px;
+        top: -10px;
+        bottom: 0px;
+        z-index: 500;
+        display: none;
+        padding: 86px 18px 18px;
+       
+      }
+      .search-panel.open {
+        display: block;
+      }
+      .search-dialog {
+        width: 254px;
+        min-height: 310px;
+        margin: 0 auto;
+        padding: 20px;
+        border-radius: 4px;
+        background: #fff;
+        box-shadow: 0 10px 35px #0c26591a;
+      }
+      .search-field {
+        display: flex;
+        align-items: center;
+        border: 1px solid #9ca3af;
+        border-radius: 3px;
+      }
+      .search-field input {
+        width: 100%;
+        padding: 10px;
+        border: 0;
+        outline: 0;
+        font: inherit;
+      }
+      .search-field button {
+        width: 42px;
+        border: 0;
+        background: transparent;
+        color: #0c2659;
+      }
+      .search-caption {
+        margin: 10px 2px 6px;
+        color: #8a8f98;
+        font-size: 10px;
+      }
+      .search-results {
+        list-style: none;
+      }
+      .search-result {
+        display: block;
+        width: 100%;
+        padding: 5px 2px;
+        border: 0;
+        background: transparent;
+        color: #20242b;
+        text-align: left;
+      }
+      .search-result:hover,
+      .search-result:focus-visible {
+        color: #0c2659;
+        text-decoration: underline;
+      }
+      @media only screen and (max-width: 900px) {
+        .main-contents {
+          flex-direction: column;
+        }
+        .upcoming-wrapper {
+          width: 100%;
+        }
+        .calendar-day {
+          min-height: 82px;
+          padding: 6px;
+        }
+        .calendar-contents h2 {
+          font-size: clamp(32px, 8vw, 48px);
+        }
+      }
+      @media only screen and (max-width: 599px) {
+        .calendar-contents {
+          margin: 16px 8px;
+        }
+        .month-nav {
+          gap: 8px;
+        }
+        .calendar-day {
+          min-height: 58px;
+        }
+        .event-dot {
+          width: 7px;
+          height: 7px;
+        }
+        .calendar-weekday {
+          font-size: 9px;
+        }
+        .search-dialog {
+        width: min(254px);
+        min-height: 310px;
+        margin: 0 auto;
+        padding: 20px;
+        border-radius: 4px;
+        background: #fff;
+        box-shadow: 0 10px 35px #0c26591a;
+      }
+      
+    /*FOOTER*/
+          footer{
+              display:flex;
+              align-items: center;
+              justify-content: center;
+              width: 100%;
+              position: relative;
+              background-color: #0C2659;
+              color:#fafafa;
+              font-size: 14px;
+          }
+          .footer-content{
+              position: relative;
+              padding: 24px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              flex-direction: column;
+              width:100%;
+          }
+          .footer-sections{
+              display: flex;
+              align-items: normal;
+              justify-content: normal;
+              flex-direction: column;
+              gap: 72px;
+              margin: 32px;
+              width:100%;
+          }
+          .ftr-header{
+              font-weight: bolder;
+          }
+          .ftr-plv{
+              display: flex;
+              flex-direction: column;
+              width:100%;
+              text-align: justify;
+          }
+          .ftr-plv-desc{
+              display:flex;
+              flex-direction: column;
+              gap:8px;
+              margin-top: 8px;
+              opacity:90%;
+          }
+          .ftr-ql{
+              display: flex;
+              flex-direction: column;
+              text-align: left;
+          }
+          .ftr-ofcs{
+              display: flex;
+              flex-direction: column;
+              text-align: left; 
+          } 
+          .ftr-cnct{
+              display: flex;
+              flex-direction: column;
+              text-align: left;
+          }
+          .footer-links{
+              display:flex;
+              flex-direction: column;
+              gap:8px;
+              margin-top: 8px;
+          }
+          .footer-link{
+              opacity:80%;
+                text-decoration: none;
+                color:#fafafa;
+          }
+          .footer-link:hover{
+              text-decoration: underline;
+              text-underline-offset: 4px;
+              transition: all;
+              transition-duration: 0.1s;
+              opacity:100%;
+          }
+          .bi-facebook{
+              opacity:75%;
+          }
+          .bi-facebook:hover{
+              opacity:100%;
+          }
+          .ftr-copyright-wcag{
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              flex-direction: column;
+              gap:0px;
+              margin: 32px;
+              width:100%;
+              opacity: 75%;
+              font-size: 14px;
+              text-align: center;
+          }
+          .ftr-wcag{
+              position:absolute;
+              bottom:24px;
+          }
+      }
+    </style>
+  </head>
+
+  <body>
+
+    <!-- =======================================================
+         NAVBAR
+    ======================================================== -->
+
+  <header class="homepage-navbar">
+
+    <div class="homepage-navbar-contents">
+
+      <a
+        href="/src/pages/index.html"
+        class="homepage-navbar-logo-container"
+        aria-label="Pamantasan ng Lungsod ng Valenzuela"
+      >
+
+        <div class="homepage-navbar-logo"></div>
+
+        <div class="homepage-navbar-logo-name">
+          <span>Pamantasan ng Lungsod</span>
+          <span>ng Valenzuela</span>
+        </div>
+
+      </a>
+
+
+      <nav
+        class="homepage-navbar-links"
+        aria-label="Main navigation"
+      >
+
+        <!-- ABOUT -->
+
+        <div
+          class="homepage-navbar-item homepage-navbar-dropdown-parent"
+        >
+
+          <span>
+            About
+            <i class="bi bi-chevron-down"></i>
+          </span>
+
+          <div class="homepage-navbar-dropdown">
+
+            <a
+              href="/src/pages/about us/abt-university-history.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              University History
+            </a>
+
+            <a
+              href="/src/pages/about us/abt-mission-vision-corevalues.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              Vision, Mission, and Core Values
+            </a>
+
+            <a
+              href="/src/pages/about us/abt-university-administration.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              University Administration
+            </a>
+
+            <a
+              href="/src/pages/about us/abt-campus-facilities.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              Campus Facilities
+            </a>
+
+            <a
+              href="/src/pages/about us/abt-accreditation-and-recognition.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              Accreditations and Recognitions
+            </a>
+
+          </div>
+
+        </div>
+
+
+        <!-- ACADEMICS -->
+
+        <div
+          class="homepage-navbar-item homepage-navbar-dropdown-parent"
+        >
+
+          <span>
+            Academics
+            <i class="bi bi-chevron-down"></i>
+          </span>
+
+          <div class="homepage-navbar-dropdown">
+
+            <a
+              href="/src/pages/academics/academics-colleges.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              Colleges
+            </a>
+
+            <a
+              href="/src/pages/academics/academics-faculty-directory.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              Faculty Directory
+            </a>
+
+            <a
+              href="/src/pages/academics/academics-academic-calendar.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              Academic Calendar
+            </a>
+
+            <a
+              href="/src/pages/academics/academics-libraries-resources.html"
+              class="homepage-navbar-dropdown-item"
+            >
+              Libraries &amp; Resources
+            </a>
+
+          </div>
+
+        </div>
+
+
+        <a href="/src/pages/admissions/admissions.html" class="homepage-navbar-item">
+          Admissions
+        </a>
+
+        <a href="/src/pages/studentservices/student-services.html" class="homepage-navbar-item">
+          Student Services
+        </a>
+
+        <a href="/src/pages/research/research.html" class="homepage-navbar-item">
+          Research
+        </a>
+
+        <a href="/src/pages/contact/contact.html" class="homepage-navbar-item">
+          Contact
+        </a>
+
+        <a href="/src/pages/newsandevents/news-and-events.html" class="homepage-navbar-item">
+          News &amp; Events
+        </a>
+
+      </nav>
+
+
+      <!-- NAVBAR ACTIONS -->
+
+      <div class="homepage-navbar-actions">
+
+        <a
+          href="#"
+          class="homepage-navbar-student-portal"
+        >
+          STUDENT PORTAL
+        </a>
+
+        <button
+          class="homepage-navbar-search"
+          type="button"
+          aria-label="Search"
+        >
+          <i class="bi bi-search search-icon"></i>
+          
+        </button>
+        <section class="search-panel" id="searchPanel" aria-hidden="true">
+          <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Site search">
+            <div class="search-field">
+              <input id="siteSearchInput" type="search" placeholder="Type to search..." autocomplete="off" />
+              <button id="searchAction" type="button" aria-label="Search">
+                <i class="bi bi-search"></i>
+              </button>
+            </div>
+            <p class="search-caption" id="searchCaption">Frequently Searched for</p>
+            <ul class="search-results" id="searchResults"></ul>
+          </div>
+        </section>
+
+        <button
+          class="homepage-navbar-burger"
+          type="button"
+          onclick="toggleHomepageMobileNavigation()"
+          aria-label="Open navigation menu"
+          aria-controls="homepageMobileNavigation"
+          aria-expanded="false"
+        >
+          <i class="bi bi-list"></i>
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- MOBILE NAVIGATION -->
+
+    <nav
+      id="homepageMobileNavigation"
+      class="homepage-mobile-navigation"
+      aria-label="Mobile navigation"
+    >
+
+      <div class="homepage-mobile-navigation-items">
+
+        <a
+          href="#"
+          class="homepage-mobile-navigation-item"
+        >
+          About
+        </a>
+
+        <a
+          href="/src/pages/about us/abt-university-history.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          University History
+        </a>
+
+        <a
+          href="/src/pages/about us/abt-mission-vision-corevalues.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          Vision, Mission, and Core Values
+        </a>
+
+        <a
+          href="/src/pages/about us/abt-campus-facilities.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          Campus Facilities
+        </a>
+
+        <a
+          href="/src/pages/about us/abt-accreditation-and-recognition.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          Accreditations and Recognitions
+        </a>
+
+        <a
+          href="#"
+          class="homepage-mobile-navigation-item"
+        >
+          Academics
+        </a>
+
+        <a
+          href="/src/pages/academics/academics-colleges.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          Colleges
+        </a>
+
+        <a
+          href="/src/pages/academics/academics-faculty-directory.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          Faculty Directory
+        </a>
+
+        <a
+          href="/src/pages/academics/academics-academic-calendar.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          Academic Calendar
+        </a>
+
+        <a
+          href="/src/pages/academics/academics-libraries-resources.html"
+          class="homepage-mobile-navigation-item homepage-mobile-navigation-subitem"
+        >
+          Libraries &amp; Resources
+        </a>
+
+        <a
+          href="/src/pages/admissions/admissions.html"
+          class="homepage-mobile-navigation-item"
+        >
+          Admissions
+        </a>
+
+        <a
+          href="/src/pages/studentservices/student-services.html"
+          class="homepage-mobile-navigation-item"
+        >
+          Student Services
+        </a>
+
+        <!--STUDENT PORTAL LINK NEEDED-->
+        <a
+          href="#"
+          class="homepage-mobile-navigation-item"
+        >
+          Student Portal
+        </a>
+
+        <a
+          href="/src/pages/research/research.html"
+          class="homepage-mobile-navigation-item"
+        >
+          Research
+        </a>
+
+        <a
+          href="/src/pages/contact/contact.html"
+          class="homepage-mobile-navigation-item"
+        >
+          Contact
+        </a>
+
+        <a
+          href="/src/pages/newsandevents/news-and-events.html"
+          class="homepage-mobile-navigation-item"
+        >
+          News
+        </a>
+
+      </div>
+    </nav>
+  </header>
+   
+    <!-- =======================================================
+        ACADEMIC CALENDAR
+    ======================================================== -->
+
+    <section class="academic-calendar">
+
+      <div class="ac-contents">
+         <h1 class="title">Academic Calendar</h1>
+
+         <div class="main-contents">
+            <div class="upcoming-wrapper">
+                <div class="upcoming-contents">
+                     <p>UPCOMING EVENTS</p>
+
+                     <div class="event-wrapper" id="eventList">
+                        <div class="event-today">
+                            <span>Today</span>
+                            <span>|</span>
+                            <span>Start of 2nd Semester</span>
+                            <i class="bi bi-chevron-down expand-btn"></i>
+
+                        </div>
+
+                         <div class="event e1">
+                            <span>Oct 23</span>
+                            <span>|</span>
+                            <span>LIKHA 2026: An Artistic Expression ...</span>
+                            <i class="bi bi-chevron-down expand-btn"></i>
+                        </div>
+
+                         <div class="event e2">
+                            <span>Oct 27</span>
+                            <span>|</span>
+                            <span>School event of the Pamantasan n...</span>
+                            <i class="bi bi-chevron-down expand-btn"></i>
+                        </div>
+
+                         <div class="event e3">
+                            <span>Oct 27</span>
+                            <span>|</span>
+                            <span>Day of visitation from the office of...</span>
+                            <i class="bi bi-chevron-down expand-btn"></i>
+                        </div>
+
+                         <div class="event e4">
+                            <span>Oct 27</span>
+                            <span>|</span>
+                            <span>Foundation day</span>
+                            <i class="bi bi-chevron-up collapse-btn"></i>
+
+                            <div class="event-dets">
+                                <span>7:00 AM - 3:00 PM</span>
+                                <p>Maysan Campus Field</p>
+                                <button id="register-btn" class="register-btn">Register</button>
+                            </div>
+                        </div>
+                     </div>
+                </div>
+
+                <div class="year-wrapper">
+                    <p>ACADEMIC YEAR</p>
+
+                    <div class="ac-year-wrapper">
+                         <button class="academic-year" type="button" data-start-year="2025">
+                        2025-2026 (Current)
+                    </button>
+                    <button class="academic-year" type="button" data-start-year="2024">
+                        2024-2025
+                    </button>
+                    <button class="academic-year" type="button" data-start-year="2023">
+                        2023-2024
+                    </button>
+                    </div>
+
+                </div>
+
+                <div class="year-wrapper">
+                   <button class="export-btn" id="exportCalendar" type="button">Export Calendar</button>
+                </div>
+            </div>
+
+            <div class="calendar-wrapper">
+                <div class="calendar-contents">
+                    <div class="month-nav">
+                        <button class="month-nav-button" id="previousMonth" type="button" aria-label="Previous month"><i class="bi bi-chevron-left"></i></button>
+                        <button class="month-picker-button" id="monthPickerButton" type="button" aria-label="Choose a date">
+                          <h2 id="monthHeading">October 2026</h2>
+                        </button>
+                        <input class="native-date-picker" id="nativeDatePicker" type="date" aria-label="Choose month, day, and year" />
+                        <button class="month-nav-button" id="nextMonth" type="button" aria-label="Next month"><i class="bi bi-chevron-right"></i></button>
+                    </div>
+                    <div class="calendar-grid" id="calendarGrid"></div>
+                </div>
+            </div>
+         </div>
+      </div>
+
+    </section>
+<!--FOOTER-->
+    <footer id="footer">
+        <div class="footer-content">
+            <div class="footer-sections">
+                <div class="ftr-plv">
+                    <p class="ftr-header">PLV</p>
+                    <p class="ftr-plv-desc">Pamantasan ng Lungsod ng Valenzuela is an institution of the City Government of Valenzuela, established to provide accessible, quality higher education to its residents.</p>
+                </div>
+                <div class="ftr-ql">
+                    <p class="ftr-header">QUICK LINKS</p>
+                    <div class="footer-links">
+                        <a href="/src/pages/admissions/admissions.html" class="footer-link">Admissions</a>
+                        <a href="" class="footer-link">Student Portal</a>
+                        <a href="/src/pages/academics/academics-academic-calendar.html" class="footer-link">Academic Calendar</a>
+                        <a href="/src/pages/studentservices/student-services.html" class="footer-link">Student Handbook</a>
+                    </div>  
+                </div>
+                <div class="ftr-ofcs">
+                    <p class="ftr-header">OFFICES</p>
+                    <div class="footer-links">
+                        <a href="/src/pages/academics/academics-faculty-directory.html" class="footer-link">Faculty</a>
+                        <a href="/src/pages/academics/academics-libraries-resources.html" class="footer-link">Library</a>
+                        <a href="/src/pages/studentservices/student-services.html" class="footer-link">Career Services</a>
+                    </div>
+                </div>
+                <div class="ftr-cnct">
+                    <p class="ftr-header">CONNECT</p>
+                    <div class="footer-links">
+                        <a href="/src/pages/contact/contact.html" class="footer-link">Office Directory</a>
+                        <i class="bi bi-facebook"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="ftr-copyright-wcag">
+                <p>© 2026 Pamantasan ng Lungsod ng Valenzuela City Government of Valenzuela</p>
+                <p class="ftr-wcag">WCAG 2.1.AA Data Privacy Act (RA 1017) compliant</p>
+            </div>
+           
+        </div>
+    </footer>
+
+    <div class="event-popover" id="eventPopover" role="tooltip"></div>
+
+    <script>
+      
+    /* =======================================================
+       MOBILE NAVIGATION
+    ======================================================== */
+
+    function toggleHomepageMobileNavigation() {
+
+      const mobileNavigation =
+        document.getElementById(
+          "homepageMobileNavigation"
+        );
+
+      const burgerButton =
+        document.querySelector(
+          ".homepage-navbar-burger"
+        );
+
+      const isOpen =
+        mobileNavigation.classList.toggle("open");
+
+
+      if (burgerButton) {
+
+        burgerButton.setAttribute(
+          "aria-expanded",
+          isOpen ? "true" : "false"
+        );
+
+        const icon =
+          burgerButton.querySelector("i");
+
+        if (icon) {
+
+          icon.className =
+            isOpen
+              ? "bi bi-x-lg"
+              : "bi bi-list";
+
+        }
+
+      }
+
+    }
+
+
+    document
+      .querySelectorAll(
+        ".homepage-mobile-navigation-item"
+      )
+      .forEach(
+        (navigationItem) => {
+
+          navigationItem.addEventListener(
+            "click",
+            () => {
+
+              const mobileNavigation =
+                document.getElementById(
+                  "homepageMobileNavigation"
+                );
+
+              const burgerButton =
+                document.querySelector(
+                  ".homepage-navbar-burger"
+                );
+
+              mobileNavigation.classList.remove(
+                "open"
+              );
+
+              if (burgerButton) {
+
+                burgerButton.setAttribute(
+                  "aria-expanded",
+                  "false"
+                );
+
+                const icon =
+                  burgerButton.querySelector("i");
+
+                if (icon) {
+
+                  icon.className =
+                    "bi bi-list";
+
+                }
+
+              }
+
+            }
+          );
+
+        }
+      );
+      (() => {
+        const colors = {
+          blue: "#0c2659",
+          purple: "#c2aff8",
+          pink: "#f4afd9",
+          yellow: "#f4e58e",
+          orange: "#f4bd91",
+          green: "#71b889"
+        };
+        const events = [
+          { date: "2026-10-30", title: "Start of 2nd Semester", time: "8:00 AM", location: "PLV Main Campus", color: "blue" },
+          { date: "2026-10-31", title: "LIKHA 2026: An Artistic Expression", time: "9:00 AM - 5:00 PM", location: "PLV Auditorium", color: "purple" },
+          { date: "2026-11-2", title: "School event of the Pamantasan ng Lungsod ng Valenzuela", time: "7:00 AM - 4:00 PM", location: "University Field", color: "pink" },
+          { date: "2026-11-2", title: "Day of visitation from the office of the PLV president", time: "12:30 PM - 2:30 PM", location: "Maysan Campus Main Building, Room 305", color: "yellow" },
+          { date: "2026-11-2", title: "Foundation day", time: "7:00 AM - 3:00 PM", location: "Maysan Campus Field", color: "orange", registration: true },
+          { date: "2026-09-28", endDate: "2026-09-30", title: "Finals Examination of BSIT, BSCS, BSCpE, and BSEMC", time: "All day", location: "PLV Main Campus", color: "green" },
+          { date: "2025-08-11", title: "Opening of Classes", time: "7:00 AM", location: "PLV Campuses", color: "blue" },
+          { date: "2025-10-20", title: "Midterm Examination Week", time: "All day", location: "PLV Campuses", color: "yellow" },
+          { date: "2026-03-16", title: "event", time: "9:00 AM", location: "University Auditorium", color: "purple" },
+          { date: "2026-06-08", title: "Commencement Exercises", time: "8:00 AM", location: "Maysan Campus Field", color: "orange" },
+          { date: "2024-08-12", title: "Opening of Classes", time: "7:00 AM", location: "PLV Campuses", color: "blue" },
+          { date: "2024-12-16", title: "Final Examination Week", time: "All day", location: "PLV Campuses", color: "pink" },
+          { date: "2025-02-03", title: "Second Semester Begins", time: "7:00 AM", location: "PLV Campuses", color: "green" },
+          { date: "2025-06-09", title: "Commencement Exercises", time: "8:00 AM", location: "Maysan Campus Field", color: "orange" },
+          { date: "2023-08-14", title: "Opening of Classes", time: "7:00 AM", location: "PLV Campuses", color: "blue" },
+          { date: "2023-10-23", title: "Midterm Examination Week", time: "All day", location: "PLV Campuses", color: "yellow" },
+          { date: "2024-02-05", title: "Second Semester Begins", time: "7:00 AM", location: "PLV Campuses", color: "green" },
+          { date: "2024-06-10", title: "Commencement Exercises", time: "8:00 AM", location: "Maysan Campus Field", color: "orange" }
+        ];
+        const now = new Date();
+        const currentStartYear = now.getMonth() >= 7 ? now.getFullYear() : now.getFullYear() - 1;
+        const currentYearButton = [...document.querySelectorAll(".academic-year")].find((button) => Number(button.dataset.startYear) === currentStartYear);
+        if (currentYearButton && !currentYearButton.textContent.includes("Current")) currentYearButton.textContent = `${currentStartYear}-${currentStartYear + 1} (Current)`;
+        const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+        const weekdays = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
+        const calendarGrid = document.querySelector("#calendarGrid");
+        const eventList = document.querySelector("#eventList");
+        const heading = document.querySelector("#monthHeading");
+        const picker = document.querySelector("#nativeDatePicker");
+        const popover = document.querySelector("#eventPopover");
+        let visibleDate = new Date(2026, 9, 1);
+        let selectedAcademicYear = null;
+
+        const localDate = (value) => {
+          const [year, month, day] = value.split("-").map(Number);
+          return new Date(year, month - 1, day);
+        };
+        const dateKey = (date) => {
+          const offset = date.getTimezoneOffset();
+          return new Date(date.getTime() - offset * 60000).toISOString().slice(0, 10);
+        };
+        const eventsOn = (date) => events.filter((event) => {
+          const day = localDate(event.date);
+          const end = localDate(event.endDate || event.date);
+          return date >= day && date <= end;
+        });
+        const inSelectedYear = (event) => {
+          if (selectedAcademicYear === null) return true;
+          const date = localDate(event.date);
+          const start = new Date(selectedAcademicYear, 7, 1);
+          const end = new Date(selectedAcademicYear + 1, 6, 31, 23, 59, 59);
+          return date >= start && date <= end;
+        };
+        const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+        })[character]);
+
+        function renderCalendar() {
+          const year = visibleDate.getFullYear();
+          const month = visibleDate.getMonth();
+          heading.textContent = `${monthNames[month]} ${year}`;
+          picker.value = `${year}-${String(month + 1).padStart(2, "0")}-01`;
+          calendarGrid.innerHTML = weekdays.map((day) => `<div class="calendar-weekday">${day}</div>`).join("");
+          const first = new Date(year, month, 1);
+          const start = new Date(year, month, 1 - first.getDay());
+          const today = new Date();
+          for (let index = 0; index < 42; index += 1) {
+            const date = new Date(start);
+            date.setDate(start.getDate() + index);
+            const dayEvents = eventsOn(date).filter(inSelectedYear);
+            const singleDayEvents = dayEvents.filter((event) => !event.endDate);
+            const startingMultiDayEvents = dayEvents.filter((event) => event.endDate && event.date === dateKey(date));
+            const isToday = dateKey(date) === dateKey(today);
+            const cell = document.createElement("div");
+            cell.className = `calendar-day${date.getMonth() !== month ? " outside" : ""}${isToday ? " today" : ""}`;
+            cell.innerHTML = `<span class="calendar-day-number">${date.getDate()}</span>${isToday ? '<span class="today-label">Today</span>' : ""}`;
+            if (startingMultiDayEvents.length) {
+              const event = startingMultiDayEvents[0];
+              const eventStart = localDate(event.date);
+              const eventEnd = localDate(event.endDate);
+              const spanDays = Math.min(Math.round((eventEnd - eventStart) / 86400000) + 1, 7 - date.getDay());
+              const bar = document.createElement("button");
+              bar.type = "button";
+              bar.className = "multi-day-event";
+              bar.style.background = colors[event.color];
+              bar.style.width = `calc(${spanDays * 100}% - 16px)`;
+              bar.textContent = event.title;
+              bar.setAttribute("aria-label", `${event.title}, ${event.date} through ${event.endDate}`);
+              bar.addEventListener("mouseenter", (pointerEvent) => showPopover(pointerEvent, [event]));
+              bar.addEventListener("mousemove", positionPopover);
+              bar.addEventListener("mouseleave", hidePopover);
+              bar.addEventListener("click", (pointerEvent) => {
+                pointerEvent.stopPropagation();
+                showPopover(pointerEvent, [event]);
+              });
+              cell.style.zIndex = "2";
+              cell.appendChild(bar);
+            }
+            if (singleDayEvents.length) {
+              const dots = document.createElement("button");
+              dots.type = "button";
+              dots.className = "day-event-dots";
+              dots.setAttribute("aria-label", `Show ${singleDayEvents.length} event${singleDayEvents.length === 1 ? "" : "s"} for ${monthNames[date.getMonth()]} ${date.getDate()}`);
+              dots.innerHTML = singleDayEvents.slice(0, 3).map((event) => `<span class="event-dot" style="background:${colors[event.color]}"></span>`).join("") +
+                (singleDayEvents.length > 3 ? `<span class="more-events">+${singleDayEvents.length - 3}</span>` : "");
+              dots.addEventListener("mouseenter", (pointerEvent) => showPopover(pointerEvent, singleDayEvents));
+              dots.addEventListener("mousemove", positionPopover);
+              dots.addEventListener("mouseleave", hidePopover);
+              dots.addEventListener("click", (pointerEvent) => {
+                pointerEvent.stopPropagation();
+                showPopover(pointerEvent, singleDayEvents);
+              });
+              cell.appendChild(dots);
+            }
+            calendarGrid.appendChild(cell);
+          }
+          renderUpcoming();
+        }
+
+        function renderUpcoming() {
+          const monthEvents = events
+            .filter(inSelectedYear)
+            .filter((event) => {
+              const start = localDate(event.date);
+              const end = localDate(event.endDate || event.date);
+              const monthStart = new Date(visibleDate.getFullYear(), visibleDate.getMonth(), 1);
+              const monthEnd = new Date(visibleDate.getFullYear(), visibleDate.getMonth() + 1, 0, 23, 59, 59);
+              return start <= monthEnd && end >= monthStart;
+            })
+            .sort((a, b) => { const todayKey = dateKey(new Date()); return Number(b.date === todayKey) - Number(a.date === todayKey) || a.date.localeCompare(b.date); });
+          if (!monthEvents.length) {
+            eventList.innerHTML = '<p class="event-empty">No events scheduled for this month.</p>';
+            return;
+          }
+          eventList.innerHTML = monthEvents.map((event, index) => {
+            const date = localDate(event.date);
+            const isToday = event.date === dateKey(new Date());
+            const label = isToday ? "Today" : `${monthNames[date.getMonth()].slice(0, 3)} ${date.getDate()}`;
+            const cardClass = isToday ? "event-today" : "event";
+            const background = isToday ? "#0C2659" : `${colors[event.color]}77`;
+            return `<article class="event-card ${cardClass}" style="background:${background}">
+              <button class="event-summary" type="button" aria-expanded="false">
+                <span>${label}</span><span>|</span><span class="event-summary-label">${escapeHtml(event.title)}</span>
+                <i class="bi bi-chevron-down"></i>
+              </button>
+              <div class="event-dets">
+                <span>${escapeHtml(event.time)}</span>
+                <p>${escapeHtml(event.location)}</p>
+                ${event.registration ? '<button class="register-btn" type="button">Register</button>' : ""}
+              </div>
+            </article>`;
+          }).join("");
+          eventList.querySelectorAll(".event-summary").forEach((button) => {
+            button.addEventListener("click", () => {
+              const card = button.closest(".event-card");
+              const expanded = card.classList.toggle("expanded");
+              button.setAttribute("aria-expanded", String(expanded));
+              button.querySelector("i").className = `bi bi-chevron-${expanded ? "up" : "down"}`;
+            });
+          });
+        }
+
+        function showPopover(pointerEvent, dayEvents) {
+          popover.innerHTML = dayEvents.map((event) => `<div class="popover-event">
+            <div class="popover-title"><span class="popover-color" style="background:${colors[event.color]}"></span><span>${escapeHtml(event.title)}</span></div>
+            <div class="popover-meta">${escapeHtml(event.time)}<br>${escapeHtml(event.location)}</div>
+          </div>`).join("");
+          popover.classList.add("visible");
+          positionPopover(pointerEvent);
+        }
+        function positionPopover(event) {
+          const targetRect = event.currentTarget?.getBoundingClientRect();
+          const pointerX = event.clientX || (targetRect ? targetRect.left + targetRect.width / 2 : 8);
+          const pointerY = event.clientY || (targetRect ? targetRect.bottom : 8);
+          const left = Math.min(pointerX + 14, window.innerWidth - 224);
+          const top = Math.min(pointerY + 14, window.innerHeight - popover.offsetHeight - 12);
+          popover.style.left = `${Math.max(8, left)}px`;
+          popover.style.top = `${Math.max(8, top)}px`;
+        }
+        function hidePopover() {
+          popover.classList.remove("visible");
+        }
+        function changeMonth(amount) {
+          visibleDate = new Date(visibleDate.getFullYear(), visibleDate.getMonth() + amount, 1);
+          renderCalendar();
+        }
+
+        document.querySelector("#previousMonth").addEventListener("click", () => changeMonth(-1));
+        document.querySelector("#nextMonth").addEventListener("click", () => changeMonth(1));
+        document.querySelector("#monthPickerButton").addEventListener("click", () => {
+          if (typeof picker.showPicker === "function") picker.showPicker();
+          else picker.click();
+        });
+        picker.addEventListener("change", () => {
+          if (!picker.value) return;
+          const chosen = localDate(picker.value);
+          visibleDate = new Date(chosen.getFullYear(), chosen.getMonth(), 1);
+          selectedAcademicYear = null;
+          document.querySelectorAll(".academic-year").forEach((button) => button.classList.remove("active"));
+          renderCalendar();
+        });
+        document.querySelectorAll(".academic-year").forEach((button) => {
+          button.addEventListener("click", () => {
+            selectedAcademicYear = Number(button.dataset.startYear);
+            visibleDate = new Date(selectedAcademicYear, 7, 1);
+            document.querySelectorAll(".academic-year").forEach((item) => item.classList.toggle("active", item === button));
+            renderCalendar();
+          });
+        });
+
+        document.querySelector("#exportCalendar").addEventListener("click", () => {
+          const exportEvents = events.filter(inSelectedYear);
+          const formatDate = (value) => value.replaceAll("-", "");
+          const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+          const clean = (value) => String(value).replace(/\\/g, "\\\\").replace(/,/g, "\\,").replace(/;/g, "\\;").replace(/\n/g, "\\n");
+          const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//PLV//Academic Calendar//EN", "CALSCALE:GREGORIAN"];
+          exportEvents.forEach((event, index) => {
+            const start = localDate(event.date);
+            const end = localDate(event.endDate || event.date);
+            end.setDate(end.getDate() + 1);
+            lines.push("BEGIN:VEVENT", `UID:${event.date}-${index}@plv.edu.ph`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${formatDate(event.date)}`, `DTEND;VALUE=DATE:${formatDate(dateKey(end))}`, `SUMMARY:${clean(event.title)}`, `DESCRIPTION:${clean(event.time)}`, `LOCATION:${clean(event.location)}`, "END:VEVENT");
+          });
+          lines.push("END:VCALENDAR");
+          const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+          const link = document.createElement("a");
+          link.href = URL.createObjectURL(blob);
+          link.download = selectedAcademicYear === null ? "plv-academic-calendar.ics" : `plv-academic-year-${selectedAcademicYear}-${selectedAcademicYear + 1}.ics`;
+          link.click();
+          URL.revokeObjectURL(link.href);
+        });
+
+        const searchPanel = document.querySelector("#searchPanel");
+        const searchInput = document.querySelector("#siteSearchInput");
+        const searchAction = document.querySelector("#searchAction");
+        const searchResults = document.querySelector("#searchResults");
+        const searchCaption = document.querySelector("#searchCaption");
+        const searchItems = [
+          "How to apply online?", "How to apply onsite?", "How to pay for tuition online?",
+          "Start of school year 2027-2028", "Start of Prelim examinations?", "Programs offered",
+          "Basic Education", "Academic Calendar", "Admissions", "Student Services",
+          "Faculty Directory", "Libraries & Resources"
+        ];
+        function renderSearch() {
+          const query = searchInput.value.trim().toLowerCase();
+          const matches = query ? searchItems.filter((item) => item.toLowerCase().includes(query)) : searchItems.slice(0, 6);
+          searchCaption.textContent = query ? "Suggestions" : "Frequently Searched for";
+          searchResults.innerHTML = matches.length
+            ? matches.map((item) => `<li><button class="search-result" type="button">${escapeHtml(item)}</button></li>`).join("")
+            : '<li class="event-empty">No results found.</li>';
+        }
+        function closeSearch() {
+          searchPanel.classList.remove("open");
+          searchPanel.setAttribute("aria-hidden", "true");
+        }
+        document.querySelector(".homepage-navbar-search").addEventListener("click", () => {
+          searchPanel.classList.add("open");
+          searchPanel.setAttribute("aria-hidden", "false");
+          searchInput.focus();
+          renderSearch();
+        });
+        searchInput.addEventListener("input", renderSearch);
+        searchAction.addEventListener("click", () => {
+          if (searchInput.value) {
+            searchInput.value = "";
+            renderSearch();
+            searchInput.focus();
+          }
+        });
+        searchPanel.addEventListener("click", (event) => {
+          if (event.target === searchPanel) closeSearch();
+        });
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape") closeSearch();
+        });
+        document.addEventListener("click", hidePopover);
+        window.addEventListener("scroll", hidePopover, { passive: true });
+        renderCalendar();
+      })();
+    </script>
+
+  </body>
+</html>
